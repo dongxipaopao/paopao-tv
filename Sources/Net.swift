@@ -1,4 +1,5 @@
 import Foundation
+import Compression
 
 // MARK: - URL helpers
 
@@ -250,6 +251,35 @@ enum Xtream {
         return out.sorted { ($0.season, $0.number) < ($1.season, $1.number) }
     }
 
+
+    // MARK: - EPG published by the playlist itself
+
+    /// Playlists often carry `x-tvg-url="…"` (or `url-tvg`) in the #EXTM3U header.
+    static func tvgURL(from text: String) -> String? {
+        guard let line = text.split(separator: "\n").first(where: { $0.contains("x-tvg-url") || $0.contains("url-tvg") }) else { return nil }
+        for key in ["x-tvg-url=\"", "url-tvg=\""] {
+            guard let r = line.range(of: key) else { continue }
+            let rest = line[r.upperBound...]
+            guard let end = rest.firstIndex(of: "\"") else { continue }
+            let first = rest[..<end].split(separator: ",").first.map(String.init) ?? ""
+            let trimmed = first.trimmingCharacters(in: .whitespaces)
+            if !trimmed.isEmpty { return trimmed }
+        }
+        return nil
+    }
+
+    static func guide(_ urlString: String) async -> [Program] {
+        guard let data = try? await get(urlString, timeout: 60) else { return [] }
+        return XMLTV.parse(XMLTV.gunzip(data))
+    }
+
+    /// XMLTV channel ids carry a quality suffix in iptv-org lists ("bbc1.uk@SD"); the guide does not.
+    static func epgKey(_ id: String) -> String {
+        var s = id.trimmingCharacters(in: .whitespaces).lowercased()
+        if let at = s.firstIndex(of: "@") { s = String(s[..<at]) }
+        return s
+    }
+
     /// XMLTV guide, when the provider publishes one.
     static func guide(_ source: Source) async -> [Program] {
         let b = base(source)
@@ -263,6 +293,35 @@ enum Xtream {
 // MARK: - XMLTV
 
 enum XMLTV {
+    /// EPG feeds are usually served gzipped; URLSession only unwraps gzip when the server sets
+    /// Content-Encoding, so a .gz file arrives raw.
+    static func gunzip(_ data: Data) -> Data {
+        guard data.count > 18, data[0] == 0x1f, data[1] == 0x8b else { return data }
+        var offset = 10
+        let flags = data[3]
+        if flags & 0x04 != 0 {
+            guard data.count > offset + 2 else { return Data() }
+            let xlen = Int(data[offset]) | (Int(data[offset + 1]) << 8)
+            offset += 2 + xlen
+        }
+        if flags & 0x08 != 0 { while offset < data.count && data[offset] != 0 { offset += 1 }; offset += 1 }
+        if flags & 0x10 != 0 { while offset < data.count && data[offset] != 0 { offset += 1 }; offset += 1 }
+        if flags & 0x02 != 0 { offset += 2 }
+        guard offset < data.count - 8 else { return Data() }
+        let payload = data.subdata(in: offset..<(data.count - 8))
+        var out = Data(count: 96 * 1024 * 1024)
+        let written = out.withUnsafeMutableBytes { dst -> Int in
+            payload.withUnsafeBytes { src -> Int in
+                guard let d = dst.bindMemory(to: UInt8.self).baseAddress,
+                      let s2 = src.bindMemory(to: UInt8.self).baseAddress else { return 0 }
+                return compression_decode_buffer(d, dst.count, s2, payload.count, nil, COMPRESSION_ZLIB)
+            }
+        }
+        guard written > 0 else { return Data() }
+        out.removeSubrange(written..<out.count)
+        return out
+    }
+
     static func parse(_ data: Data) -> [Program] {
         let delegate = Delegate()
         let parser = XMLParser(data: data)

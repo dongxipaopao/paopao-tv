@@ -102,6 +102,10 @@ struct RootView: View {
         }
         .onReceive(clock) { now = $0 }
         .task {
+            if SelfTest.isOn {
+                await SelfTest.run()
+                return
+            }
             if store.phase == .idle { await store.refresh() }
         }
     }

@@ -1,0 +1,134 @@
+import Foundation
+
+/// Source self-test. Launched with `-selftest YES`, the app exercises the real loaders against
+/// public servers and writes the result to Documents/selftest.txt, which CI copies out of the
+/// simulator container. Used to prove which source types actually work, not just compile.
+enum SelfTest {
+    static var isOn: Bool { UserDefaults.standard.bool(forKey: "selftest") }
+
+    static var outURL: URL {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        return docs.appendingPathComponent("selftest.txt")
+    }
+
+    static func log(_ line: String) {
+        let text = line + "\n"
+        guard let data = text.data(using: .utf8) else { return }
+        if let handle = try? FileHandle(forWritingTo: outURL) {
+            handle.seekToEndOfFile()
+            handle.write(data)
+            try? handle.close()
+        } else {
+            try? data.write(to: outURL)
+        }
+    }
+
+    static func run() async {
+        try? FileManager.default.removeItem(at: outURL)
+        log("Paopao TV selftest \(Date())")
+
+        await m3u()
+        await jellyfin()
+        await stremio()
+
+        log("selftest done")
+    }
+
+    // MARK: M3U + XMLTV (iptv-org publishes both)
+
+    private static func m3u() async {
+        let url = "https://iptv-org.github.io/iptv/categories/news.m3u"
+        guard let data = try? await Net.get(url, timeout: 60) else {
+            log("M3U \(url): FAILED to download")
+            return
+        }
+        let text = String(decoding: data, as: UTF8.self)
+        let parsed = M3U.parse(text, sourceName: "iptv-org news")
+        log("M3U \(url): \(data.count) bytes -> \(parsed.channels.count) channels, \(parsed.movies.count) movies, \(parsed.series.count) series")
+        log("M3U sample: " + parsed.channels.prefix(3).map { "\($0.number). \($0.name) [\($0.group)]" }.joined(separator: " | "))
+
+        guard let epg = Net.tvgURL(from: text) else {
+            log("XMLTV: playlist has no x-tvg-url header")
+            return
+        }
+        log("XMLTV url from playlist header: \(epg)")
+        let guide = await Net.guide(epg)
+        guard !guide.isEmpty else {
+            log("XMLTV \(epg): FAILED or empty")
+            return
+        }
+        log("XMLTV: \(guide.count) programmes parsed")
+        let channelKeys = Set(parsed.channels.compactMap { $0.tvgID.map(Net.epgKey) })
+        let guideKeys = Set(guide.map { Net.epgKey($0.channelID) })
+        let matched = channelKeys.intersection(guideKeys).count
+        log("XMLTV match: \(matched) of \(channelKeys.count) playlist channels have programmes")
+        if let first = guide.first {
+            log("XMLTV sample: \(first.channelID) | \(first.title) | \(first.start)")
+        }
+        let now = guide.filter { $0.now }.count
+        log("XMLTV programmes covering now: \(now)")
+    }
+
+    // MARK: Jellyfin public demo server
+
+    private static func jellyfin() async {
+        let base = "https://demo.jellyfin.org/stable"
+        let source = Source(name: "Jellyfin demo", kind: .jellyfin, url: base, username: "demo", password: "")
+        guard let info = try? await Servers.json("\(base)/System/Info/Public") else {
+            log("Jellyfin \(base): FAILED /System/Info/Public")
+            return
+        }
+        log("Jellyfin \(base): \(Net.str(info["ServerName"])) v\(Net.str(info["Version"]))")
+
+        let body: [String: Any] = ["Username": "demo", "Pw": ""]
+        guard let payload = try? JSONSerialization.data(withJSONObject: body) else { return }
+        let header = "MediaBrowser Client=\"PaopaoTV\", Device=\"Apple TV\", DeviceId=\"paopao-tv\", Version=\"1.0.0\""
+        guard let d = try? await Servers.request("\(base)/Users/AuthenticateByName", method: "POST",
+                                                headers: ["Content-Type": "application/json",
+                                                          "X-Emby-Authorization": header],
+                                                body: payload),
+              let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let token = obj["AccessToken"] as? String else {
+            log("Jellyfin: authentication FAILED (demo user / empty password)")
+            return
+        }
+        log("Jellyfin: authenticated, token \(token.prefix(8))…")
+
+        var channels = 0, movies = 0, series = 0
+        var sample = ""
+        await Servers.loadJellyfin(source, token: token,
+                                  onChannels: { list in
+            channels = list.count
+            sample = list.prefix(3).map { $0.name }.joined(separator: " | ")
+        },
+                                  onMovies: { movies = $0.count },
+                                  onSeries: { series = $0.count })
+        log("Jellyfin: \(channels) live channels, \(movies) movies, \(series) series")
+        if !sample.isEmpty { log("Jellyfin sample: \(sample)") }
+    }
+
+    // MARK: Stremio addon (Cinemeta, the official one)
+
+    private static func stremio() async {
+        let url = "https://v3-cinemeta.strem.io/manifest.json"
+        let source = Source(name: "Cinemeta", kind: .stremio, url: url)
+        guard let manifest = try? await Servers.json(url) else {
+            log("Stremio \(url): FAILED manifest")
+            return
+        }
+        let catalogs = (manifest["catalogs"] as? [[String: Any]])?.count ?? 0
+        log("Stremio \(url): addon \(Net.str(manifest["name"])) v\(Net.str(manifest["version"])), \(catalogs) catalogs")
+
+        var movies = 0, series = 0
+        var sample = ""
+        await Servers.loadStremio(source,
+                                  onMovies: { list in
+            movies = list.count
+            sample = list.prefix(3).map { "\($0.name) (\($0.year ?? "-"))" }.joined(separator: " | ")
+        },
+                                  onSeries: { series = $0.count })
+        log("Stremio: \(movies) movies, \(series) series")
+        if !sample.isEmpty { log("Stremio sample: \(sample)") }
+    }
+}

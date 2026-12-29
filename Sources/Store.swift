@@ -100,6 +100,15 @@ final class Store: ObservableObject {
                     next.channels += parsed.channels
                     next.movies += parsed.movies
                     next.series += parsed.series
+                    if let epg = Net.tvgURL(from: text) {
+                        progress = "正在读取 \(source.name) 的节目表"
+                        let guide = await Net.guide(epg)
+                        if !guide.isEmpty {
+                            var byChannel: [String: [Program]] = [:]
+                            for p in guide { byChannel[Net.epgKey(p.channelID), default: []].append(p) }
+                            next.programs.merge(byChannel) { a, b in a + b }
+                        }
+                    }
                 } catch {
                     progress = "\(source.name) 读取失败：\(error.localizedDescription)"
                 }
@@ -167,7 +176,10 @@ final class Store: ObservableObject {
     }
 
     func programs(for channel: Channel) -> [Program] {
-        if let id = channel.tvgID, !id.isEmpty, let list = catalog.programs[id], !list.isEmpty { return list }
+        if let id = channel.tvgID, !id.isEmpty {
+            if let list = catalog.programs[id], !list.isEmpty { return list }
+            if let list = catalog.programs[Net.epgKey(id)], !list.isEmpty { return list }
+        }
         return catalog.programs[channel.id] ?? []
     }
 
