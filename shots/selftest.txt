@@ -1,4 +1,4 @@
-Paopao TV selftest 2026-12-29 23:26:18 +0000
+Paopao TV selftest 2026-12-29 23:39:25 +0000
 M3U bytes: 252458, 0x0a=2230, 0x0d=2230
 M3U raw: 2230 lines, 1065 #EXTINF, 1065 url lines, first: #EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
 M3U https://iptv-org.github.io/iptv/categories/news.m3u: 252458 bytes -> 1065 channels, 0 movies, 0 series
@@ -7,7 +7,7 @@ XMLTV url from playlist header: https://epg.kanya.io/us/guide.xml.gz
 XMLTV: 62872 programmes parsed
 XMLTV match: 38 of 1015 playlist channels have programmes
 XMLTV sample: 0#99951283 | Dinesh D'Souza | 2026-12-29 00:00:00 +0000
-XMLTV programmes covering now: 1521
+XMLTV programmes covering now: 1650
 Jellyfin https://demo.jellyfin.org/stable: Stable Demo v12.4.0
 Jellyfin: authentication FAILED (demo user / empty password)
 Stremio https://v3-cinemeta.strem.io/manifest.json: addon Cinemeta v3.0.14, 8 catalogs
