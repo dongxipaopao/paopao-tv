@@ -17,8 +17,12 @@ jobs:
       - name: Asset catalogue (layered tvOS icon, App Store icon, Top Shelf)
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet --disable-pip-version-check pillow || pip3 install --quiet --user pillow
-          python3 tools/make_icons.py
+          if python3 -c "import PIL" 2>/dev/null; then PY=python3; else
+            python3 -m venv /tmp/icons-venv
+            /tmp/icons-venv/bin/pip install --quiet pillow
+            PY=/tmp/icons-venv/bin/python
+          fi
+          $PY tools/make_icons.py
           find Assets.xcassets -type f | sort
 
       - name: XcodeGen
@@ -79,8 +83,12 @@ jobs:
           PAOPAO_KEY: ${{ secrets.PAOPAO_KEY }}
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet --disable-pip-version-check cryptography || pip3 install --quiet --user cryptography
-          python3 seal.py enc "out/PaopaoTV-tvOS-$VERSION.ipa" "out/PaopaoTV-tvOS-$VERSION.ipa.enc"
+          if python3 -c "import cryptography" 2>/dev/null; then PY=python3; else
+            python3 -m venv /tmp/seal-venv
+            /tmp/seal-venv/bin/pip install --quiet cryptography
+            PY=/tmp/seal-venv/bin/python
+          fi
+          $PY seal.py enc "out/PaopaoTV-tvOS-$VERSION.ipa" "out/PaopaoTV-tvOS-$VERSION.ipa.enc"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add shots out/*.enc
