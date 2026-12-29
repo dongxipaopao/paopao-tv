@@ -69,13 +69,20 @@ jobs:
           xcrun simctl bootstatus "$DEV" -b || true
           APP=$(find dd-tv/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
           xcrun simctl install "$DEV" "$APP"
+          echo "--- installed ---"
+          xcrun simctl listapps "$DEV" | grep -i -A3 paopao | head -20
           mkdir -p shots
           for s in home live guide movies; do
             xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv || true
-            xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -demo -screen "$s" || true
+            echo "--- launch $s ---"
+            ( xcrun simctl launch --console-pty "$DEV" com.dongxipaopao.paopaotv -demo -screen "$s" > /tmp/launch-$s.log 2>&1 & ) || true
             sleep 9
             xcrun simctl io "$DEV" screenshot "shots/$s.png" || true
+            echo "--- console $s ---"
+            tail -40 "/tmp/launch-$s.log" || true
           done
+          echo "--- system log ---"
+          xcrun simctl spawn "$DEV" log show --last 90s --predicate 'process == "PaopaoTV"' 2>/dev/null | tail -30 || true
           ls -la shots
 
       - name: Seal the IPA and commit the results
