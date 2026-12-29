@@ -26,6 +26,7 @@ jobs:
           fi
           $PY tools/make_icons.py 2>&1 | tee shots/assets.log
           find Assets.xcassets -type f | sort | tee -a shots/assets.log
+          find Assets.xcassets -name Contents.json -exec sh -c 'echo "--- $1"; cat "$1"' _ {} \; | tee -a shots/assets.log
 
       - name: XcodeGen
         run: |
@@ -40,6 +41,7 @@ jobs:
           set -uo pipefail
           mkdir -p shots
           xcodegen generate 2>&1 | tee shots/xcodegen.log
+          xcodebuild -project PaopaoTV.xcodeproj -target PaopaoTV -showBuildSettings 2>/dev/null | grep -iE "ASSETCATALOG|APPICON" | tee shots/buildsettings.txt || true
           ls -la
 
       - name: Build tvOS
