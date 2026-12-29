@@ -1,0 +1,14 @@
+Paopao TV selftest 2026-12-29 22:19:34 +0000
+M3U https://iptv-org.github.io/iptv/categories/news.m3u: 252458 bytes -> 0 channels, 0 movies, 0 series
+M3U sample: 
+XMLTV url from playlist header: https://epg.kanya.io/us/guide.xml.gz
+XMLTV: 62872 programmes parsed
+XMLTV match: 0 of 0 playlist channels have programmes
+XMLTV sample: 0#99951283 | Dinesh D'Souza | 2026-12-29 00:00:00 +0000
+XMLTV programmes covering now: 1354
+Jellyfin https://demo.jellyfin.org/stable: Stable Demo v12.4.0
+Jellyfin: authentication FAILED (demo user / empty password)
+Stremio https://v3-cinemeta.strem.io/manifest.json: addon Cinemeta v3.0.14, 8 catalogs
+Stremio: 149 movies, 350 series
+Stremio sample: The Further Mis-Adventures of Cliff Booth (-) | Ray Gunn (-) | Dune (-)
+selftest done
