@@ -125,7 +125,7 @@ enum SelfTest {
         await Servers.loadStremio(source,
                                   onMovies: { list in
             movies = list.count
-            sample = list.prefix(3).map { "\($0.name) (\($0.year ?? "-"))" }.joined(separator: " | ")
+            sample = list.prefix(3).map { "\($0.name) (\($0.year.isEmpty ? "-" : $0.year))" }.joined(separator: " | ")
         },
                                   onSeries: { series = $0.count })
         log("Stremio: \(movies) movies, \(series) series")

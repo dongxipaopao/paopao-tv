@@ -40,6 +40,34 @@ enum Net {
         if let n = any as? NSNumber { return n.stringValue }
         return ""
     }
+
+    // MARK: - EPG published by the playlist itself
+
+    /// Playlists often carry `x-tvg-url="…"` (or `url-tvg`) in the #EXTM3U header.
+    static func tvgURL(from text: String) -> String? {
+        guard let line = text.split(separator: "\n").first(where: { $0.contains("x-tvg-url") || $0.contains("url-tvg") }) else { return nil }
+        for key in ["x-tvg-url=\"", "url-tvg=\""] {
+            guard let r = line.range(of: key) else { continue }
+            let rest = line[r.upperBound...]
+            guard let end = rest.firstIndex(of: "\"") else { continue }
+            let first = rest[..<end].split(separator: ",").first.map(String.init) ?? ""
+            let trimmed = first.trimmingCharacters(in: .whitespaces)
+            if !trimmed.isEmpty { return trimmed }
+        }
+        return nil
+    }
+
+    static func guide(_ urlString: String) async -> [Program] {
+        guard let data = try? await get(urlString, timeout: 60) else { return [] }
+        return XMLTV.parse(XMLTV.gunzip(data))
+    }
+
+    /// XMLTV channel ids carry a quality suffix in iptv-org lists ("bbc1.uk@SD"); the guide does not.
+    static func epgKey(_ id: String) -> String {
+        var s = id.trimmingCharacters(in: .whitespaces).lowercased()
+        if let at = s.firstIndex(of: "@") { s = String(s[..<at]) }
+        return s
+    }
 }
 
 // MARK: - M3U
@@ -251,34 +279,6 @@ enum Xtream {
         return out.sorted { ($0.season, $0.number) < ($1.season, $1.number) }
     }
 
-
-    // MARK: - EPG published by the playlist itself
-
-    /// Playlists often carry `x-tvg-url="…"` (or `url-tvg`) in the #EXTM3U header.
-    static func tvgURL(from text: String) -> String? {
-        guard let line = text.split(separator: "\n").first(where: { $0.contains("x-tvg-url") || $0.contains("url-tvg") }) else { return nil }
-        for key in ["x-tvg-url=\"", "url-tvg=\""] {
-            guard let r = line.range(of: key) else { continue }
-            let rest = line[r.upperBound...]
-            guard let end = rest.firstIndex(of: "\"") else { continue }
-            let first = rest[..<end].split(separator: ",").first.map(String.init) ?? ""
-            let trimmed = first.trimmingCharacters(in: .whitespaces)
-            if !trimmed.isEmpty { return trimmed }
-        }
-        return nil
-    }
-
-    static func guide(_ urlString: String) async -> [Program] {
-        guard let data = try? await get(urlString, timeout: 60) else { return [] }
-        return XMLTV.parse(XMLTV.gunzip(data))
-    }
-
-    /// XMLTV channel ids carry a quality suffix in iptv-org lists ("bbc1.uk@SD"); the guide does not.
-    static func epgKey(_ id: String) -> String {
-        var s = id.trimmingCharacters(in: .whitespaces).lowercased()
-        if let at = s.firstIndex(of: "@") { s = String(s[..<at]) }
-        return s
-    }
 
     /// XMLTV guide, when the provider publishes one.
     static func guide(_ source: Source) async -> [Program] {
