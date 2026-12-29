@@ -59,6 +59,14 @@ jobs:
           rm -rf Payload
           ls -lh out
 
+      - name: Build for the Apple TV simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project PaopaoTV.xcodeproj -scheme PaopaoTV -configuration Debug \
+            -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' \
+            -derivedDataPath dd-sim CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tail -60
+          find dd-sim/Build/Products -name 'PaopaoTV.app' -maxdepth 3
+
       - name: Apple TV simulator screenshots
         continue-on-error: true
         run: |
@@ -67,8 +75,9 @@ jobs:
           echo "device=$DEV"
           xcrun simctl boot "$DEV" || true
           xcrun simctl bootstatus "$DEV" -b || true
-          APP=$(find dd-tv/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
+          APP=$(find dd-sim/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
           echo "app=$APP"
+          file "$APP/PaopaoTV" || true
           codesign -f -s - --timestamp=none --deep "$APP" || true
           codesign -dv "$APP" 2>&1 | head -5 || true
           xcrun simctl install "$DEV" "$APP"
