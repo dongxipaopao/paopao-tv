@@ -61,23 +61,23 @@ struct CapsuleButton: View {
     private var solid: Bool { focused || primary }
 
     var body: some View {
-        Button(action: action) {
-            HStack(spacing: 10) {
-                if let icon { Image(systemName: icon).font(.system(size: 22, weight: .semibold)) }
-                Text(title).font(.system(size: 24, weight: .semibold))
-            }
-            .padding(.horizontal, 28)
-            .frame(height: 58)
-            .foregroundColor(solid ? T.focusFG : Color.white.opacity(0.92))
-            .background(
-                Capsule().fill(solid ? T.focusBG : (current ? Color.white.opacity(0.22) : T.glassFill))
-            )
-            .overlay(Capsule().strokeBorder(Color.white.opacity(solid ? 0 : 0.12), lineWidth: 1))
-            .scaleEffect(focused ? 1.04 : 1.0)
-            .shadow(color: .black.opacity(focused ? 0.35 : 0.15), radius: focused ? 18 : 8, y: focused ? 10 : 4)
-            .animation(.easeOut(duration: 0.16), value: focused)
+        HStack(spacing: 10) {
+            if let icon { Image(systemName: icon).font(.system(size: 22, weight: .semibold)) }
+            Text(title).font(.system(size: 24, weight: .semibold))
         }
-        .buttonStyle(.plain).focusEffectDisabled()
+        .padding(.horizontal, 28)
+        .frame(height: 58)
+        .foregroundColor(solid ? T.focusFG : Color.white.opacity(0.92))
+        .background(
+            Capsule().fill(solid ? T.focusBG : (current ? Color.white.opacity(0.22) : T.glassFill))
+        )
+        .overlay(Capsule().strokeBorder(Color.white.opacity(solid ? 0 : 0.12), lineWidth: 1))
+        .scaleEffect(focused ? 1.04 : 1.0)
+        .shadow(color: .black.opacity(focused ? 0.35 : 0.15), radius: focused ? 18 : 8, y: focused ? 10 : 4)
+        .animation(.easeOut(duration: 0.16), value: focused)
+        .contentShape(Capsule())
+        .focusable()
+        .onTapGesture { action() }
     }
 }
 

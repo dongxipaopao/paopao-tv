@@ -96,7 +96,7 @@ struct GuideView: View {
 
     private var ruler: some View {
         HStack(spacing: 0) {
-            Color.clear.frame(width: channelColumn)
+            Color.clear.frame(width: channelColumn, height: 22)
             ZStack(alignment: .topLeading) {
                 ForEach(0...9, id: \.self) { i in
                     let minutes = Double(i) * 30

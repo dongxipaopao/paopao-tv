@@ -44,6 +44,10 @@ enum SelfTest {
             return
         }
         let text = String(decoding: data, as: UTF8.self)
+        let allLines = text.split(whereSeparator: { $0 == "\n" || $0 == "\r" }).map(String.init).filter { !$0.trimmed.isEmpty }
+        let extinf = allLines.filter { $0.hasPrefix("#EXTINF:") }.count
+        let urlLines = allLines.filter { !$0.hasPrefix("#") }.count
+        log("M3U raw: \(allLines.count) lines, \(extinf) #EXTINF, \(urlLines) url lines, first: \(allLines.first.map { String($0.prefix(60)) } ?? "-")")
         let parsed = M3U.parse(text, sourceName: "iptv-org news")
         log("M3U \(url): \(data.count) bytes -> \(parsed.channels.count) channels, \(parsed.movies.count) movies, \(parsed.series.count) series")
         log("M3U sample: " + parsed.channels.prefix(3).map { "\($0.number). \($0.name) [\($0.group)]" }.joined(separator: " | "))
