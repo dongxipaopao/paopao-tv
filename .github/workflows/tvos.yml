@@ -1,0 +1,106 @@
+name: tvos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+env:
+  VERSION: '0.1.0'
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: App icon from the 1024 mark
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "Assets.xcassets/App Icon & Top Shelf Image.appiconset"
+          D="Assets.xcassets/App Icon & Top Shelf Image.appiconset"
+          cp Assets-icon-1024.png "$D/AppIcon-4000x2400.png"
+          sips -Z 2400 "$D/AppIcon-4000x2400.png" > /dev/null
+          sips --padToHeightWidth 2400 4000 --padColor 0C0F17 "$D/AppIcon-4000x2400.png" > /dev/null
+          cp Assets-icon-1024.png "$D/AppIcon-1280x768.png"
+          sips -Z 768 "$D/AppIcon-1280x768.png" > /dev/null
+          sips --padToHeightWidth 768 1280 --padColor 0C0F17 "$D/AppIcon-1280x768.png" > /dev/null
+          printf '%s\n' '{ "images" : [ { "filename" : "AppIcon-1280x768.png", "idiom" : "tv", "scale" : "1x", "size" : "1280x768" }, { "filename" : "AppIcon-4000x2400.png", "idiom" : "tv", "scale" : "1x", "size" : "4000x2400" } ], "info" : { "author" : "xcode", "version" : 1 } }' > "$D/Contents.json"
+          mkdir -p "Assets.xcassets/Top Shelf Image.imageset" "Assets.xcassets/Top Shelf Image Wide.imageset"
+          cp Assets-icon-1024.png "Assets.xcassets/Top Shelf Image.imageset/TopShelf-1920x720.png"
+          sips -Z 720 "Assets.xcassets/Top Shelf Image.imageset/TopShelf-1920x720.png" > /dev/null
+          sips --padToHeightWidth 720 1920 --padColor 0C0F17 "Assets.xcassets/Top Shelf Image.imageset/TopShelf-1920x720.png" > /dev/null
+          cp Assets-icon-1024.png "Assets.xcassets/Top Shelf Image Wide.imageset/TopShelfWide-2320x720.png"
+          sips -Z 720 "Assets.xcassets/Top Shelf Image Wide.imageset/TopShelfWide-2320x720.png" > /dev/null
+          sips --padToHeightWidth 720 2320 --padColor 0C0F17 "Assets.xcassets/Top Shelf Image Wide.imageset/TopShelfWide-2320x720.png" > /dev/null
+          printf '%s\n' '{ "images" : [ { "filename" : "TopShelf-1920x720.png", "idiom" : "tv", "scale" : "1x" } ], "info" : { "author" : "xcode", "version" : 1 } }' > "Assets.xcassets/Top Shelf Image.imageset/Contents.json"
+          printf '%s\n' '{ "images" : [ { "filename" : "TopShelfWide-2320x720.png", "idiom" : "tv", "scale" : "1x" } ], "info" : { "author" : "xcode", "version" : 1 } }' > "Assets.xcassets/Top Shelf Image Wide.imageset/Contents.json"
+          printf '%s\n' '{ "info" : { "author" : "xcode", "version" : 1 } }' > Assets.xcassets/Contents.json
+          find Assets.xcassets -type f
+
+      - name: XcodeGen
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen-dist
+          echo "/tmp/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Generate the project
+        run: |
+          set -euo pipefail
+          xcodegen generate
+          ls -la
+
+      - name: Build tvOS
+        run: |
+          set -o pipefail
+          xcodebuild -project PaopaoTV.xcodeproj -scheme PaopaoTV -configuration Release \
+            -sdk appletvos -destination 'generic/platform=tvOS' \
+            -derivedDataPath dd-tv CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tail -120
+
+      - name: Package the IPA
+        run: |
+          set -euo pipefail
+          APP=$(find dd-tv/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
+          echo "app=$APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist" || true
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" || true
+          du -sh "$APP"
+          mkdir -p Payload out
+          cp -R "$APP" Payload/
+          zip -qry "out/PaopaoTV-tvOS-$VERSION.ipa" Payload
+          rm -rf Payload
+          ls -lh out
+
+      - name: Apple TV simulator screenshots
+        continue-on-error: true
+        run: |
+          set -x
+          DEV=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key|test("tvOS")) | .value[] | select(.isAvailable)][0].udid')
+          echo "device=$DEV"
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b || true
+          APP=$(find dd-tv/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
+          xcrun simctl install "$DEV" "$APP"
+          mkdir -p shots
+          for s in home live guide movies; do
+            xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv || true
+            xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -demo -screen "$s" || true
+            sleep 9
+            xcrun simctl io "$DEV" screenshot "shots/$s.png" || true
+          done
+          ls -la shots
+
+      - name: Seal the IPA and commit the results
+        env:
+          PAOPAO_KEY: ${{ secrets.PAOPAO_KEY }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check cryptography || pip3 install --quiet --user cryptography
+          python3 seal.py enc "out/PaopaoTV-tvOS-$VERSION.ipa" "out/PaopaoTV-tvOS-$VERSION.ipa.enc"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shots out/*.enc
+          git commit -m "build $VERSION: simulator shots and sealed ipa" || true
+          git push || true
