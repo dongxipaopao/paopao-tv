@@ -82,8 +82,9 @@ jobs:
       - name: Apple TV simulator screenshots
         continue-on-error: true
         run: |
-          set -x
           mkdir -p shots
+          exec > >(tee shots/screenshots.log) 2>&1
+          set -x
           DEV=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key|test("tvOS")) | .value[] | select(.isAvailable)][0].udid')
           echo "device=$DEV"
           xcrun simctl boot "$DEV" || true
@@ -122,6 +123,8 @@ jobs:
             echo "no selftest output" > shots/selftest.txt
           fi
           cat shots/selftest.txt || true
+          ls -la shots
+          md5 shots/*.png || true
           xcrun simctl spawn "$DEV" log show --last 180s --predicate 'process == "PaopaoTV" OR eventMessage CONTAINS "PaopaoTV"' > shots/applog.txt 2>&1 || true
           wc -l shots/applog.txt || true
           ls -la shots
