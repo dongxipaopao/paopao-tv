@@ -14,16 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Asset catalogue (layered tvOS icon, App Store icon, Top Shelf)
+      - name: Asset catalogue (layered tvOS icon, Top Shelf)
+        continue-on-error: true
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          mkdir -p shots
           if python3 -c "import PIL" 2>/dev/null; then PY=python3; else
             python3 -m venv /tmp/icons-venv
             /tmp/icons-venv/bin/pip install --quiet pillow
             PY=/tmp/icons-venv/bin/python
           fi
-          $PY tools/make_icons.py
-          find Assets.xcassets -type f | sort
+          $PY tools/make_icons.py 2>&1 | tee shots/assets.log
+          find Assets.xcassets -type f | sort | tee -a shots/assets.log
 
       - name: XcodeGen
         run: |
@@ -33,21 +35,27 @@ jobs:
           echo "/tmp/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
 
       - name: Generate the project
+        continue-on-error: true
         run: |
-          set -euo pipefail
-          xcodegen generate
+          set -uo pipefail
+          mkdir -p shots
+          xcodegen generate 2>&1 | tee shots/xcodegen.log
           ls -la
 
       - name: Build tvOS
+        continue-on-error: true
         run: |
+          mkdir -p shots
           set -o pipefail
           xcodebuild -project PaopaoTV.xcodeproj -scheme PaopaoTV -configuration Release \
             -sdk appletvos -destination 'generic/platform=tvOS' \
-            -derivedDataPath dd-tv CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tail -120
+            -derivedDataPath dd-tv CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tee shots/device-build.log | tail -120
 
       - name: Package the IPA
+        if: always()
+        continue-on-error: true
         run: |
-          set -euo pipefail
+          set -uo pipefail
           APP=$(find dd-tv/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
           echo "app=$APP"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist" || true
@@ -60,23 +68,27 @@ jobs:
           ls -lh out
 
       - name: Build for the Apple TV simulator
+        continue-on-error: true
         run: |
+          mkdir -p shots
           set -o pipefail
           xcodebuild -project PaopaoTV.xcodeproj -scheme PaopaoTV -configuration Debug \
             -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' \
-            -derivedDataPath dd-sim CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tail -60
-          find dd-sim/Build/Products -name 'PaopaoTV.app' -maxdepth 3
+            -derivedDataPath dd-sim CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tee shots/sim-build.log | tail -80
+          find dd-sim/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | tee shots/sim-app-path.txt
 
       - name: Apple TV simulator screenshots
         continue-on-error: true
         run: |
           set -x
+          mkdir -p shots
           DEV=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key|test("tvOS")) | .value[] | select(.isAvailable)][0].udid')
           echo "device=$DEV"
           xcrun simctl boot "$DEV" || true
           xcrun simctl bootstatus "$DEV" -b || true
           APP=$(find dd-sim/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
           echo "app=$APP"
+          if [ -z "$APP" ]; then echo "no simulator app built, skipping capture" | tee shots/no-app.txt; exit 0; fi
           file "$APP/PaopaoTV" || true
           codesign -f -s - --timestamp=none --deep "$APP" || true
           codesign -dv "$APP" 2>&1 | head -5 || true
@@ -100,18 +112,25 @@ jobs:
           ls -la shots
 
       - name: Seal the IPA and commit the results
+        if: always()
+        continue-on-error: true
         env:
           PAOPAO_KEY: ${{ secrets.PAOPAO_KEY }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          mkdir -p shots
           if python3 -c "import cryptography" 2>/dev/null; then PY=python3; else
             python3 -m venv /tmp/seal-venv
             /tmp/seal-venv/bin/pip install --quiet cryptography
             PY=/tmp/seal-venv/bin/python
           fi
-          $PY seal.py enc "out/PaopaoTV-tvOS-$VERSION.ipa" "out/PaopaoTV-tvOS-$VERSION.ipa.enc"
+          if [ -f "out/PaopaoTV-tvOS-$VERSION.ipa" ]; then
+            $PY seal.py enc "out/PaopaoTV-tvOS-$VERSION.ipa" "out/PaopaoTV-tvOS-$VERSION.ipa.enc"
+          else
+            echo "no ipa to seal" | tee shots/no-ipa.txt
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f shots out/*.enc
+          git add -f shots out/*.enc 2>/dev/null || git add -f shots
           git commit -m "build $VERSION: simulator shots and sealed ipa" || true
           git push || true
