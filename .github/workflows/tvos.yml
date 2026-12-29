@@ -14,30 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: App icon from the 1024 mark
-        continue-on-error: true
+      - name: Asset catalogue (layered tvOS icon, App Store icon, Top Shelf)
         run: |
           set -euo pipefail
-          mkdir -p "Assets.xcassets/App Icon & Top Shelf Image.appiconset"
-          D="Assets.xcassets/App Icon & Top Shelf Image.appiconset"
-          cp Assets-icon-1024.png "$D/AppIcon-4000x2400.png"
-          sips -Z 2400 "$D/AppIcon-4000x2400.png" > /dev/null
-          sips --padToHeightWidth 2400 4000 --padColor 0C0F17 "$D/AppIcon-4000x2400.png" > /dev/null
-          cp Assets-icon-1024.png "$D/AppIcon-1280x768.png"
-          sips -Z 768 "$D/AppIcon-1280x768.png" > /dev/null
-          sips --padToHeightWidth 768 1280 --padColor 0C0F17 "$D/AppIcon-1280x768.png" > /dev/null
-          printf '%s\n' '{ "images" : [ { "filename" : "AppIcon-1280x768.png", "idiom" : "tv", "scale" : "1x", "size" : "1280x768" }, { "filename" : "AppIcon-4000x2400.png", "idiom" : "tv", "scale" : "1x", "size" : "4000x2400" } ], "info" : { "author" : "xcode", "version" : 1 } }' > "$D/Contents.json"
-          mkdir -p "Assets.xcassets/Top Shelf Image.imageset" "Assets.xcassets/Top Shelf Image Wide.imageset"
-          cp Assets-icon-1024.png "Assets.xcassets/Top Shelf Image.imageset/TopShelf-1920x720.png"
-          sips -Z 720 "Assets.xcassets/Top Shelf Image.imageset/TopShelf-1920x720.png" > /dev/null
-          sips --padToHeightWidth 720 1920 --padColor 0C0F17 "Assets.xcassets/Top Shelf Image.imageset/TopShelf-1920x720.png" > /dev/null
-          cp Assets-icon-1024.png "Assets.xcassets/Top Shelf Image Wide.imageset/TopShelfWide-2320x720.png"
-          sips -Z 720 "Assets.xcassets/Top Shelf Image Wide.imageset/TopShelfWide-2320x720.png" > /dev/null
-          sips --padToHeightWidth 720 2320 --padColor 0C0F17 "Assets.xcassets/Top Shelf Image Wide.imageset/TopShelfWide-2320x720.png" > /dev/null
-          printf '%s\n' '{ "images" : [ { "filename" : "TopShelf-1920x720.png", "idiom" : "tv", "scale" : "1x" } ], "info" : { "author" : "xcode", "version" : 1 } }' > "Assets.xcassets/Top Shelf Image.imageset/Contents.json"
-          printf '%s\n' '{ "images" : [ { "filename" : "TopShelfWide-2320x720.png", "idiom" : "tv", "scale" : "1x" } ], "info" : { "author" : "xcode", "version" : 1 } }' > "Assets.xcassets/Top Shelf Image Wide.imageset/Contents.json"
-          printf '%s\n' '{ "info" : { "author" : "xcode", "version" : 1 } }' > Assets.xcassets/Contents.json
-          find Assets.xcassets -type f
+          python3 -m pip install --quiet --disable-pip-version-check pillow || pip3 install --quiet --user pillow
+          python3 tools/make_icons.py
+          find Assets.xcassets -type f | sort
 
       - name: XcodeGen
         run: |
