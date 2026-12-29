@@ -39,11 +39,14 @@ def write(path, obj):
 
 
 def main():
-    for sub in ["App Icon - App Store.imagestack", "App Icon.imagestack",
+    stale = os.path.join(APP, "App Icon - App Store.imagestack")
+    if os.path.isdir(stale):
+        import shutil
+        shutil.rmtree(stale)
+    for sub in ["App Icon.imagestack",
                 "Top Shelf Image.imageset", "Top Shelf Image Wide.imageset"]:
         os.makedirs(os.path.join(APP, sub), exist_ok=True)
 
-    composite(1280, 768).save(os.path.join(APP, "App Icon - App Store.imagestack", "Front.png"))
     gradient(4000, 2400).save(os.path.join(APP, "App Icon.imagestack", "Back.png"))
     triangle(4000, 2400).save(os.path.join(APP, "App Icon.imagestack", "Front.png"))
     composite(1920, 720).save(os.path.join(APP, "Top Shelf Image.imageset", "TopShelf.png"))
@@ -51,13 +54,10 @@ def main():
 
     write(os.path.join(ROOT, "Contents.json"), {"info": INFO})
     write(os.path.join(APP, "Contents.json"), {"assets": [
-        {"filename": "App Icon - App Store.imagestack", "idiom": "tv", "role": "primary-app-icon", "size": "1280x768"},
         {"filename": "App Icon.imagestack", "idiom": "tv", "role": "primary-app-icon", "size": "4000x2400"},
         {"filename": "Top Shelf Image.imageset", "idiom": "tv", "role": "top-shelf-image", "size": "1920x720"},
         {"filename": "Top Shelf Image Wide.imageset", "idiom": "tv", "role": "top-shelf-image-wide", "size": "2320x720"}],
         "info": INFO})
-    write(os.path.join(APP, "App Icon - App Store.imagestack", "Contents.json"),
-          {"layers": [{"filename": "Front.png", "idiom": "tv"}], "info": INFO})
     write(os.path.join(APP, "App Icon.imagestack", "Contents.json"),
           {"layers": [{"filename": "Back.png", "idiom": "tv"}, {"filename": "Front.png", "idiom": "tv"}], "info": INFO})
     write(os.path.join(APP, "Top Shelf Image.imageset", "Contents.json"),
