@@ -1,0 +1,173 @@
+import Foundation
+import SwiftUI
+
+enum LoadPhase: Equatable {
+    case idle, loading, ready, failed(String)
+}
+
+@MainActor
+final class Store: ObservableObject {
+    @Published var sources: [Source] = []
+    @Published var catalog = Catalog()
+    @Published var phase: LoadPhase = .idle
+    @Published var progress: String = ""
+    @Published var recent: [PlayRecord] = []
+    @Published var favorites: Set<String> = []
+
+    private let dir: URL = {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        let d = base.appendingPathComponent("PaopaoTV", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }()
+
+    init() {
+        load()
+        if Demo.isOn {
+            catalog = Demo.catalog()
+            recent = Demo.recent
+            phase = .ready
+        }
+    }
+
+    // MARK: Persistence
+
+    private func url(_ name: String) -> URL { dir.appendingPathComponent(name) }
+
+    private func load() {
+        let dec = JSONDecoder()
+        if let d = try? Data(contentsOf: url("sources.json")), let s = try? dec.decode([Source].self, from: d) {
+            sources = s
+        }
+        if let d = try? Data(contentsOf: url("catalog.json")), let c = try? dec.decode(Catalog.self, from: d) {
+            catalog = c
+        }
+        if let d = try? Data(contentsOf: url("recent.json")), let r = try? dec.decode([PlayRecord].self, from: d) {
+            recent = r
+        }
+        if let d = try? Data(contentsOf: url("favorites.json")), let f = try? dec.decode([String].self, from: d) {
+            favorites = Set(f)
+        }
+        if !catalog.isEmpty { phase = .ready }
+    }
+
+    private func save() {
+        let enc = JSONEncoder()
+        if let d = try? enc.encode(sources) { try? d.write(to: url("sources.json")) }
+        if let d = try? enc.encode(catalog) { try? d.write(to: url("catalog.json")) }
+        if let d = try? enc.encode(recent) { try? d.write(to: url("recent.json")) }
+        if let d = try? enc.encode(Array(favorites)) { try? d.write(to: url("favorites.json")) }
+    }
+
+    // MARK: Sources
+
+    func add(_ source: Source) {
+        sources.append(source)
+        save()
+        Task { await refresh() }
+    }
+
+    func remove(_ source: Source) {
+        sources.removeAll { $0.id == source.id }
+        catalog.channels.removeAll { $0.sourceName == source.name }
+        catalog.movies.removeAll { $0.sourceName == source.name }
+        catalog.series.removeAll { $0.sourceName == source.name }
+        save()
+    }
+
+    // MARK: Refresh
+
+    func refresh() async {
+        if Demo.isOn {
+            catalog = Demo.catalog()
+            recent = Demo.recent
+            phase = .ready
+            return
+        }
+        guard !sources.isEmpty else { phase = .ready; return }
+        phase = .loading
+        var next = Catalog()
+
+        for source in sources {
+            progress = "正在读取 \(source.name)"
+            switch source.kind {
+            case .m3u:
+                do {
+                    let data = try await Net.get(source.url, timeout: 40)
+                    let text = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
+                    let parsed = M3U.parse(text, sourceName: source.name)
+                    next.channels += parsed.channels
+                    next.movies += parsed.movies
+                    next.series += parsed.series
+                } catch {
+                    progress = "\(source.name) 读取失败：\(error.localizedDescription)"
+                }
+            case .xtream:
+                await Xtream.load(source,
+                                  onChannels: { next.channels += $0 },
+                                  onMovies: { next.movies += $0 },
+                                  onSeries: { next.series += $0 })
+                let guide = await Xtream.guide(source)
+                if !guide.isEmpty {
+                    progress = "正在读取 \(source.name) 的节目表"
+                    var byChannel: [String: [Program]] = [:]
+                    for p in guide { byChannel[p.channelID, default: []].append(p) }
+                    next.programs.merge(byChannel) { a, b in a + b }
+                }
+            }
+        }
+
+        next.updated = Date()
+        // Keep the previous catalogue when a refresh comes back empty: a failed fetch must not wipe the app.
+        if next.isEmpty && !catalog.isEmpty {
+            phase = .failed("这次刷新没有取到内容，先保留上一次的列表")
+            progress = ""
+            return
+        }
+        catalog = next
+        progress = ""
+        phase = .ready
+        save()
+    }
+
+    // MARK: Lookups
+
+    var channelGroups: [String] { catalog.channelGroups() }
+
+    func channels(in group: String?) -> [Channel] {
+        guard let group else { return catalog.channels }
+        return catalog.channels.filter { $0.group == group }
+    }
+
+    func programs(for channel: Channel) -> [Program] {
+        if let id = channel.tvgID, !id.isEmpty, let list = catalog.programs[id], !list.isEmpty { return list }
+        return catalog.programs[channel.id] ?? []
+    }
+
+    func nowPlaying(_ channel: Channel) -> (Program?, Program?) {
+        let list = programs(for: channel)
+        let now = list.first { $0.now }
+        let nextIndex = list.firstIndex { $0.start > Date() }
+        let next = nextIndex.map { list[$0] }
+        return (now, next)
+    }
+
+    func source(named name: String) -> Source? { sources.first { $0.name == name } }
+
+    // MARK: Playing history and favorites
+
+    func remember(_ record: PlayRecord) {
+        recent.removeAll { $0.url == record.url }
+        recent.insert(record, at: 0)
+        if recent.count > 24 { recent = Array(recent.prefix(24)) }
+        save()
+    }
+
+    func isFavorite(_ id: String) -> Bool { favorites.contains(id) }
+
+    func toggleFavorite(_ id: String) {
+        if favorites.contains(id) { favorites.remove(id) } else { favorites.insert(id) }
+        save()
+    }
+}

@@ -1,0 +1,195 @@
+import SwiftUI
+
+@main
+struct PaopaoTVApp: App {
+    @StateObject private var store = Store()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(store)
+                .preferredColorScheme(.dark)
+        }
+    }
+}
+
+enum Tab: String, CaseIterable, Identifiable {
+    case home, live, guide, movies, series, settings
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .home: return "首页"
+        case .live: return "直播"
+        case .guide: return "指南"
+        case .movies: return "电影"
+        case .series: return "剧集"
+        case .settings: return "设置"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .home: return "house.fill"
+        case .live: return "dot.radiowaves.left.and.right"
+        case .guide: return "calendar"
+        case .movies: return "film.fill"
+        case .series: return "rectangle.stack.fill"
+        case .settings: return "gearshape.fill"
+        }
+    }
+}
+
+/// What the player is showing.
+struct PlayTarget: Identifiable, Equatable {
+    let id = UUID()
+    var title: String
+    var subtitle: String
+    var url: String
+    var poster: String?
+    var channelID: String = ""
+    var live: Bool = false
+    static func == (a: PlayTarget, b: PlayTarget) -> Bool { a.id == b.id }
+}
+
+struct RootView: View {
+    @EnvironmentObject private var store: Store
+    @State private var tab: Tab = Tab(rawValue: Demo.startScreen) ?? .home
+    @State private var detail: MediaItem?
+    @State private var playing: PlayTarget?
+    @State private var selectedChannel: Channel?
+    @State private var now = Date()
+
+    private let clock = Timer.publish(every: 20, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        ZStack {
+            T.backdrop.ignoresSafeArea()
+
+            if store.catalog.isEmpty && store.sources.isEmpty {
+                WelcomeView { tab = .settings }
+            } else {
+                page
+            }
+
+            VStack {
+                TopBar(tab: $tab, now: now)
+                Spacer()
+            }
+
+            if store.phase == .loading {
+                LoadingOverlay(text: store.progress)
+            }
+
+            if let item = detail {
+                DetailView(item: item,
+                           close: { detail = nil },
+                           play: { target in
+                               detail = nil
+                               playing = target
+                           })
+            }
+
+            if let target = playing {
+                PlayerView(target: target, close: {
+                    playing = nil
+                })
+            }
+        }
+        .onReceive(clock) { now = $0 }
+        .task {
+            if store.phase == .idle { await store.refresh() }
+        }
+    }
+
+    @ViewBuilder private var page: some View {
+        switch tab {
+        case .home:
+            HomeView(open: { detail = $0 }, play: { playing = $0 })
+        case .live:
+            LiveView(play: { playing = $0 })
+        case .guide:
+            GuideView(play: { playing = $0 })
+        case .movies:
+            BrowseView(kind: .movie, open: { detail = $0 })
+        case .series:
+            BrowseView(kind: .series, open: { detail = $0 })
+        case .settings:
+            SettingsView()
+        }
+    }
+}
+
+// MARK: - Top bar
+
+struct TopBar: View {
+    @Binding var tab: Tab
+    var now: Date
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            HStack(spacing: 4) {
+                ForEach(Tab.allCases) { item in
+                    CapsuleButton(title: item.title, icon: item.icon, current: tab == item) {
+                        tab = item
+                    }
+                }
+            }
+            .padding(6)
+            .glass(40)
+
+            HStack {
+                Spacer()
+                HStack(spacing: 10) {
+                    Text(hm(now))
+                        .font(.system(size: 26, weight: .medium))
+                        .monospacedDigit()
+                        .foregroundColor(.white)
+                }
+                .padding(.horizontal, 24)
+                .frame(height: 60)
+                .glass(30)
+                .padding(.trailing, 42)
+            }
+            .padding(.top, 6)
+        }
+        .padding(.top, 44)
+    }
+}
+
+// MARK: - Empty state
+
+struct WelcomeView: View {
+    var openSettings: () -> Void
+
+    var body: some View {
+        VStack(spacing: 26) {
+            Image(systemName: "play.tv.fill")
+                .font(.system(size: 90, weight: .semibold))
+                .foregroundColor(.white.opacity(0.9))
+            Text("Paopao TV")
+                .font(.system(size: 64, weight: .bold))
+            Text("你自己的播放列表，在 Apple TV 上。\n添加一个 M3U 链接或 Xtream 账号就能开始。")
+                .font(.system(size: 26))
+                .multilineTextAlignment(.center)
+                .foregroundColor(T.dim)
+                .lineSpacing(6)
+            CapsuleButton(title: "添加播放列表", icon: "plus", current: true, action: openSettings)
+                .padding(.top, 10)
+        }
+        .padding(.bottom, 60)
+    }
+}
+
+struct LoadingOverlay: View {
+    var text: String
+    var body: some View {
+        VStack(spacing: 18) {
+            ProgressView()
+            Text(text.isEmpty ? "正在加载" : text)
+                .font(.system(size: 22, weight: .medium))
+                .foregroundColor(T.dim)
+        }
+        .padding(.horizontal, 46)
+        .padding(.vertical, 34)
+        .glass(34)
+    }
+}

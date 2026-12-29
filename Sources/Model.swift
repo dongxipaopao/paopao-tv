@@ -1,0 +1,122 @@
+import Foundation
+
+// MARK: - Playlist source
+
+enum SourceKind: String, Codable, CaseIterable, Identifiable {
+    case m3u, xtream
+    var id: String { rawValue }
+    var label: String { self == .m3u ? "M3U 播放列表" : "Xtream 账号" }
+}
+
+struct Source: Identifiable, Codable, Equatable {
+    var id = UUID()
+    var name: String
+    var kind: SourceKind
+    var url: String = ""
+    var username: String = ""
+    var password: String = ""
+}
+
+// MARK: - Catalogue
+
+struct Channel: Identifiable, Codable, Hashable {
+    var id: String
+    var name: String
+    var url: String
+    var logo: String?
+    var group: String
+    var number: Int = 0
+    var tvgID: String?
+    var sourceName: String = ""
+}
+
+enum MediaKind: String, Codable, Hashable { case movie, series }
+
+struct MediaItem: Identifiable, Codable, Hashable {
+    var id: String
+    var name: String
+    var poster: String?
+    var group: String
+    var kind: MediaKind
+    var streamURL: String = ""
+    var seriesID: String = ""
+    var container: String = "mp4"
+    var rating: String = ""
+    var year: String = ""
+    var plot: String = ""
+    var sourceName: String = ""
+}
+
+struct Episode: Identifiable, Codable, Hashable {
+    var id: String
+    var title: String
+    var season: Int
+    var number: Int
+    var url: String
+    var poster: String?
+}
+
+struct Program: Identifiable, Codable, Hashable {
+    var channelID: String
+    var title: String
+    var desc: String
+    var start: Date
+    var end: Date
+    var id: String { channelID + "@" + String(Int(start.timeIntervalSince1970)) }
+    var now: Bool { let t = Date(); return t >= start && t < end }
+    var progress: Double {
+        let total = end.timeIntervalSince(start)
+        guard total > 0 else { return 0 }
+        return min(1, max(0, Date().timeIntervalSince(start) / total))
+    }
+}
+
+struct PlayRecord: Codable, Hashable {
+    var title: String
+    var subtitle: String
+    var url: String
+    var poster: String?
+    var channelID: String = ""
+    var updated: Date = Date()
+}
+
+/// What a refresh produced.
+struct Catalog: Codable {
+    var channels: [Channel] = []
+    var movies: [MediaItem] = []
+    var series: [MediaItem] = []
+    var programs: [String: [Program]] = [:]
+    var updated: Date = .distantPast
+
+    var isEmpty: Bool { channels.isEmpty && movies.isEmpty && series.isEmpty }
+
+    func groups(_ items: [MediaItem]) -> [String] {
+        var seen = Set<String>()
+        var out: [String] = []
+        for i in items where !i.group.isEmpty && !seen.contains(i.group) {
+            seen.insert(i.group); out.append(i.group)
+        }
+        return out.sorted()
+    }
+
+    func channelGroups() -> [String] {
+        var seen = Set<String>()
+        var out: [String] = []
+        for c in channels where !c.group.isEmpty && !seen.contains(c.group) {
+            seen.insert(c.group); out.append(c.group)
+        }
+        return out.sorted()
+    }
+}
+
+// MARK: - Small helpers
+
+extension String {
+    var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
+}
+
+func hm(_ date: Date) -> String {
+    let f = DateFormatter()
+    f.dateFormat = "HH:mm"
+    return f.string(from: date)
+}
