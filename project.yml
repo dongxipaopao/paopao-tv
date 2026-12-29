@@ -1,0 +1,42 @@
+name: PaopaoTV
+options:
+  deploymentTarget:
+    tvOS: '17.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '1'
+targets:
+  PaopaoTV:
+    type: application
+    platform: tvOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Paopao TV
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsArbitraryLoadsForMedia: true
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: 读取你局域网里的播放列表和节目单。
+        GCSupportsControllerUserInteraction: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.dongxipaopao.paopaotv
+      PRODUCT_NAME: PaopaoTV
+      TARGETED_DEVICE_FAMILY: '3'
+      ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+schemes:
+  PaopaoTV:
+    build:
+      targets:
+        PaopaoTV: all
