@@ -6,6 +6,8 @@ struct BrowseView: View {
     var open: (MediaItem) -> Void
 
     @State private var group: String = "全部"
+    @State private var sorted = false
+    @State private var favouritesOnly = false
 
     private var items: [MediaItem] {
         kind == .movie ? store.catalog.movies : store.catalog.series
@@ -14,7 +16,13 @@ struct BrowseView: View {
         ["全部"] + store.catalog.groups(items)
     }
     private var shown: [MediaItem] {
-        group == "全部" ? items : items.filter { $0.group == group }
+        var list = items
+        if favouritesOnly { list = list.filter { store.isFavorite($0.id) } }
+        if group != "全部" { list = list.filter { $0.group == group } }
+        if sorted {
+            list = list.sorted { (Double($0.rating) ?? 0) > (Double($1.rating) ?? 0) }
+        }
+        return list
     }
 
     private let columns = [GridItem(.adaptive(minimum: 230, maximum: 240), spacing: 36)]
@@ -22,7 +30,14 @@ struct BrowseView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 14) {
+                HStack(spacing: 12) {
+                    CapsuleButton(title: "最新", icon: "sparkles", current: false) { }
+                    CapsuleButton(title: "评分最高", icon: "star.fill", current: false) {
+                        sorted = true
+                    }
+                    CapsuleButton(title: "我的收藏", icon: "heart.fill", current: false) {
+                        favouritesOnly = true
+                    }
                     ForEach(groups, id: \.self) { name in
                         CapsuleButton(title: name, current: group == name) { group = name }
                     }

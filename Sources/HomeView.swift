@@ -209,15 +209,34 @@ struct Row<Content: View>: View {
 struct PosterCard: View {
     var item: MediaItem
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             ArtCard(width: 230, height: 345) {
-                Art(url: item.poster, title: item.name, seed: item.name.hashValue)
+                ZStack(alignment: .topTrailing) {
+                    Art(url: item.poster, title: item.name, seed: item.name.hashValue)
+                    if !item.rating.isEmpty, item.rating != "0" {
+                        HStack(spacing: 3) {
+                            Text("IMDb")
+                                .font(.system(size: 12, weight: .heavy))
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 4)
+                                .padding(.vertical, 1)
+                                .background(RoundedRectangle(cornerRadius: 3).fill(T.imdb))
+                            Text(item.rating)
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundColor(.white)
+                        }
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(Color.black.opacity(0.62)))
+                        .padding(10)
+                    }
+                }
             }
             Text(item.name)
                 .font(.system(size: 23, weight: .semibold))
                 .lineLimit(1)
                 .frame(width: 230, alignment: .leading)
-            Text(item.group)
+            Text(item.year.isEmpty ? item.group : item.year)
                 .font(.system(size: 20))
                 .foregroundColor(T.faint)
                 .lineLimit(1)

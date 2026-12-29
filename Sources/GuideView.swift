@@ -1,135 +1,248 @@
 import SwiftUI
 
+/// TV guide as a time grid: a time ruler, a red "now" line, a channel column and
+/// programme blocks laid out on the same axis, like the television build of the app.
 struct GuideView: View {
     @EnvironmentObject private var store: Store
     var play: (PlayTarget) -> Void
 
-    private var channelsWithGuide: [Channel] {
+    private let windowMinutes: Double = 270
+    private let trackWidth: CGFloat = 1490
+    private let channelColumn: CGFloat = 220
+
+    @State private var focusProgram: Program?
+    @State private var focusChannel: Channel?
+
+    private var windowStart: Date {
+        let now = Date()
+        let comps = Calendar.current.dateComponents([.minute], from: now)
+        let minutes = Double(comps.minute ?? 0)
+        let floored = now.addingTimeInterval(-minutes * 60).addingTimeInterval(-30 * 60)
+        return floored
+    }
+    private var scale: CGFloat { trackWidth / CGFloat(windowMinutes) }
+    private var nowX: CGFloat {
+        CGFloat(Date().timeIntervalSince(windowStart) / 60) * scale
+    }
+
+    private var rows: [Channel] {
         store.catalog.channels.filter { !store.programs(for: $0).isEmpty }
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 16) {
-                Text("电视指南")
-                    .font(.system(size: 40, weight: .bold))
-                Text(dayLabel(Date()))
-                    .font(.system(size: 22, weight: .medium))
-                    .foregroundColor(T.dim)
-                Spacer()
-            }
-            .padding(.leading, 96)
+        VStack(alignment: .leading, spacing: 0) {
+            header
+            ruler
+            grid
+        }
+        .padding(.top, 142)
+        .background(T.backdrop.ignoresSafeArea())
+    }
 
-            if channelsWithGuide.isEmpty {
-                VStack(spacing: 14) {
-                    Image(systemName: "calendar.badge.clock")
-                        .font(.system(size: 46))
-                        .foregroundColor(T.faint)
-                    Text("这个播放列表没有节目单")
-                        .font(.system(size: 24))
-                        .foregroundColor(T.dim)
-                    Text("Xtream 账号会带上 XMLTV 节目表，有节目单后这里会显示每个频道正在播什么。")
-                        .font(.system(size: 19))
-                        .foregroundColor(T.faint)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 140)
-            } else {
-                ScrollView(.vertical, showsIndicators: false) {
-                    LazyVStack(alignment: .leading, spacing: 12) {
-                        ForEach(channelsWithGuide) { channel in
-                            GuideRow(channel: channel, programs: store.programs(for: channel)) {
-                                play(PlayTarget(title: channel.name,
-                                                subtitle: store.nowPlaying(channel).0?.title ?? "",
-                                                url: channel.url,
-                                                poster: channel.logo,
-                                                channelID: channel.id,
-                                                live: true))
-                            }
-                        }
+    // MARK: Header
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                CapsuleButton(title: "收藏频道", icon: "star", current: false) { }
+                CapsuleButton(title: dayLabel(Date()), icon: "calendar", current: false) { }
+            }
+            .padding(.bottom, 6)
+
+            if let program = focusProgram {
+                Text(program.title)
+                    .font(.system(size: 44, weight: .bold))
+                    .lineLimit(1)
+                HStack(spacing: 12) {
+                    if let channel = focusChannel {
+                        Text("\(channel.number)")
+                            .font(.system(size: 15, weight: .semibold))
+                            .padding(.horizontal, 7).padding(.vertical, 3)
+                            .background(RoundedRectangle(cornerRadius: 4).fill(Color.white.opacity(0.18)))
+                        Text(channel.name).font(.system(size: 19, weight: .medium))
+                        Text("·").foregroundColor(T.faint)
                     }
-                    .padding(.horizontal, 96)
-                    .padding(.bottom, 90)
+                    Text("\(hm(program.start)) – \(hm(program.end))")
+                        .font(.system(size: 19))
+                        .foregroundColor(.white.opacity(0.8))
+                    if program.now {
+                        Text("直播中")
+                            .font(.system(size: 15, weight: .bold))
+                            .padding(.horizontal, 9).padding(.vertical, 3)
+                            .background(RoundedRectangle(cornerRadius: 4).fill(T.live))
+                    }
                 }
+                if !program.desc.isEmpty {
+                    Text(program.desc)
+                        .font(.system(size: 19))
+                        .foregroundColor(.white.opacity(0.65))
+                        .lineLimit(1)
+                        .frame(width: 1100, alignment: .leading)
+                }
+            } else {
+                Text("电视指南")
+                    .font(.system(size: 44, weight: .bold))
+                Text("把焦点移到节目上，这里显示它的详情。按确认键转到这个频道。")
+                    .font(.system(size: 19))
+                    .foregroundColor(T.dim)
             }
         }
-        .padding(.top, 150)
+        .padding(.leading, 96)
+        .padding(.bottom, 16)
+    }
+
+    // MARK: Ruler
+
+    private var ruler: some View {
+        HStack(spacing: 0) {
+            Color.clear.frame(width: channelColumn)
+            ZStack(alignment: .topLeading) {
+                ForEach(0...9, id: \.self) { i in
+                    let minutes = Double(i) * 30
+                    if minutes <= windowMinutes {
+                        Text(hm(windowStart.addingTimeInterval(minutes * 60)))
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundColor(T.faint)
+                            .offset(x: CGFloat(minutes) * scale + 4)
+                    }
+                }
+            }
+            .frame(width: trackWidth, height: 22, alignment: .topLeading)
+        }
+        .padding(.leading, 96)
+        .padding(.trailing, 96)
+    }
+
+    // MARK: Grid
+
+    private var grid: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            ZStack(alignment: .topLeading) {
+                VStack(spacing: 10) {
+                    ForEach(rows) { channel in
+                        GuideGridRow(channel: channel,
+                                     programs: visiblePrograms(channel),
+                                     windowStart: windowStart,
+                                     scale: scale,
+                                     channelColumn: channelColumn,
+                                     trackWidth: trackWidth,
+                                     onFocus: { program in
+                                         focusProgram = program
+                                         focusChannel = channel
+                                     },
+                                     onSelect: {
+                                         play(PlayTarget(title: channel.name,
+                                                         subtitle: store.nowPlaying(channel).0?.title ?? "",
+                                                         url: channel.url,
+                                                         poster: channel.logo,
+                                                         channelID: channel.id,
+                                                         live: true))
+                                     })
+                    }
+                }
+                .padding(.leading, 96)
+                .padding(.trailing, 96)
+
+                // Now line over the whole grid.
+                Rectangle()
+                    .fill(T.live)
+                    .frame(width: 2)
+                    .frame(maxHeight: .infinity)
+                    .offset(x: 96 + channelColumn + nowX)
+                    .allowsHitTesting(false)
+            }
+            .padding(.bottom, 80)
+        }
+    }
+
+    private func visiblePrograms(_ channel: Channel) -> [Program] {
+        let end = windowStart.addingTimeInterval(windowMinutes * 60)
+        return store.programs(for: channel).filter { $0.end > windowStart && $0.start < end }
     }
 }
 
-struct GuideRow: View {
+struct GuideGridRow: View {
     var channel: Channel
     var programs: [Program]
-    var play: () -> Void
-
-    private var window: [Program] {
-        let now = Date()
-        let start = now.addingTimeInterval(-15 * 60)
-        let end = now.addingTimeInterval(5 * 3600)
-        return programs.filter { $0.end > start && $0.start < end }
-    }
+    var windowStart: Date
+    var scale: CGFloat
+    var channelColumn: CGFloat
+    var trackWidth: CGFloat
+    var onFocus: (Program) -> Void
+    var onSelect: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: 18) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(channel.name)
-                    .font(.system(size: 21, weight: .semibold))
-                    .lineLimit(1)
-                Text(channel.group)
-                    .font(.system(size: 17))
-                    .foregroundColor(T.faint)
-                    .lineLimit(1)
-            }
-            .frame(width: 210, alignment: .leading)
-            .padding(.top, 14)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(window) { p in
-                        Button(action: play) {
-                            ProgrammeBlock(program: p)
-                        }
-                        .buttonStyle(.plain)
+        HStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Text("\(channel.number)")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundColor(.white.opacity(0.7))
+                    .frame(width: 34, height: 34)
+                    .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.14)))
+                ZStack {
+                    RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.1))
+                    if let logo = channel.logo, !logo.isEmpty {
+                        Art(url: logo, title: channel.name, seed: channel.name.hashValue)
                     }
                 }
-                .padding(.vertical, 8)
+                .frame(width: 46, height: 30)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+                Text(channel.name)
+                    .font(.system(size: 19, weight: .medium))
+                    .lineLimit(1)
+                Spacer(minLength: 0)
             }
+            .padding(.horizontal, 12)
+            .frame(width: channelColumn, height: 62)
+
+            ZStack(alignment: .topLeading) {
+                ForEach(programs) { program in
+                    let x = CGFloat(program.start.timeIntervalSince(windowStart) / 60) * scale
+                    let w = max(40, CGFloat(program.end.timeIntervalSince(program.start) / 60) * scale - 4)
+                    Button {
+                        onSelect()
+                    } label: {
+                        GuideCell(program: program, width: w, onFocus: { onFocus(program) })
+                    }
+                    .buttonStyle(.plain)
+                    .offset(x: max(0, x))
+                }
+            }
+            .frame(width: trackWidth, height: 62, alignment: .topLeading)
         }
+        .frame(height: 62)
     }
 }
 
-struct ProgrammeBlock: View {
+struct GuideCell: View {
     var program: Program
+    var width: CGFloat
+    var onFocus: () -> Void
     @Environment(\.isFocused) private var focused
 
-    private var width: CGFloat {
-        let minutes = max(15, program.end.timeIntervalSince(program.start) / 60)
-        return min(520, CGFloat(minutes) * 2.6)
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(hm(program.start))
-                .font(.system(size: 16, weight: .medium))
-                .foregroundColor(focused ? T.focusFG.opacity(0.6) : T.faint)
+        VStack(alignment: .leading, spacing: 4) {
             Text(program.title)
-                .font(.system(size: 20, weight: .semibold))
-                .lineLimit(2)
-            if program.now {
-                ProgressView(value: program.progress)
-                    .tint(focused ? T.focusFG : .white)
-                    .frame(width: width - 32)
-            }
+                .font(.system(size: 19, weight: .semibold))
+                .lineLimit(1)
+            Text("\(hm(program.start)) – \(hm(program.end))")
+                .font(.system(size: 16))
+                .foregroundColor(focused ? T.focusFG.opacity(0.6) : T.faint)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .frame(width: width, height: 96, alignment: .leading)
-        .foregroundColor(focused ? T.focusFG : Color.white.opacity(0.9))
+        .padding(.horizontal, 14)
+        .frame(width: width, height: 58, alignment: .leading)
+        .foregroundColor(focused ? T.focusFG : Color.white.opacity(0.92))
         .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(focused ? T.focusBG : (program.now ? Color.white.opacity(0.16) : Color.white.opacity(0.06)))
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(focused ? T.focusBG : Color.white.opacity(program.now ? 0.16 : 0.07))
         )
-        .scaleEffect(focused ? 1.03 : 1.0)
-        .animation(.spring(response: 0.26, dampingFraction: 0.7), value: focused)
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(Color.white.opacity(focused ? 0 : 0.05), lineWidth: 1)
+        )
+        .animation(.easeOut(duration: 0.12), value: focused)
+        .onChange(of: focused) { _, isOn in
+            if isOn { onFocus() }
+        }
     }
 }

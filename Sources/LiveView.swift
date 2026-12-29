@@ -1,6 +1,9 @@
 import SwiftUI
 import AVFoundation
 
+/// Live TV, laid out like the television build of the app it follows:
+/// the channel plays behind the page, its programme sits top left, then a row of
+/// category capsules, a row of channel cards and the next programmes of the channel.
 struct LiveView: View {
     @EnvironmentObject private var store: Store
     var play: (PlayTarget) -> Void
@@ -13,16 +16,22 @@ struct LiveView: View {
     private var channels: [Channel] { store.channels(in: group) }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 34) {
-            categories
-            channelList
-            preview
+        ZStack(alignment: .topLeading) {
+            backdrop
+
+            VStack(alignment: .leading, spacing: 0) {
+                hero
+                Spacer(minLength: 20)
+                categoryRow
+                channelRow
+                upcomingRow
+            }
+            .padding(.top, 148)
+            .padding(.bottom, 44)
         }
-        .padding(.horizontal, 60)
-        .padding(.top, 152)
-        .padding(.bottom, 50)
         .onAppear {
             if selected == nil { selected = channels.first }
+            startPreview()
         }
         .onChange(of: group) { _, _ in
             selected = channels.first
@@ -34,40 +43,114 @@ struct LiveView: View {
         }
     }
 
-    // MARK: Categories
+    // MARK: Video plane
 
-    private var categories: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            LazyVStack(alignment: .leading, spacing: 8) {
-                Button { group = nil; selected = channels.first } label: {
-                    GlassRow(title: "全部频道", count: store.catalog.channels.count, current: group == nil)
-                }
-                .buttonStyle(.plain)
-
-                ForEach(groups, id: \.self) { name in
-                    Button {
-                        group = name
-                        selected = channels.first
-                        startPreview()
-                    } label: {
-                        GlassRow(title: name,
-                                 count: store.catalog.channels.filter { $0.group == name }.count,
-                                 current: group == name)
-                    }
-                    .buttonStyle(.plain)
-                }
+    private var backdrop: some View {
+        ZStack {
+            Color.black
+            if let previewPlayer {
+                VideoSurface(player: previewPlayer)
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 8)
+            LinearGradient(colors: [.black.opacity(0.82), .black.opacity(0.35), .black.opacity(0.9)],
+                           startPoint: .leading, endPoint: .trailing)
+            LinearGradient(colors: [.black.opacity(0.75), .clear, .black.opacity(0.85)],
+                           startPoint: .top, endPoint: .bottom)
         }
-        .frame(width: 380)
+        .ignoresSafeArea()
     }
 
-    // MARK: Channels
+    // MARK: Programme header
 
-    private var channelList: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            LazyVStack(alignment: .leading, spacing: 10) {
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let selected {
+                HStack(spacing: 14) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.white.opacity(0.12))
+                        if let logo = selected.logo, !logo.isEmpty {
+                            Art(url: logo, title: selected.name, seed: selected.name.hashValue)
+                        } else {
+                            Text(selected.name).font(.system(size: 13, weight: .bold)).lineLimit(2).padding(4)
+                        }
+                    }
+                    .frame(width: 92, height: 52)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+
+                    Text("直播")
+                        .font(.system(size: 17, weight: .bold))
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(RoundedRectangle(cornerRadius: 5).fill(T.live))
+
+                    Text("\(selected.number)")
+                        .font(.system(size: 17, weight: .semibold))
+                        .padding(.horizontal, 9).padding(.vertical, 4)
+                        .background(RoundedRectangle(cornerRadius: 5).fill(Color.white.opacity(0.18)))
+
+                    Text(selected.name)
+                        .font(.system(size: 19, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.85))
+                }
+
+                let info = store.nowPlaying(selected)
+                Text(info.0?.title ?? selected.name)
+                    .font(.system(size: 52, weight: .bold))
+                    .lineLimit(1)
+                    .padding(.top, 4)
+
+                if let now = info.0 {
+                    HStack(spacing: 14) {
+                        Text("\(hm(now.start)) – \(hm(now.end))")
+                            .font(.system(size: 21, weight: .medium))
+                            .foregroundColor(.white.opacity(0.9))
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color.white.opacity(0.3))
+                            Capsule().fill(Color.white).frame(width: 220 * now.progress)
+                        }
+                        .frame(width: 220, height: 4)
+                        Text(left(now))
+                            .font(.system(size: 21, weight: .medium))
+                            .foregroundColor(.white.opacity(0.9))
+                    }
+                }
+
+                Text(info.0?.desc.isEmpty == false ? (info.0?.desc ?? "") : "\(selected.group) · \(selected.name)")
+                    .font(.system(size: 21))
+                    .foregroundColor(.white.opacity(0.72))
+                    .lineLimit(2)
+                    .frame(width: 1000, alignment: .leading)
+            }
+        }
+        .padding(.leading, 96)
+    }
+
+    private func left(_ program: Program) -> String {
+        let minutes = Int(max(0, program.end.timeIntervalSince(Date())) / 60)
+        return minutes > 60 ? "还剩 \(minutes / 60) 小时 \(minutes % 60) 分钟" : "还剩 \(minutes) 分钟"
+    }
+
+    // MARK: Category capsules
+
+    private var categoryRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 12) {
+                CapsuleButton(title: "全部频道", icon: "line.3.horizontal", current: group == nil) {
+                    group = nil
+                }
+                ForEach(groups, id: \.self) { name in
+                    CapsuleButton(title: name, current: group == name) { group = name }
+                }
+            }
+            .padding(.horizontal, 96)
+            .padding(.vertical, 10)
+        }
+        .padding(.bottom, 6)
+    }
+
+    // MARK: Channel cards
+
+    private var channelRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(spacing: 22) {
                 ForEach(channels) { channel in
                     Button {
                         selected = channel
@@ -79,7 +162,7 @@ struct LiveView: View {
                                         channelID: channel.id,
                                         live: true))
                     } label: {
-                        ChannelRow(channel: channel, onFocus: {
+                        LiveChannelCard(channel: channel, current: selected?.id == channel.id, onFocus: {
                             if selected?.id != channel.id {
                                 selected = channel
                                 startPreview()
@@ -89,88 +172,45 @@ struct LiveView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 8)
+            .padding(.horizontal, 96)
+            .padding(.vertical, 22)
         }
-        .frame(width: 760)
     }
 
-    // MARK: Preview
+    // MARK: Upcoming programmes
 
-    private var preview: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(Color.black.opacity(0.6))
-                if let previewPlayer {
-                    VideoSurface(player: previewPlayer)
-                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                } else if let selected {
-                    VStack(spacing: 14) {
-                        Art(url: selected.logo, title: selected.name, seed: selected.name.hashValue)
-                            .frame(width: 320, height: 180)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        Text(selected.name).font(.system(size: 26, weight: .semibold))
-                    }
-                } else {
-                    Text("选一个频道")
-                        .font(.system(size: 24))
-                        .foregroundColor(T.faint)
-                }
-            }
-            .frame(height: 420)
-            .overlay(alignment: .topLeading) {
-                if selected != nil {
-                    Text("直播")
-                        .font(.system(size: 17, weight: .bold))
-                        .padding(.horizontal, 11).padding(.vertical, 4)
-                        .background(Capsule().fill(T.live))
-                        .padding(16)
-                }
-            }
-
+    private var upcomingRow: some View {
+        Group {
             if let selected {
-                let info = store.nowPlaying(selected)
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(selected.name).font(.system(size: 32, weight: .bold)).lineLimit(1)
-                    if let now = info.0 {
-                        Text("正在播：\(now.title)")
-                            .font(.system(size: 24))
-                            .foregroundColor(.white.opacity(0.9))
-                            .lineLimit(1)
-                        ProgressView(value: now.progress)
-                            .tint(.white)
-                            .frame(width: 420)
-                        HStack(spacing: 12) {
-                            Text(hm(now.start)).font(.system(size: 20)).foregroundColor(T.dim)
-                            Text("-").foregroundColor(T.faint)
-                            Text(hm(now.end)).font(.system(size: 20)).foregroundColor(T.dim)
+                let next = store.programs(for: selected).filter { $0.start > Date() }.prefix(6)
+                if !next.isEmpty {
+                    HStack(spacing: 12) {
+                        ForEach(Array(next)) { program in
+                            HStack(spacing: 10) {
+                                Text(hm(program.start))
+                                    .font(.system(size: 19, weight: .bold))
+                                    .foregroundColor(.white.opacity(0.9))
+                                Text(program.title)
+                                    .font(.system(size: 19))
+                                    .foregroundColor(.white.opacity(0.7))
+                                    .lineLimit(1)
+                            }
+                            .padding(.horizontal, 18)
+                            .frame(height: 44)
+                            .glass(22)
                         }
-                    } else {
-                        Text("没有节目单").font(.system(size: 22)).foregroundColor(T.dim)
+                        Spacer(minLength: 0)
                     }
-                    if let next = info.1 {
-                        Text("接下来：\(hm(next.start))  \(next.title)")
-                            .font(.system(size: 21))
-                            .foregroundColor(T.faint)
-                            .lineLimit(1)
-                    }
+                    .padding(.horizontal, 96)
+                    .padding(.top, 6)
                 }
-                .padding(.top, 4)
             }
-
-            Spacer()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func startPreview() {
         previewPlayer?.pause()
-        guard let selected, let url = URL(string: Net.normalize(selected.url)) else {
-            previewPlayer = nil
-            return
-        }
-        _ = url
+        guard let selected else { previewPlayer = nil; return }
         let p = PlayerFactory.make(url: selected.url)
         p.isMuted = true
         p.play()
@@ -178,54 +218,71 @@ struct LiveView: View {
     }
 }
 
-struct ChannelRow: View {
+struct LiveChannelCard: View {
     @EnvironmentObject private var store: Store
     var channel: Channel
+    var current: Bool
     var onFocus: () -> Void
     @Environment(\.isFocused) private var focused
 
     var body: some View {
-        HStack(spacing: 20) {
+        VStack(alignment: .leading, spacing: 12) {
             ZStack {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(Color.white.opacity(0.08))
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(LinearGradient(colors: [Color(white: 0.22), Color(white: 0.10)],
+                                         startPoint: .top, endPoint: .bottom))
+
                 if let logo = channel.logo, !logo.isEmpty {
                     Art(url: logo, title: channel.name, seed: channel.name.hashValue)
+                        .padding(.horizontal, 34).padding(.top, 22).padding(.bottom, 40)
                 } else {
                     Text(channel.name)
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: 24, weight: .bold))
                         .multilineTextAlignment(.center)
-                        .lineLimit(2)
-                        .padding(6)
+                        .lineLimit(3)
+                        .padding(.horizontal, 22).padding(.bottom, 30)
                 }
-            }
-            .frame(width: 124, height: 70)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
 
-            VStack(alignment: .leading, spacing: 5) {
-                Text(channel.name)
-                    .font(.system(size: 24, weight: .semibold))
-                    .lineLimit(1)
-                Text(store.nowPlaying(channel).0?.title ?? channel.group)
-                    .font(.system(size: 19))
-                    .foregroundColor(focused ? T.focusFG.opacity(0.65) : T.faint)
-                    .lineLimit(1)
+                VStack {
+                    HStack {
+                        Text("\(channel.number)")
+                            .font(.system(size: 15, weight: .bold))
+                            .padding(.horizontal, 7).padding(.vertical, 2)
+                            .background(RoundedRectangle(cornerRadius: 4).fill(Color.black.opacity(0.55)))
+                        Spacer()
+                    }
+                    Spacer()
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color.white.opacity(0.28))
+                            Capsule().fill(Color.white)
+                                .frame(width: geo.size.width * (store.nowPlaying(channel).0?.progress ?? 0))
+                        }
+                    }
+                    .frame(height: 4)
+                }
+                .padding(10)
             }
-            Spacer(minLength: 0)
-            Text("\(channel.number)")
-                .font(.system(size: 18, weight: .medium))
-                .monospacedDigit()
-                .foregroundColor(focused ? T.focusFG.opacity(0.5) : T.faint)
+            .frame(width: 300, height: 170)
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(focused ? T.focusBG : Color.white.opacity(current ? 0.35 : 0.08),
+                                  lineWidth: focused ? 3 : 1)
+            )
+            .scaleEffect(focused ? 1.06 : 1.0)
+            .shadow(color: .black.opacity(focused ? 0.6 : 0.2), radius: focused ? 24 : 8, y: focused ? 16 : 4)
+            .animation(.spring(response: 0.3, dampingFraction: 0.66), value: focused)
+
+            Text(channel.name)
+                .font(.system(size: 21, weight: .semibold))
+                .lineLimit(1)
+                .frame(width: 300, alignment: .leading)
+            Text(store.nowPlaying(channel).0?.title ?? channel.group)
+                .font(.system(size: 18))
+                .foregroundColor(focused ? Color.white.opacity(0.8) : T.faint)
+                .lineLimit(1)
+                .frame(width: 300, alignment: .leading)
         }
-        .padding(.horizontal, 18)
-        .frame(height: 96)
-        .foregroundColor(focused ? T.focusFG : Color.white.opacity(0.9))
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(focused ? T.focusBG : Color.white.opacity(0.05))
-        )
-        .scaleEffect(focused ? 1.02 : 1.0)
-        .animation(.spring(response: 0.26, dampingFraction: 0.7), value: focused)
         .onChange(of: focused) { _, isOn in
             if isOn { onFocus() }
         }
