@@ -1,0 +1,318 @@
+getpwuid_r did not find a match for uid 501
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-29 16:12:31.896427+0000 0x29e4     Default     0x0                  2347   0    CoreSimulatorBridge: Request received for installation of file:///Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app/ with options: {
+    PackageType = Developer;
+    SimulatorRootPath = "/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot";
+    SimulatorUserPath = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data";
+}
+2026-12-29 16:12:31.899349+0000 0x29e4     Default     0x0                  2347   7    CoreSimulatorBridge: (InstallCoordination) [com.apple.installcoordination:framework] +[IXAppInstallCoordinator(IXSimpleInstaller) _beginInstallForURL:forPersonaUniqueString:consumeSource:options:progressBlock:completionWithIdentity:]: Beginning install for /Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app consuming source:N options:{
+    IsUserInitiated = 1;
+    PackageType = Developer;
+} installationRequestorAuditToken: NULL
+2026-12-29 16:12:31.926056+0000 0x2a23     Default     0x0                  2347   7    CoreSimulatorBridge: (InstallCoordination) [com.apple.installcoordination:framework] +[IXPlaceholder _setEntitlementsFromBundleExecutableURL:withBundleID:client:onPlaceholder:location:error:]: Executable for com.dongxipaopao.paopaotv at PaopaoTV -- file:///Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app/ had no entitlements
+2026-12-29 16:12:31.927474+0000 0x2a23     Default     0x0                  2347   7    CoreSimulatorBridge: (InstallCoordination) [com.apple.installcoordination:framework] +[IXPlaceholder _placeholderForBundle:client:withParent:installType:metadata:placeholderType:mayBeDeltaPackage:isFromSerializedPlaceholder:location:error:]: Using full fidelity icons for com.dongxipaopao.paopaotv at /Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app
+2026-12-29 16:12:31.938571+0000 0x34f0     Default     0x0                  2790   7    installcoordinationd: [com.apple.installcoordination:daemon] -[IXSDataPromise cancelForReason:client:error:]: <IXSPromisedTransferToPath(0x102c10310) Name:Icon resources for com.dongxipaopao.paopaotv Creator:InstallCoordination Simple SPI UUID:EB600E25-5C93-448F-A01E-46ACF101BD02 Location:[system-defined]> : canceled by client 15 for reason Error Domain=IXErrorDomain Code=1 "No icon found for bundle com.dongxipaopao.paopaotv at /Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app; skipping icon resources promise" UserInfo={NSLocalizedFailureReason=Internal error., FunctionName=+[IXPlaceholder _placeholderForBundle:client:withParent:installType:metadata:placeholderType:mayBeDeltaPackage:isFromSerializedPlaceholder:location:error:], SourceFileLine=926, NSLocalizedDescription=No icon found for bundle com.dongxipaopao.paopaotv at /Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app; skipping icon resources promise}
+2026-12-29 16:12:31.939350+0000 0x34f0     Default     0x0                  2790   7    installcoordinationd: [com.apple.installcoordination:daemon] -[IXSDataPromiseManager promise:didCancelForReason:client:]: Unowned promise <IXSPromisedTransferToPath(0x102c10310) Name:Icon resources for com.dongxipaopao.paopaotv Creator:InstallCoordination Simple SPI UUID:EB600E25-5C93-448F-A01E-46ACF101BD02 Location:[system-defined]> canceled for reason: Error Domain=IXErrorDomain Code=1 "No icon found for bundle com.dongxipaopao.paopaotv at /Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app; skipping icon resources promise" UserInfo={NSLocalizedFailureReason=Internal error., FunctionName=+[IXPlaceholder _placeholderForBundle:client:withParent:installType:metadata:placeholderType:mayBeDeltaPackage:isFromSerializedPlaceholder:location:error:], SourceFileLine=926, NSLocalizedDescription=No icon found for bundle com.dongxipaopao.paopaotv at /Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app; skipping icon resources promise} client: 15
+2026-12-29 16:12:31.957085+0000 0x34f1     Default     0x0                  2790   7    installcoordinationd: [com.apple.installcoordination:daemon] -[IXSPlaceholder _materialize]: <IXSPlaceholder(0x102d12cf0) Name:App Placeholder: Paopao TV (com.dongxipaopao.paopaotv) Creator:InstallCoordination Simple SPI UUID:E0116D26-E230-4ED1-B84E-4C061AB67CDC Location:[system-defined]>: Materializing placeholder at /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Shared/SystemGroup/systemgroup.com.apple.installcoordinationd/Library/InstallCoordination/PromiseStaging/E0116D26-E230-4ED1-B84E-4C061AB67CDC/PaopaoTV.app
+2026-12-29 16:12:32.011819+0000 0x2a23     Default     0x0                  2347   7    CoreSimulatorBridge: (InstallCoordination) [com.apple.installcoordination:framework] -[IXPromisedTransferToPath setComplete:]: <IXPromisedTransferToPath<0x104b10a90> name:"App Asset: com.dongxipaopao.paopaotv" uuid:1EC459D0-480A-44FD-B96A-6834EFAC5926 creator:"InstallCoordination Simple SPI" location:[system-defined]> Copy operation from /Users/runner/work/paopao-tv/paopao-tv/dd-tv/Build/Products/Release-appletvos/PaopaoTV.app to /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Shared/SystemGroup/systemgroup.com.apple.installcoordinationd/Library/InstallCoordination/PromiseStaging/1EC459D0-480A-44FD-B96A-6834EFAC5926/PaopaoTV.app took 0.002937 seconds
+2026-12-29 16:12:32.033942+0000 0x30ba     Default     0x0                  2461   0    installd: (MobileSystemServices) 0x16be97000 -[MIClientConnection _doInstallationForURL:identity:domain:options:operationType:completion:]: Install of "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Shared/SystemGroup/systemgroup.com.apple.installcoordinationd/Library/InstallCoordination/PromiseStaging/E0116D26-E230-4ED1-B84E-4C061AB67CDC/PaopaoTV.app" type Placeholder (LSInstallType = 1, Domain: MIInstallationDomainDefault) requested by installcoordinationd (pid 2790 (501/20))
+2026-12-29 16:12:38.960691+0000 0x2a2d     Error       0x0                  2366   2    lsd: (CoreServices) [com.apple.launchservices:default] LSStringLocalizer development region en not found in localizations available for bundle file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/
+2026-12-29 16:12:38.974527+0000 0x2a2d     Default     0x0                  2366   2    lsd: (CoreServices) [com.apple.launchservices:progress] Sending applicationInstallsDidStart: for (
+    "<LSApplicationProxy: 0x100b4c010> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:38.991258+0000 0x3077     Default     0x0                  2748   5    profiled: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x10491b040> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:38.994143+0000 0x311e     Default     0x0                  2326   5    runningboardd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x10154eb60> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:38.994996+0000 0x2b58     Default     0x0                  2372   5    nsurlsessiond: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x100932d30> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:39.004907+0000 0x2a81     Default     0x0                  2342   5    locationd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x104d15600> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:39.008751+0000 0x2a6c     Default     0x0                  2345   5    dasd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x10101ce20> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:39.034487+0000 0x30d7     Default     0x0                  2322   5    PineBoard: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x600003718240> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:39.065546+0000 0x38ad     Default     0x0                  2759   5    appstored: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x106118bd0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:39.093556+0000 0x38ac     Default     0x0                  2347   7    CoreSimulatorBridge: (InstallCoordination) [com.apple.installcoordination:framework] -[IXAppInstallCoordinator _clientDelegate_placeholderDidInstallForApplicationRecord:]: <IXInitiatingAppInstallCoordinator<0x104b1a910> identity:[com.dongxipaopao.paopaotv/Invalid/[system-defined]] uuid:AF89F4D5-E4F2-4C01-9B69-E217D351AC41 creator:InstallCoordination Simple SPI>: Got placeholder did install delegate for app record { bundleID: com.dongxipaopao.paopaotv, URL: file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ }
+2026-12-29 16:12:39.101192+0000 0x2b9a     Default     0x0                  2330   5    homed: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x1016e9df0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:39.120589+0000 0x3179     Default     0x0                  2388   5    callservicesd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x101b38750> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.422368+0000 0x2a2d     Default     0x0                  2366   2    lsd: (CoreServices) [com.apple.launchservices:progress] Sending applicationInstallsDidStart: for (
+    "<LSApplicationProxy: 0x100b4a680> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.428388+0000 0x311e     Default     0x0                  2326   5    runningboardd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x101544c50> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.429475+0000 0x3077     Default     0x0                  2748   5    profiled: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x10492c500> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.429484+0000 0x2a99     Default     0x0                  2342   5    locationd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x104d854f0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.430088+0000 0x2a6c     Default     0x0                  2345   5    dasd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x101036820> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.430098+0000 0x2b57     Default     0x0                  2372   5    nsurlsessiond: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x102012660> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.430482+0000 0x2bda     Default     0x0                  2330   5    homed: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x1016c7ee0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.431412+0000 0x3183     Default     0x0                  2388   5    callservicesd: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x101742d40> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.441095+0000 0x313c     Default     0x0                  2322   5    PineBoard: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x600003719c80> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.468704+0000 0x3134     Default     0x0                  2759   5    appstored: (CoreServices) [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x104f2c190> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/BA6F7C76-2A4F-4919-ACB0-717F5AF883B7/PaopaoTV.app/ <com.dongxipaopao.paopaotv <placeholder >:1>"
+)
+2026-12-29 16:12:40.474589+0000 0x2d18     Default     0x0                  2461   0    installd: (MobileSystemServices) 0x16bd7f000 -[MIClientConnection _doInstallationForURL:identity:domain:options:operationType:completion:]: Install of "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Shared/SystemGroup/systemgroup.com.apple.installcoordinationd/Library/InstallCoordination/PromiseStaging/1EC459D0-480A-44FD-B96A-6834EFAC5926/PaopaoTV.app" type Developer (LSInstallType = 0, Domain: MIInstallationDomainDefault) requested by installcoordinationd (pid 2790 (501/20))
+2026-12-29 16:12:40.678932+0000 0x2d18     Default     0x0                  2461   0    installd: (MobileSystemServices) 0x16bd7f000 -[MIPlaceholderConstructor _writeIconToPlaceholder:infoPlistIconContent:error:]: Bundle at /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Temp/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app has no icon (no Icon Info.plist content)
+2026-12-29 16:12:40.743228+0000 0x38ee     Default     0x0                  2366   2    lsd: (CoreServices) [com.apple.launchservices:progress] Sending applicationsDidInstall: for (
+    "<LSApplicationProxy: 0x100c49150> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.745011+0000 0x311e     Default     0x0                  2326   5    runningboardd: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x10115c750> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.750866+0000 0x3187     Default     0x0                  2388   5    callservicesd: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x101b3fdb0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.753008+0000 0x3077     Default     0x0                  2748   5    profiled: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x104b4c1d0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.754797+0000 0x2a99     Default     0x0                  2342   5    locationd: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x104e7e150> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.755747+0000 0x2b57     Default     0x0                  2372   5    nsurlsessiond: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x102013220> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.824846+0000 0x2b65     Default     0x0                  2345   5    dasd: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x10116ffb0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.980545+0000 0x320b     Default     0x0                  2759   5    appstored: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x104f2e080> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:40.990846+0000 0x3187     Default     0x0                  2388   14   callservicesd: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x101a20770> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:40.991598+0000 0x3077     Default     0x0                  2748   14   profiled: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x1049bfe30> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:40.998499+0000 0x2b57     Default     0x0                  2372   14   nsurlsessiond: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x100910e10> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:41.007166+0000 0x2a99     Default     0x0                  2342   14   locationd: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x104cab850> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:41.009052+0000 0x2a99     Default     0x0                  2342   0    locationd: [com.apple.locationd.Core:Core] {"msg":"AppMonitor - application (un)installation notification", "notification":Installation, "BundleId":com.dongxipaopao.paopaotv, "BundlePath":/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app, "ExecutablePath":/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV}
+2026-12-29 16:12:41.009070+0000 0x2b65     Default     0x0                  2345   14   dasd: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x10125d800> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:41.010731+0000 0x311e     Default     0x0                  2326   14   runningboardd: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x101553e80> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:41.012262+0000 0x30f4     Default     0x0                  2322   5    PineBoard: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x60000370fc00> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:41.012544+0000 0x2bda     Default     0x0                  2330   5    homed: (CoreServices) [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x1012a45f0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>"
+)
+2026-12-29 16:12:41.035000+0000 0x320b     Default     0x0                  2759   14   appstored: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x1060136a0> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:41.052442+0000 0x30f4     Default     0x0                  2322   14   PineBoard: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x60000371b240> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:41.126730+0000 0x2bda     Default     0x0                  2330   14   homed: (MobileInstallation) [com.apple.appinstallation:TransactionLog] com.dongxipaopao.paopaotv/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x101110b70> com.dongxipaopao.paopaotv file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ <com.dongxipaopao.paopaotv <installed >:0>
+2026-12-29 16:12:41.157258+0000 0x34ef     Default     0x0                  2347   7    CoreSimulatorBridge: (InstallCoordination) [com.apple.installcoordination:framework] -[IXAppInstallCoordinator _clientDelegate_didCompleteForApplicationRecord:]: <IXInitiatingAppInstallCoordinator<0x104b1a910> identity:[com.dongxipaopao.paopaotv/Invalid/[system-defined]] uuid:AF89F4D5-E4F2-4C01-9B69-E217D351AC41 creator:InstallCoordination Simple SPI>: Got completion delegate for app record { bundleID: com.dongxipaopao.paopaotv, URL: file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/ }
+2026-12-29 16:12:43.197421+0000 0x2d25     Default     0x1649d              2326   0    runningboardd: (RunningBoard) [com.apple.runningboard:job_oversize] 'app<com.dongxipaopao.paopaotv((null))>' Constructed job description:
+<dictionary: 0x101143570> { count = 21, transaction: 0, voucher = 0x0, contents =
+	"ProcessType" => <string: 0x101154070> { string cache = 0x0, length = 3, contents = "App" }
+	"EnableTransactions" => <bool: 0x1e7ce1600>: false
+	"_ManagedBy" => <string: 0x1011534e0> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
+	"RootedSimulatorPath" => <bool: 0x1e7ce15e0>: true
+	"StandardOutPath" => <string: 0x101152c30> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-3456-1" }
+	"CFBundleIdentifier" => <string: 0x101155310> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+	"_ResourceCoalition" => <string: 0x101145b60> { string cache = 0x0, length = 38, contents = "app<com.dongxipaopao.paopaotv((null))>" }
+	"ThrottleInterval" => <int64: 0xa4957fab90267157>: 2147483647
+	"StandardErrorPath" => <string: 0x101140dc0> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-3456-2" }
+	"MachServices" => <dictionary: 0x101153300> { count = 0, transaction: 0, voucher = 0x0, contents =
+	}
+	"EnablePressuredExit" => <bool: 0x1e7ce1600>: false
+	"InitialTaskRole" => <int64: 0xa4957fa86fd98ea7>: 1
+	"UserName" => <string: 0x101123e00> { string cache = 0x0, length = 6, contents = "mobile" }
+	"EnvironmentVariables" => <dictionary: 0x10114c540> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"TMPDIR" => <string: 0x101137ba0> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874/tmp" }
+		"HOME" => <string: 0x101126540> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+		"CFFIXED_USER_HOME" => <string: 0x1011100c0> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+	}
+	"_AdditionalProperties" => <dictionary: 0x1011572c0> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"RunningBoard" => <dictionary: 0x1011544d0> { count = 3, transaction: 0, voucher = 0x0, contents =
+			"Managed" => <bool: 0x1e7ce15e0>: true
+			"RunningBoardLaunchedIdentity" => <dictionary: 0x10112ee60> { count = 2, transaction: 0, voucher = 0x0, contents =
+				"TYPE" => <int64: 0xa4957fa86fd98ebf>: 2
+				"EAI" => <string: 0x10113c2d0> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+			}
+			"RunningBoardLaunched" => <bool: 0x1e7ce15e0>: true
+		}
+	}
+	"ExitTimeOut" => <int64: 0xa4957fa86fd98ea7>: 1
+	"Label" => <string: 0x10113b990> { string cache = 0x0, length = 59, contents = "UIKitApplication:com.dongxipaopao.paopaotv[608d][rb-legacy]" }
+	"MaterializeDatalessFiles" => <bool: 0x1e7ce15e0>: true
+	"_LaunchType" => <int64: 0xa4957fa86fd98eb7>: 3
+	"ProgramArguments" => <array: 0x101148fa0> { count = 5, capacity = 8, contents =
+		0: <string: 0x101128af0> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+		1: <string: 0x101158ce0> { string cache = 0x0, length = 5, contents = "-demo" }
+		2: <string: 0x101140fc0> { string cache = 0x0, length = 3, contents = "YES" }
+		3: <string: 0x10112b6f0> { string cache = 0x0, length = 7, contents = "-screen" }
+		4: <string: 0x101155a90> { string cache = 0x0, length = 4, contents = "home" }
+	}
+	"Program" => <string: 0x101157560> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+}
+2026-12-29 16:12:43.337847+0000 0x3969     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[608d][rb-legacy] [3460]:] Successfully spawned PaopaoTV[3460] because launch job demand
+2026-12-29 16:12:43.346128+0000 0x2c89     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[608d][rb-legacy] [3460]:] exited with exit reason (namespace: 6 code: 0x1) - OS_REASON_DYLD | Library not loaded: /System/Library/Frameworks/Foundation.framework/Foundation
+  Referenced from: <B7EC5E3A-6973-3209-8600-40A32AEAC7D3> /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV
+  Reason: tried: '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (wrong platform to load into process), '/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), ran for 148ms
+2026-12-29 16:12:56.784288+0000 0x39a0     Default     0x167cf              2326   0    runningboardd: (RunningBoard) [com.apple.runningboard:job_oversize] 'app<com.dongxipaopao.paopaotv((null))>' Constructed job description:
+<dictionary: 0x101554510> { count = 21, transaction: 0, voucher = 0x0, contents =
+	"ProcessType" => <string: 0x10155c4c0> { string cache = 0x0, length = 3, contents = "App" }
+	"EnableTransactions" => <bool: 0x1e7ce1600>: false
+	"_ManagedBy" => <string: 0x101535a30> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
+	"RootedSimulatorPath" => <bool: 0x1e7ce15e0>: true
+	"StandardOutPath" => <string: 0x10155c7a0> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-3932-1" }
+	"CFBundleIdentifier" => <string: 0x10155c610> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+	"_ResourceCoalition" => <string: 0x10155c5a0> { string cache = 0x0, length = 38, contents = "app<com.dongxipaopao.paopaotv((null))>" }
+	"ThrottleInterval" => <int64: 0xa4957fab90267157>: 2147483647
+	"StandardErrorPath" => <string: 0x10155c890> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-3932-2" }
+	"MachServices" => <dictionary: 0x10155c680> { count = 0, transaction: 0, voucher = 0x0, contents =
+	}
+	"EnablePressuredExit" => <bool: 0x1e7ce1600>: false
+	"InitialTaskRole" => <int64: 0xa4957fa86fd98ea7>: 1
+	"UserName" => <string: 0x10155c300> { string cache = 0x0, length = 6, contents = "mobile" }
+	"EnvironmentVariables" => <dictionary: 0x101518ba0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"TMPDIR" => <string: 0x10155c260> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874/tmp" }
+		"HOME" => <string: 0x101518cb0> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+		"CFFIXED_USER_HOME" => <string: 0x10155c140> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+	}
+	"_AdditionalProperties" => <dictionary: 0x101554570> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"RunningBoard" => <dictionary: 0x101559f90> { count = 3, transaction: 0, voucher = 0x0, contents =
+			"Managed" => <bool: 0x1e7ce15e0>: true
+			"RunningBoardLaunchedIdentity" => <dictionary: 0x10153fde0> { count = 2, transaction: 0, voucher = 0x0, contents =
+				"TYPE" => <int64: 0xa4957fa86fd98ebf>: 2
+				"EAI" => <string: 0x10153ef00> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+			}
+			"RunningBoardLaunched" => <bool: 0x1e7ce15e0>: true
+		}
+	}
+	"ExitTimeOut" => <int64: 0xa4957fa86fd98ea7>: 1
+	"Label" => <string: 0x101535aa0> { string cache = 0x0, length = 59, contents = "UIKitApplication:com.dongxipaopao.paopaotv[88bb][rb-legacy]" }
+	"MaterializeDatalessFiles" => <bool: 0x1e7ce15e0>: true
+	"_LaunchType" => <int64: 0xa4957fa86fd98eb7>: 3
+	"ProgramArguments" => <array: 0x101535ad0> { count = 5, capacity = 8, contents =
+		0: <string: 0x10153daf0> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+		1: <string: 0x101518aa0> { string cache = 0x0, length = 5, contents = "-demo" }
+		2: <string: 0x101518ad0> { string cache = 0x0, length = 3, contents = "YES" }
+		3: <string: 0x101518b00> { string cache = 0x0, length = 7, contents = "-screen" }
+		4: <string: 0x101518b30> { string cache = 0x0, length = 4, contents = "live" }
+	}
+	"Program" => <string: 0x10153db20> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+}
+2026-12-29 16:12:57.282840+0000 0x3df0     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[88bb][rb-legacy] [3936]:] Successfully spawned PaopaoTV[3936] because launch job demand
+2026-12-29 16:12:57.333613+0000 0x3f39     Default     0x0                  2347   0    CoreSimulatorBridge: (FrontBoardServices) [com.apple.FrontBoard:Common] [FBSSystemService][0xab47] Request successful: <BSProcessHandle: 0x104d18eb0; PaopaoTV:3936; valid: YES>
+2026-12-29 16:12:57.361425+0000 0x396a     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[88bb][rb-legacy] [3936]:] exited with exit reason (namespace: 6 code: 0x1) - OS_REASON_DYLD | Library not loaded: /System/Library/Frameworks/Foundation.framework/Foundation
+  Referenced from: <B7EC5E3A-6973-3209-8600-40A32AEAC7D3> /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV
+  Reason: tried: '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (wrong platform to load into process), '/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), ran for 514ms
+2026-12-29 16:13:09.254649+0000 0x2d23     Default     0x186e6              2326   0    runningboardd: (RunningBoard) [com.apple.runningboard:job_oversize] 'app<com.dongxipaopao.paopaotv((null))>' Constructed job description:
+<dictionary: 0x1011584c0> { count = 21, transaction: 0, voucher = 0x0, contents =
+	"ProcessType" => <string: 0x101151560> { string cache = 0x0, length = 3, contents = "App" }
+	"EnableTransactions" => <bool: 0x1e7ce1600>: false
+	"_ManagedBy" => <string: 0x101120f70> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
+	"RootedSimulatorPath" => <bool: 0x1e7ce15e0>: true
+	"StandardOutPath" => <string: 0x10114a210> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-4399-1" }
+	"CFBundleIdentifier" => <string: 0x101153f10> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+	"_ResourceCoalition" => <string: 0x10111fcf0> { string cache = 0x0, length = 38, contents = "app<com.dongxipaopao.paopaotv((null))>" }
+	"ThrottleInterval" => <int64: 0xa4957fab90267157>: 2147483647
+	"StandardErrorPath" => <string: 0x1011612d0> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-4399-2" }
+	"MachServices" => <dictionary: 0x101133880> { count = 0, transaction: 0, voucher = 0x0, contents =
+	}
+	"EnablePressuredExit" => <bool: 0x1e7ce1600>: false
+	"InitialTaskRole" => <int64: 0xa4957fa86fd98ea7>: 1
+	"UserName" => <string: 0x101161810> { string cache = 0x0, length = 6, contents = "mobile" }
+	"EnvironmentVariables" => <dictionary: 0x101156270> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"TMPDIR" => <string: 0x10113c2d0> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874/tmp" }
+		"HOME" => <string: 0x1011558b0> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+		"CFFIXED_USER_HOME" => <string: 0x1011513d0> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+	}
+	"_AdditionalProperties" => <dictionary: 0x101154d50> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"RunningBoard" => <dictionary: 0x101153280> { count = 3, transaction: 0, voucher = 0x0, contents =
+			"Managed" => <bool: 0x1e7ce15e0>: true
+			"RunningBoardLaunchedIdentity" => <dictionary: 0x101147e20> { count = 2, transaction: 0, voucher = 0x0, contents =
+				"TYPE" => <int64: 0xa4957fa86fd98ebf>: 2
+				"EAI" => <string: 0x101152ca0> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+			}
+			"RunningBoardLaunched" => <bool: 0x1e7ce15e0>: true
+		}
+	}
+	"ExitTimeOut" => <int64: 0xa4957fa86fd98ea7>: 1
+	"Label" => <string: 0x101157250> { string cache = 0x0, length = 59, contents = "UIKitApplication:com.dongxipaopao.paopaotv[3407][rb-legacy]" }
+	"MaterializeDatalessFiles" => <bool: 0x1e7ce15e0>: true
+	"_LaunchType" => <int64: 0xa4957fa86fd98eb7>: 3
+	"ProgramArguments" => <array: 0x1011471c0> { count = 5, capacity = 8, contents =
+		0: <string: 0x10112b7f0> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+		1: <string: 0x101158310> { string cache = 0x0, length = 5, contents = "-demo" }
+		2: <string: 0x101150a40> { string cache = 0x0, length = 3, contents = "YES" }
+		3: <string: 0x101155140> { string cache = 0x0, length = 7, contents = "-screen" }
+		4: <string: 0x10113b990> { string cache = 0x0, length = 5, contents = "guide" }
+	}
+	"Program" => <string: 0x101152b10> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+}
+2026-12-29 16:13:09.386957+0000 0x3969     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[3407][rb-legacy] [4403]:] Successfully spawned PaopaoTV[4403] because launch job demand
+2026-12-29 16:13:09.456062+0000 0x3969     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[3407][rb-legacy] [4403]:] exited with exit reason (namespace: 6 code: 0x1) - OS_REASON_DYLD | Library not loaded: /System/Library/Frameworks/Foundation.framework/Foundation
+  Referenced from: <B7EC5E3A-6973-3209-8600-40A32AEAC7D3> /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV
+  Reason: tried: '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (wrong platform to load into process), '/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), ran for 168ms
+2026-12-29 16:13:21.159214+0000 0x3f48     Default     0x1a19f              2326   0    runningboardd: (RunningBoard) [com.apple.runningboard:job_oversize] 'app<com.dongxipaopao.paopaotv((null))>' Constructed job description:
+<dictionary: 0x101066750> { count = 21, transaction: 0, voucher = 0x0, contents =
+	"ProcessType" => <string: 0x10106d800> { string cache = 0x0, length = 3, contents = "App" }
+	"EnableTransactions" => <bool: 0x1e7ce1600>: false
+	"_ManagedBy" => <string: 0x101062340> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
+	"RootedSimulatorPath" => <bool: 0x1e7ce15e0>: true
+	"StandardOutPath" => <string: 0x10101b1a0> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-4846-1" }
+	"CFBundleIdentifier" => <string: 0x1010743d0> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+	"_ResourceCoalition" => <string: 0x101074620> { string cache = 0x0, length = 38, contents = "app<com.dongxipaopao.paopaotv((null))>" }
+	"ThrottleInterval" => <int64: 0xa4957fab90267157>: 2147483647
+	"StandardErrorPath" => <string: 0x101065b90> { string cache = 0x0, length = 121, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/tmp/launch_console-4846-2" }
+	"MachServices" => <dictionary: 0x10106c800> { count = 0, transaction: 0, voucher = 0x0, contents =
+	}
+	"EnablePressuredExit" => <bool: 0x1e7ce1600>: false
+	"InitialTaskRole" => <int64: 0xa4957fa86fd98ea7>: 1
+	"UserName" => <string: 0x10105d130> { string cache = 0x0, length = 6, contents = "mobile" }
+	"EnvironmentVariables" => <dictionary: 0x101015820> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"TMPDIR" => <string: 0x101068b70> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874/tmp" }
+		"HOME" => <string: 0x101073e40> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+		"CFFIXED_USER_HOME" => <string: 0x101074550> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/88A2D7CA-7D66-4CA8-884E-F13C89176874" }
+	}
+	"_AdditionalProperties" => <dictionary: 0x10105d0a0> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"RunningBoard" => <dictionary: 0x1010284b0> { count = 3, transaction: 0, voucher = 0x0, contents =
+			"Managed" => <bool: 0x1e7ce15e0>: true
+			"RunningBoardLaunchedIdentity" => <dictionary: 0x10105b790> { count = 2, transaction: 0, voucher = 0x0, contents =
+				"TYPE" => <int64: 0xa4957fa86fd98ebf>: 2
+				"EAI" => <string: 0x101072d80> { string cache = 0x0, length = 25, contents = "com.dongxipaopao.paopaotv" }
+			}
+			"RunningBoardLaunched" => <bool: 0x1e7ce15e0>: true
+		}
+	}
+	"ExitTimeOut" => <int64: 0xa4957fa86fd98ea7>: 1
+	"Label" => <string: 0x10105e220> { string cache = 0x0, length = 59, contents = "UIKitApplication:com.dongxipaopao.paopaotv[fadc][rb-legacy]" }
+	"MaterializeDatalessFiles" => <bool: 0x1e7ce15e0>: true
+	"_LaunchType" => <int64: 0xa4957fa86fd98eb7>: 3
+	"ProgramArguments" => <array: 0x1010449a0> { count = 5, capacity = 8, contents =
+		0: <string: 0x10102ae10> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+		1: <string: 0x101061aa0> { string cache = 0x0, length = 5, contents = "-demo" }
+		2: <string: 0x1010727e0> { string cache = 0x0, length = 3, contents = "YES" }
+		3: <string: 0x1010746c0> { string cache = 0x0, length = 7, contents = "-screen" }
+		4: <string: 0x1010746f0> { string cache = 0x0, length = 6, contents = "movies" }
+	}
+	"Program" => <string: 0x101066e60> { string cache = 0x0, length = 184, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV" }
+}
+2026-12-29 16:13:21.266436+0000 0x43a4     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[fadc][rb-legacy] [4850]:] Successfully spawned PaopaoTV[4850] because launch job demand
+2026-12-29 16:13:21.306705+0000 0x4792     Default     0x0                  2316   0    launchd_sim: [system/UIKitApplication:com.dongxipaopao.paopaotv[fadc][rb-legacy] [4850]:] exited with exit reason (namespace: 6 code: 0x1) - OS_REASON_DYLD | Library not loaded: /System/Library/Frameworks/Foundation.framework/Foundation
+  Referenced from: <B7EC5E3A-6973-3209-8600-40A32AEAC7D3> /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV
+  Reason: tried: '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (wrong platform to load into process), '/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), ran for 142ms
+2026-12-29 16:13:21.343080+0000 0x34ef     Default     0x0                  2347   0    CoreSimulatorBridge: (FrontBoardServices) [com.apple.FrontBoard:Common] [FBSSystemService][0x3e79] Request successful: <BSProcessHandle: 0x104b1ac10; PaopaoTV:4850; valid: YES>
+2026-12-29 16:13:33.574552+0000 0x0        Default     0x0                  5282   0    log: [com.apple.log:] log run noninteractively, parent: 2316 (launchd_sim), args: 'log' 'show' '--last' '180s' '--predicate' 'process == "PaopaoTV" OR eventMessage CONTAINS "PaopaoTV"'

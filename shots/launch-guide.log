@@ -1,0 +1,67 @@
+dyld[4403]: Library not loaded: /System/Library/Frameworks/Foundation.framework/Foundation
+  Referenced from: <B7EC5E3A-6973-3209-8600-40A32AEAC7D3> /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV
+  Reason: tried: '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (wrong platform to load into process), '/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file)
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=1):
+Simulator device failed to launch com.dongxipaopao.paopaotv.
+The request was denied by service delegate (PBProcessManager) for reason: ServiceUnavailable ("Transaction's process <FBApplicationProcess: 0x103864df0; app<com.dongxipaopao.paopaotv>:<invalid>> is not running: 
+<FBApplicationUpdateScenesTransaction: 0x600003d07cf0>
+    Completed: NO
+    ClientIdentity: app<com.dongxipaopao.paopaotv((null))>
+    Waits for scene commits: YES
+    Interruptible? YES
+    Milestones pending: (none)
+    Audit history: 
+        TIME: 16:13:09.287; DESCRIPTION: Life assertion taken for reason: beginning
+        TIME: 16:13:09.287; DESCRIPTION: Adding child transaction: <FBApplicationProcessLaunchTransaction: 0x600003924a90>
+        TIME: 16:13:09.287; DESCRIPTION: State changed from 'Initial' to 'Working'
+        TIME: 16:13:09.288; DESCRIPTION: Life assertion removed for reason: beginning
+    Concurrent child transactions: 
+        <FBApplicationProcessLaunchTransaction: 0x600003924a90>
+            Completed: NO
+            Process: <FBApplicationProcess: 0x103864df0; app<com.dongxipaopao.paopaotv>:<invalid>>
+            Interruptible? YES
+            Milestones pending: 
+                processWillBeginLaunching
+                processDidFinishLaunching
+            Audit history: 
+                TIME: 16:13:09.287; DESCRIPTION: Life assertion taken for reason: beginning
+                TIME: 16:13:09.287; DESCRIPTION: State changed from 'Initial' to 'Working'
+                TIME: 16:13:09.287; DESCRIPTION: Milestones added: processWillBeginLaunching
+                TIME: 16:13:09.288; DESCRIPTION: Life assertion removed for reason: beginning
+                TIME: 16:13:09.539; DESCRIPTION: Milestones added: processDidFinishLaunching
+            Concurrent child transactions: (none)
+            Serial child transactions: (none)
+    Serial child transactions: (none)
+").
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=1):
+	The request to open "com.dongxipaopao.paopaotv" failed.
+	The request was denied by service delegate (PBProcessManager) for reason: ServiceUnavailable ("Transaction's process <FBApplicationProcess: 0x103864df0; app<com.dongxipaopao.paopaotv>:<invalid>> is not running: 
+<FBApplicationUpdateScenesTransaction: 0x600003d07cf0>
+    Completed: NO
+    ClientIdentity: app<com.dongxipaopao.paopaotv((null))>
+    Waits for scene commits: YES
+    Interruptible? YES
+    Milestones pending: (none)
+    Audit history: 
+        TIME: 16:13:09.287; DESCRIPTION: Life assertion taken for reason: beginning
+        TIME: 16:13:09.287; DESCRIPTION: Adding child transaction: <FBApplicationProcessLaunchTransaction: 0x600003924a90>
+        TIME: 16:13:09.287; DESCRIPTION: State changed from 'Initial' to 'Working'
+        TIME: 16:13:09.288; DESCRIPTION: Life assertion removed for reason: beginning
+    Concurrent child transactions: 
+        <FBApplicationProcessLaunchTransaction: 0x600003924a90>
+            Completed: NO
+            Process: <FBApplicationProcess: 0x103864df0; app<com.dongxipaopao.paopaotv>:<invalid>>
+            Interruptible? YES
+            Milestones pending: 
+                processWillBeginLaunching
+                processDidFinishLaunching
+            Audit history: 
+                TIME: 16:13:09.287; DESCRIPTION: Life assertion taken for reason: beginning
+                TIME: 16:13:09.287; DESCRIPTION: State changed from 'Initial' to 'Working'
+                TIME: 16:13:09.287; DESCRIPTION: Milestones added: processWillBeginLaunching
+                TIME: 16:13:09.288; DESCRIPTION: Life assertion removed for reason: beginning
+                TIME: 16:13:09.539; DESCRIPTION: Milestones added: processDidFinishLaunching
+            Concurrent child transactions: (none)
+            Serial child transactions: (none)
+    Serial child transactions: (none)
+").

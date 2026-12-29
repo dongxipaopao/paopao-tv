@@ -1,0 +1,4 @@
+dyld[3936]: Library not loaded: /System/Library/Frameworks/Foundation.framework/Foundation
+  Referenced from: <B7EC5E3A-6973-3209-8600-40A32AEAC7D3> /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/718ED186-DF46-4F71-81FA-69A75B88109D/PaopaoTV.app/PaopaoTV
+  Reason: tried: '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file), '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (wrong platform to load into process), '/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation' (no such file)
+com.dongxipaopao.paopaotv: 3936
