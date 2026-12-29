@@ -56,7 +56,7 @@ struct CapsuleButton: View {
     /// Primary action: always solid white with dark type (the play button of a hero or detail page).
     var primary: Bool = false
     var action: () -> Void
-    @Environment(\.isFocused) private var focused
+    @FocusState private var focused: Bool
 
     private var solid: Bool { focused || primary }
 
@@ -77,6 +77,7 @@ struct CapsuleButton: View {
         .animation(.easeOut(duration: 0.16), value: focused)
         .contentShape(Capsule())
         .focusable()
+        .focused($focused)
         .onTapGesture { action() }
     }
 }

@@ -83,7 +83,7 @@ enum M3U {
         var pendingGroup = ""
         var index = 0
 
-        let lines = text.split(whereSeparator: { $0 == "\n" || $0 == "\r" })
+        let lines = text.split(whereSeparator: { $0.isNewline })
         for rawLine in lines {
             let line = String(rawLine).trimmed
             if line.isEmpty { continue }
