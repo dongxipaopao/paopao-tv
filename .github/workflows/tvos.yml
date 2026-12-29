@@ -108,6 +108,20 @@ jobs:
             sleep 4
             xcrun simctl io "$DEV" screenshot "shots/$s-b.png" || true
           done
+          xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
+          xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -selftest YES > shots/selftest-launch.log 2>&1 || true
+          for i in $(seq 1 36); do
+            CONTAINER=$(xcrun simctl get_app_container "$DEV" com.dongxipaopao.paopaotv data 2>/dev/null || true)
+            if [ -n "$CONTAINER" ] && grep -q "selftest done" "$CONTAINER/Documents/selftest.txt" 2>/dev/null; then break; fi
+            sleep 5
+          done
+          CONTAINER=$(xcrun simctl get_app_container "$DEV" com.dongxipaopao.paopaotv data 2>/dev/null || true)
+          if [ -n "$CONTAINER" ] && [ -f "$CONTAINER/Documents/selftest.txt" ]; then
+            cp "$CONTAINER/Documents/selftest.txt" shots/selftest.txt
+          else
+            echo "no selftest output" > shots/selftest.txt
+          fi
+          cat shots/selftest.txt || true
           xcrun simctl spawn "$DEV" log show --last 180s --predicate 'process == "PaopaoTV" OR eventMessage CONTAINS "PaopaoTV"' > shots/applog.txt 2>&1 || true
           wc -l shots/applog.txt || true
           ls -la shots
