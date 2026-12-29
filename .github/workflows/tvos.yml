@@ -97,15 +97,14 @@ jobs:
           xcrun simctl listapps "$DEV" > shots/installed.txt 2>&1 || true
           for s in home live guide movies; do
             xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
-            xcrun simctl launch --console "$DEV" com.dongxipaopao.paopaotv -demo YES -screen "$s" > "shots/launch-$s.log" 2>&1 &
-            LP=$!
-            sleep 6
-            kill $LP 2>/dev/null || true
+            sleep 1
+            xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -demo YES -screen "$s" > "shots/launch-$s.log" 2>&1 || true
             cat "shots/launch-$s.log" || true
-            sleep 4
+            sleep 8
             xcrun simctl spawn "$DEV" launchctl list 2>/dev/null | grep -i paopao > "shots/proc-$s.txt" || true
-            cat "shots/proc-$s.txt" || true
             xcrun simctl io "$DEV" screenshot "shots/$s.png" || true
+            sleep 4
+            xcrun simctl io "$DEV" screenshot "shots/$s-b.png" || true
           done
           xcrun simctl spawn "$DEV" log show --last 180s --predicate 'process == "PaopaoTV" OR eventMessage CONTAINS "PaopaoTV"' > shots/applog.txt 2>&1 || true
           wc -l shots/applog.txt || true
