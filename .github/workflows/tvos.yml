@@ -51,7 +51,7 @@ jobs:
           set -o pipefail
           xcodebuild -project PaopaoTV.xcodeproj -scheme PaopaoTV -configuration Release \
             -sdk appletvos -destination 'generic/platform=tvOS' \
-            -derivedDataPath dd-tv CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tee shots/device-build.log | tail -120
+            -derivedDataPath dd-tv CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=$VERSION -quiet build 2>&1 | tee shots/device-build.log | tail -120
 
       - name: Package the IPA
         if: always()
@@ -76,7 +76,7 @@ jobs:
           set -o pipefail
           xcodebuild -project PaopaoTV.xcodeproj -scheme PaopaoTV -configuration Debug \
             -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' \
-            -derivedDataPath dd-sim CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tee shots/sim-build.log | tail -80
+            -derivedDataPath dd-sim CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=$VERSION -quiet build 2>&1 | tee shots/sim-build.log | tail -80
           find dd-sim/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | tee shots/sim-app-path.txt
 
       - name: Apple TV simulator screenshots
