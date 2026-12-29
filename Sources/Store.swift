@@ -115,6 +115,32 @@ final class Store: ObservableObject {
                     for p in guide { byChannel[p.channelID, default: []].append(p) }
                     next.programs.merge(byChannel) { a, b in a + b }
                 }
+            case .jellyfin, .emby:
+                guard let token = await Servers.mediaServerToken(source) else {
+                    progress = "\(source.name) 需要密码或 API 密钥"
+                    continue
+                }
+                await Servers.loadJellyfin(source, token: token,
+                                           onChannels: { next.channels += $0 },
+                                           onMovies: { next.movies += $0 },
+                                           onSeries: { next.series += $0 })
+            case .plex:
+                guard let token = await Servers.mediaServerToken(source) else {
+                    progress = "\(source.name) 需要 X-Plex-Token"
+                    continue
+                }
+                await Servers.loadPlex(source, token: token,
+                                       onChannels: { next.channels += $0 },
+                                       onMovies: { next.movies += $0 },
+                                       onSeries: { next.series += $0 })
+            case .stalker:
+                await Servers.loadStalker(source,
+                                          onChannels: { next.channels += $0 },
+                                          onMovies: { next.movies += $0 })
+            case .stremio:
+                await Servers.loadStremio(source,
+                                          onMovies: { next.movies += $0 },
+                                          onSeries: { next.series += $0 })
             }
         }
 
@@ -154,6 +180,46 @@ final class Store: ObservableObject {
     }
 
     func source(named name: String) -> Source? { sources.first { $0.name == name } }
+
+    // MARK: Episodes and playable URLs
+
+    /// Episodes for a series item, whatever kind of server it came from.
+    func episodes(for item: MediaItem) async -> [Episode] {
+        guard let source = source(named: item.sourceName) else { return [] }
+        switch source.kind {
+        case .xtream:
+            return await Xtream.episodes(source, seriesID: item.seriesID)
+        case .jellyfin, .emby:
+            guard let token = await Servers.mediaServerToken(source) else { return [] }
+            return await Servers.jellyfinEpisodes(source, token: token, seriesID: item.seriesID)
+        case .plex:
+            guard let token = await Servers.mediaServerToken(source) else { return [] }
+            return await Servers.plexEpisodes(source, token: token, seriesID: item.seriesID)
+        default:
+            return []
+        }
+    }
+
+    /// A playable URL, resolving Stremio items on demand.
+    func playURL(for item: MediaItem) async -> String {
+        if !item.streamURL.isEmpty { return item.streamURL }
+        guard let source = source(named: item.sourceName), source.kind == .stremio else { return "" }
+        let type = item.kind == .series ? "series" : "movie"
+        return await Servers.stremioStream(source, type: type, id: item.seriesID) ?? ""
+    }
+
+    /// Case-insensitive search across channels, movies and series.
+    func search(_ query: String) -> (channels: [Channel], movies: [MediaItem], series: [MediaItem]) {
+        let q = query.trimmed.lowercased()
+        guard !q.isEmpty else { return ([], [], []) }
+        return (catalog.channels.filter { $0.name.lowercased().contains(q) },
+                catalog.movies.filter { $0.name.lowercased().contains(q) },
+                catalog.series.filter { $0.name.lowercased().contains(q) })
+    }
+
+    func favoriteItems() -> [MediaItem] {
+        (catalog.movies + catalog.series).filter { favorites.contains($0.id) }
+    }
 
     // MARK: Playing history and favorites
 

@@ -3,9 +3,42 @@ import Foundation
 // MARK: - Playlist source
 
 enum SourceKind: String, Codable, CaseIterable, Identifiable {
-    case m3u, xtream
+    case m3u, xtream, jellyfin, emby, plex, stalker, stremio
     var id: String { rawValue }
-    var label: String { self == .m3u ? "M3U 播放列表" : "Xtream 账号" }
+    var label: String {
+        switch self {
+        case .m3u: return "M3U 播放列表"
+        case .xtream: return "Xtream 账号"
+        case .jellyfin: return "Jellyfin"
+        case .emby: return "Emby"
+        case .plex: return "Plex"
+        case .stalker: return "Stalker 门户"
+        case .stremio: return "Stremio 插件"
+        }
+    }
+    /// Which fields the add form asks for.
+    var usesUsername: Bool {
+        switch self {
+        case .xtream, .jellyfin, .emby: return true
+        case .stalker: return true
+        default: return false
+        }
+    }
+    var usesPassword: Bool {
+        switch self {
+        case .xtream, .jellyfin, .emby: return true
+        case .plex: return true
+        default: return false
+        }
+    }
+    var urlLabel: String {
+        switch self {
+        case .m3u: return "M3U 地址"
+        case .xtream, .jellyfin, .emby, .plex: return "服务器地址"
+        case .stalker: return "门户地址"
+        case .stremio: return "插件地址"
+        }
+    }
 }
 
 struct Source: Identifiable, Codable, Equatable {

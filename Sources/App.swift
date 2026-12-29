@@ -14,7 +14,7 @@ struct PaopaoTVApp: App {
 }
 
 enum Tab: String, CaseIterable, Identifiable {
-    case home, live, guide, movies, series, settings
+    case home, live, guide, movies, series, search, mylist, settings
     var id: String { rawValue }
     var title: String {
         switch self {
@@ -23,6 +23,8 @@ enum Tab: String, CaseIterable, Identifiable {
         case .guide: return "指南"
         case .movies: return "电影"
         case .series: return "剧集"
+        case .search: return "搜索"
+        case .mylist: return "我的"
         case .settings: return "设置"
         }
     }
@@ -33,6 +35,8 @@ enum Tab: String, CaseIterable, Identifiable {
         case .guide: return "calendar"
         case .movies: return "film.fill"
         case .series: return "rectangle.stack.fill"
+        case .search: return "magnifyingglass"
+        case .mylist: return "heart.fill"
         case .settings: return "gearshape.fill"
         }
     }
@@ -112,6 +116,10 @@ struct RootView: View {
             BrowseView(kind: .movie, open: { detail = $0 })
         case .series:
             BrowseView(kind: .series, open: { detail = $0 })
+        case .search:
+            SearchView(open: { detail = $0 }, play: { playing = $0 })
+        case .mylist:
+            MyListView(open: { detail = $0 }, play: { playing = $0 })
         case .settings:
             SettingsView()
         }

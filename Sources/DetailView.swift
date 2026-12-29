@@ -82,10 +82,7 @@ struct DetailView: View {
                         HStack(spacing: 20) {
                             if item.kind == .movie {
                                 CapsuleButton(title: "播放", icon: "play.fill", current: true) {
-                                    play(PlayTarget(title: item.name,
-                                                    subtitle: item.group,
-                                                    url: item.streamURL,
-                                                    poster: item.poster))
+                                    startPlayback()
                                 }
                             }
                             CapsuleButton(title: store.isFavorite(item.id) ? "已收藏" : "收藏",
@@ -166,11 +163,19 @@ struct DetailView: View {
     }
 
     private func loadEpisodes() async {
-        guard let source = store.source(named: item.sourceName) else { return }
         loadingEpisodes = true
-        let list = await Xtream.episodes(source, seriesID: item.seriesID)
+        let list = await store.episodes(for: item)
         episodes = list
         season = list.first?.season ?? 1
         loadingEpisodes = false
+    }
+
+    /// Movies and Stremio items may need their stream resolved before playing.
+    private func startPlayback() {
+        Task {
+            let url = await store.playURL(for: item)
+            guard !url.isEmpty else { return }
+            play(PlayTarget(title: item.name, subtitle: item.group, url: url, poster: item.poster))
+        }
     }
 }
