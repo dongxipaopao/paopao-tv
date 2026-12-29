@@ -169,7 +169,7 @@ struct LiveView: View {
                             }
                         })
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain).focusEffectDisabled()
                 }
             }
             .padding(.horizontal, 96)

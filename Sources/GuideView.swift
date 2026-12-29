@@ -35,7 +35,7 @@ struct GuideView: View {
             ruler
             grid
         }
-        .padding(.top, 142)
+        .padding(.top, 136)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(T.backdrop.ignoresSafeArea())
     }
@@ -89,7 +89,7 @@ struct GuideView: View {
             }
         }
         .padding(.leading, 96)
-        .padding(.bottom, 16)
+        .padding(.bottom, 10)
     }
 
     // MARK: Ruler
@@ -112,6 +112,7 @@ struct GuideView: View {
         }
         .padding(.leading, 96)
         .padding(.trailing, 96)
+        .padding(.top, 4)
     }
 
     // MARK: Grid
@@ -206,7 +207,7 @@ struct GuideGridRow: View {
                     } label: {
                         GuideCell(program: program, width: w, onFocus: { onFocus(program) })
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain).focusEffectDisabled()
                     .offset(x: max(0, x))
                 }
             }

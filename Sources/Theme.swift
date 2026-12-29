@@ -53,8 +53,12 @@ struct CapsuleButton: View {
     let title: String
     var icon: String? = nil
     var current: Bool = false
+    /// Primary action: always solid white with dark type (the play button of a hero or detail page).
+    var primary: Bool = false
     var action: () -> Void
     @Environment(\.isFocused) private var focused
+
+    private var solid: Bool { focused || primary }
 
     var body: some View {
         Button(action: action) {
@@ -64,16 +68,16 @@ struct CapsuleButton: View {
             }
             .padding(.horizontal, 28)
             .frame(height: 58)
-            .foregroundColor(focused ? T.focusFG : Color.white.opacity(0.92))
+            .foregroundColor(solid ? T.focusFG : Color.white.opacity(0.92))
             .background(
-                Capsule().fill(focused ? T.focusBG : (current ? Color.white.opacity(0.22) : T.glassFill))
+                Capsule().fill(solid ? T.focusBG : (current ? Color.white.opacity(0.22) : T.glassFill))
             )
-            .overlay(Capsule().strokeBorder(Color.white.opacity(focused ? 0 : 0.12), lineWidth: 1))
-            .scaleEffect(focused ? 1.08 : 1.0)
-            .shadow(color: .black.opacity(focused ? 0.4 : 0.15), radius: focused ? 22 : 8, y: focused ? 14 : 4)
-            .animation(.spring(response: 0.28, dampingFraction: 0.62), value: focused)
+            .overlay(Capsule().strokeBorder(Color.white.opacity(solid ? 0 : 0.12), lineWidth: 1))
+            .scaleEffect(focused ? 1.04 : 1.0)
+            .shadow(color: .black.opacity(focused ? 0.35 : 0.15), radius: focused ? 18 : 8, y: focused ? 10 : 4)
+            .animation(.easeOut(duration: 0.16), value: focused)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.plain).focusEffectDisabled()
     }
 }
 

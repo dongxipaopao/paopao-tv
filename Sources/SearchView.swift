@@ -64,7 +64,7 @@ struct SearchView: View {
                                         } label: {
                                             ChannelCard(channel: channel)
                                         }
-                                        .buttonStyle(.plain)
+                                        .buttonStyle(.plain).focusEffectDisabled()
                                     }
                                 }
                                 .padding(.horizontal, 96)
@@ -105,7 +105,7 @@ struct SearchView: View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 40) {
             ForEach(items.prefix(24)) { item in
                 Button { open(item) } label: { PosterCard(item: item) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain).focusEffectDisabled()
             }
         }
         .padding(.horizontal, 96)
@@ -140,7 +140,7 @@ struct MyListView: View {
                                     WideCard(title: record.title, subtitle: record.subtitle, art: record.poster,
                                              badge: record.channelID.isEmpty ? nil : "直播")
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.plain).focusEffectDisabled()
                             }
                         }
                         .padding(.horizontal, 96)
@@ -162,7 +162,7 @@ struct MyListView: View {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 40) {
                         ForEach(items) { item in
                             Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.plain).focusEffectDisabled()
                         }
                     }
                     .padding(.horizontal, 96)

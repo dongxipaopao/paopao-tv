@@ -39,7 +39,7 @@ struct HomeView: View {
                                          art: record.poster,
                                          badge: record.channelID.isEmpty ? nil : "直播")
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(.plain).focusEffectDisabled()
                         }
                     }
                 }
@@ -57,7 +57,7 @@ struct HomeView: View {
                             } label: {
                                 ChannelCard(channel: channel)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(.plain).focusEffectDisabled()
                         }
                     }
                 }
@@ -66,7 +66,7 @@ struct HomeView: View {
                     Row(title: "电影", subtitle: "\(store.catalog.movies.count) 部") {
                         ForEach(movies) { item in
                             Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.plain).focusEffectDisabled()
                         }
                     }
                 }
@@ -75,7 +75,7 @@ struct HomeView: View {
                     Row(title: "剧集", subtitle: "\(store.catalog.series.count) 部") {
                         ForEach(series) { item in
                             Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.plain).focusEffectDisabled()
                         }
                     }
                 }
@@ -89,7 +89,6 @@ struct HomeView: View {
                 }
             }
             .padding(.bottom, 120)
-            .padding(.top, 150)
         }
         .ignoresSafeArea()
     }
@@ -103,28 +102,40 @@ struct Hero: View {
     var open: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Spacer(minLength: 0)
-            if let poster = item.poster, let url = URL(string: poster) {
-                AsyncImage(url: url) { img in
-                    img.resizable().aspectRatio(contentMode: .fill)
-                } placeholder: { Color.clear }
-                .frame(width: 1920, height: 780)
-                .clipped()
-                .overlay(
-                    LinearGradient(colors: [Color.black.opacity(0.05), Color.black.opacity(0.55), Color.black.opacity(0.92)],
-                                   startPoint: .top, endPoint: .bottom)
-                )
-                .overlay(alignment: .leading) {
-                    info.padding(.leading, 96).padding(.bottom, 40)
+        ZStack(alignment: .bottomLeading) {
+            Group {
+                if let poster = item.poster, let url = URL(string: poster) {
+                    AsyncImage(url: url) { img in
+                        img.resizable().aspectRatio(contentMode: .fill)
+                    } placeholder: { T.backdrop }
+                } else {
+                    T.backdrop
                 }
-                .frame(height: 780)
-            } else {
-                info.padding(.leading, 96).padding(.top, 220)
-                Spacer(minLength: 40)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
+            .overlay(
+                LinearGradient(stops: [
+                    .init(color: Color.black.opacity(0.80), location: 0.00),
+                    .init(color: Color.black.opacity(0.34), location: 0.16),
+                    .init(color: Color.black.opacity(0.06), location: 0.44),
+                    .init(color: Color.black.opacity(0.30), location: 0.74),
+                    .init(color: Color.black.opacity(0.82), location: 0.92),
+                    .init(color: Color(red: 0.024, green: 0.027, blue: 0.043), location: 1.00)
+                ], startPoint: .top, endPoint: .bottom)
+            )
+            .overlay(alignment: .leading) {
+                LinearGradient(colors: [Color.black.opacity(0.66), Color.black.opacity(0.0)],
+                               startPoint: .leading, endPoint: .trailing)
+                    .frame(width: 980)
+            )
+
+            info
+                .padding(.leading, 96)
+                .padding(.bottom, 54)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity)
+        .frame(height: 940, alignment: .bottomLeading)
     }
 
     private var info: some View {
@@ -167,7 +178,7 @@ struct Hero: View {
                 .padding(.bottom, 34)
 
             HStack(spacing: 22) {
-                CapsuleButton(title: "播放", icon: "play.fill", current: true, action: open)
+                CapsuleButton(title: "播放", icon: "play.fill", primary: true, action: open)
                 CapsuleButton(title: "详情", icon: "info.circle", action: open)
             }
         }

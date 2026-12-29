@@ -65,7 +65,7 @@ struct BrowseView: View {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 44) {
                         ForEach(shown) { item in
                             Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.plain).focusEffectDisabled()
                         }
                     }
                     .padding(.horizontal, 96)

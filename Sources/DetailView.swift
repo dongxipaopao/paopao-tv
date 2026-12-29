@@ -40,7 +40,7 @@ struct DetailView: View {
                             .frame(width: 60, height: 60)
                             .glass(30)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain).focusEffectDisabled()
                 }
                 .padding(.trailing, 60)
                 .padding(.top, 50)
@@ -81,7 +81,7 @@ struct DetailView: View {
 
                         HStack(spacing: 20) {
                             if item.kind == .movie {
-                                CapsuleButton(title: "播放", icon: "play.fill", current: true) {
+                                CapsuleButton(title: "播放", icon: "play.fill", primary: true) {
                                     startPlayback()
                                 }
                             }
@@ -150,7 +150,7 @@ struct DetailView: View {
                                 }
                                 .padding(10)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(.plain).focusEffectDisabled()
                         }
                     }
                     .padding(.horizontal, 96)
