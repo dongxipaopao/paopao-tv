@@ -36,6 +36,7 @@ struct GuideView: View {
             grid
         }
         .padding(.top, 142)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(T.backdrop.ignoresSafeArea())
     }
 
@@ -153,6 +154,7 @@ struct GuideView: View {
             }
             .padding(.bottom, 80)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     private func visiblePrograms(_ channel: Channel) -> [Program] {
