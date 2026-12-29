@@ -104,7 +104,8 @@ struct Program: Identifiable, Codable, Hashable {
     }
 }
 
-struct PlayRecord: Codable, Hashable {
+struct PlayRecord: Codable, Hashable, Identifiable {
+    var id: String { url }
     var title: String
     var subtitle: String
     var url: String
@@ -146,6 +147,13 @@ struct Catalog: Codable {
 
 extension String {
     var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
+}
+
+func dayLabel(_ date: Date) -> String {
+    let f = DateFormatter()
+    f.locale = Locale(identifier: "zh_CN")
+    f.dateFormat = "M月d日 EEEE"
+    return f.string(from: date)
 }
 
 func hm(_ date: Date) -> String {
