@@ -1,0 +1,31 @@
+++ xcrun simctl list devices available -j
+++ jq -r '[.devices | to_entries[] | select(.key|test("tvOS")) | .value[] | select(.isAvailable)][0].udid'
++ DEV=95CD96EE-68B0-4971-88A0-414F38900AD2
++ echo device=95CD96EE-68B0-4971-88A0-414F38900AD2
+device=95CD96EE-68B0-4971-88A0-414F38900AD2
++ xcrun simctl boot 95CD96EE-68B0-4971-88A0-414F38900AD2
++ xcrun simctl bootstatus 95CD96EE-68B0-4971-88A0-414F38900AD2 -b
+Monitoring boot status for Apple TV 4K (3rd generation) (95CD96EE-68B0-4971-88A0-414F38900AD2).
+Device already booted, nothing to do.
+
+++ find dd-sim/Build/Products -name PaopaoTV.app -maxdepth 3
+++ head -1
++ APP=dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app
++ echo app=dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app
+app=dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app
++ '[' -z dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app ']'
++ file dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app/PaopaoTV
+dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app/PaopaoTV: cannot open `dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app/PaopaoTV' (No such file or directory)
++ codesign -f -s - --timestamp=none --deep dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app
+dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app: bundle format unrecognized, invalid, or unsuitable
++ true
++ codesign -dv dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app
++ head -5
+dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app: bundle format unrecognized, invalid, or unsuitable
++ xcrun simctl install 95CD96EE-68B0-4971-88A0-414F38900AD2 dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app
+An error was encountered processing the command (domain=IXErrorDomain, code=13):
+Simulator device failed to install the application.
+Missing bundle ID.
+Underlying error (domain=IXErrorDomain, code=13):
+	Failed to get bundle ID from /Users/runner/work/paopao-tv/paopao-tv/dd-sim/Build/Products/Debug-appletvsimulator/PaopaoTV.app
+	Missing bundle ID.
