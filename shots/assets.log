@@ -8,3 +8,82 @@ Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image Wide.imag
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image.imageset/Contents.json
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image.imageset/TopShelf.png
 Assets.xcassets/Contents.json
+--- Assets.xcassets/Contents.json
+{
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
+--- Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image.imageset/Contents.json
+{
+  "images": [
+    {
+      "filename": "TopShelf.png",
+      "idiom": "tv",
+      "scale": "1x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
+--- Assets.xcassets/App Icon & Top Shelf Image.brandassets/Contents.json
+{
+  "assets": [
+    {
+      "filename": "App Icon.imagestack",
+      "idiom": "tv",
+      "role": "primary-app-icon",
+      "size": "4000x2400"
+    },
+    {
+      "filename": "Top Shelf Image.imageset",
+      "idiom": "tv",
+      "role": "top-shelf-image",
+      "size": "1920x720"
+    },
+    {
+      "filename": "Top Shelf Image Wide.imageset",
+      "idiom": "tv",
+      "role": "top-shelf-image-wide",
+      "size": "2320x720"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
+--- Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Contents.json
+{
+  "layers": [
+    {
+      "filename": "Back.png",
+      "idiom": "tv"
+    },
+    {
+      "filename": "Front.png",
+      "idiom": "tv"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
+--- Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image Wide.imageset/Contents.json
+{
+  "images": [
+    {
+      "filename": "TopShelfWide.png",
+      "idiom": "tv",
+      "scale": "1x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
