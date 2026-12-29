@@ -98,6 +98,7 @@ jobs:
           xcrun simctl install "$DEV" "$APP"
           mkdir -p shots
           xcrun simctl listapps "$DEV" > shots/installed.txt 2>&1 || true
+          xcrun simctl io "$DEV" screenshot shots/homescreen.png || true
           for s in home live guide movies; do
             xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
             sleep 1
