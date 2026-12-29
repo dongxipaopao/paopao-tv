@@ -69,20 +69,18 @@ jobs:
           xcrun simctl bootstatus "$DEV" -b || true
           APP=$(find dd-tv/Build/Products -name 'PaopaoTV.app' -maxdepth 3 | head -1)
           xcrun simctl install "$DEV" "$APP"
-          echo "--- installed ---"
-          xcrun simctl listapps "$DEV" | grep -i -A3 paopao | head -20
           mkdir -p shots
+          xcrun simctl listapps "$DEV" > shots/installed.txt 2>&1 || true
+          grep -i -A3 paopao shots/installed.txt || true
           for s in home live guide movies; do
-            xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv || true
-            echo "--- launch $s ---"
-            ( xcrun simctl launch --console-pty "$DEV" com.dongxipaopao.paopaotv -demo -screen "$s" > /tmp/launch-$s.log 2>&1 & ) || true
+            xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
+            xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -demo -screen "$s" > "shots/launch-$s.log" 2>&1 || true
+            cat "shots/launch-$s.log" || true
             sleep 9
             xcrun simctl io "$DEV" screenshot "shots/$s.png" || true
-            echo "--- console $s ---"
-            tail -40 "/tmp/launch-$s.log" || true
           done
-          echo "--- system log ---"
-          xcrun simctl spawn "$DEV" log show --last 90s --predicate 'process == "PaopaoTV"' 2>/dev/null | tail -30 || true
+          xcrun simctl spawn "$DEV" log show --last 120s --predicate 'process == "PaopaoTV" OR senderImagePath CONTAINS "PaopaoTV"' > shots/applog.txt 2>&1 || true
+          tail -60 shots/applog.txt || true
           ls -la shots
 
       - name: Seal the IPA and commit the results
@@ -98,6 +96,6 @@ jobs:
           $PY seal.py enc "out/PaopaoTV-tvOS-$VERSION.ipa" "out/PaopaoTV-tvOS-$VERSION.ipa.enc"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add shots out/*.enc
+          git add -f shots out/*.enc
           git commit -m "build $VERSION: simulator shots and sealed ipa" || true
           git push || true
