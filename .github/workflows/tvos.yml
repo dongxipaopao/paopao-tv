@@ -152,3 +152,11 @@ jobs:
           git add -f shots out/*.enc 2>/dev/null || git add -f shots
           git commit -m "build $VERSION: simulator shots and sealed ipa" || true
           git push || true
+
+      - name: Fail when xcodebuild failed
+        if: always()
+        run: |
+          if grep -q "BUILD FAILED" shots/device-build.log 2>/dev/null || grep -q "BUILD FAILED" shots/sim-build.log 2>/dev/null; then
+            echo "::error::xcodebuild reported BUILD FAILED - see shots/device-build.log and shots/sim-build.log"
+            exit 1
+          fi
