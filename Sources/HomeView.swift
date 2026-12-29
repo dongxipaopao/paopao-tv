@@ -128,7 +128,7 @@ struct Hero: View {
                 LinearGradient(colors: [Color.black.opacity(0.66), Color.black.opacity(0.0)],
                                startPoint: .leading, endPoint: .trailing)
                     .frame(width: 980)
-            )
+            }
 
             info
                 .padding(.leading, 96)
