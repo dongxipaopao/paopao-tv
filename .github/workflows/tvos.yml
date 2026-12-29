@@ -9,7 +9,7 @@ env:
   VERSION: '0.1.0'
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -134,8 +134,3 @@ jobs:
           git add -f shots out/*.enc 2>/dev/null || git add -f shots
           git commit -m "build $VERSION: simulator shots and sealed ipa" || true
           git push || true
-
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "probe alive"
