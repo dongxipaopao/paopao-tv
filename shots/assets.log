@@ -1,9 +1,14 @@
 asset catalogue written
-Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back.png
-Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back@2x.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back.imagestacklayer/Back.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back.imagestacklayer/Back@2x.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back.imagestacklayer/Contents.json
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Contents.json
-Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front.png
-Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front@2x.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front.imagestacklayer/Contents.json
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front.imagestacklayer/Front.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front.imagestacklayer/Front@2x.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Middle.imagestacklayer/Contents.json
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Middle.imagestacklayer/Middle.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Middle.imagestacklayer/Middle@2x.png
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Contents.json
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image Wide.imageset/Contents.json
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image Wide.imageset/TopShelfWide.png
@@ -58,30 +63,40 @@ Assets.xcassets/Contents.json
     "version": 1
   }
 }
+--- Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front.imagestacklayer/Contents.json
+{
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
 --- Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Contents.json
 {
   "layers": [
     {
-      "filename": "Back.png",
-      "idiom": "tv",
-      "scale": "1x"
+      "filename": "Front.imagestacklayer"
     },
     {
-      "filename": "Back@2x.png",
-      "idiom": "tv",
-      "scale": "2x"
+      "filename": "Middle.imagestacklayer"
     },
     {
-      "filename": "Front.png",
-      "idiom": "tv",
-      "scale": "1x"
-    },
-    {
-      "filename": "Front@2x.png",
-      "idiom": "tv",
-      "scale": "2x"
+      "filename": "Back.imagestacklayer"
     }
   ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
+--- Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back.imagestacklayer/Contents.json
+{
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
+--- Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Middle.imagestacklayer/Contents.json
+{
   "info": {
     "author": "xcode",
     "version": 1
