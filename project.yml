@@ -16,10 +16,6 @@ targets:
     platform: tvOS
     sources:
       - path: Sources
-        excludes:
-          # 指南 / 体育 页已按用户要求移除；这两个文件留到下一次清理时删掉。
-          - GuideView.swift
-          - SportsView.swift
       - path: Assets.xcassets
     info:
       path: Info.plist
