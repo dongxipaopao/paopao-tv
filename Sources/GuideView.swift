@@ -16,6 +16,8 @@ struct GuideView: View {
     @State private var dayOffset = 0
     /// How many 270-minute windows forward the grid is scrolled.
     @State private var windowOffset = 0
+    /// Cycles through the playlist's groups; nil shows every channel.
+    @State private var groupFilter: String? = nil
     /// Playlists usually carry more channels than the EPG covers; off by default so the
     /// guide is not a wall of empty rows.
     @State private var includeNoEPG = false
@@ -45,6 +47,7 @@ struct GuideView: View {
 
     private var rows: [Channel] {
         var all = store.catalog.channels
+        if let groupFilter { all = all.filter { $0.group == groupFilter } }
         if noEPGOnly {
             let missing = all.filter { store.programs(for: $0).isEmpty }
             if !missing.isEmpty { all = missing }
@@ -109,6 +112,11 @@ struct GuideView: View {
                 CapsuleButton(title: dayLabel(windowStart.addingTimeInterval(30 * 60)),
                               icon: "calendar",
                               current: !atNow) { dayOffset = (dayOffset + 1) % 2 }
+                if !store.channelGroups.isEmpty {
+                    CapsuleButton(title: groupFilter ?? "全部分组",
+                                  icon: "square.grid.2x2",
+                                  current: groupFilter != nil) { cycleGroup() }
+                }
                 CapsuleButton(title: "上一段", icon: "chevron.left") { windowOffset -= 1 }
                 CapsuleButton(title: "下一段", icon: "chevron.right") { windowOffset += 1 }
                 if !atNow {
@@ -231,6 +239,17 @@ struct GuideView: View {
             .padding(.bottom, 80)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    /// tvOS has no pickers worth the presses; one button walks 全部 → 第一个分组 → … → 全部.
+    private func cycleGroup() {
+        let groups = store.channelGroups
+        guard !groups.isEmpty else { return }
+        if let current = groupFilter, let index = groups.firstIndex(of: current), index + 1 < groups.count {
+            groupFilter = groups[index + 1]
+        } else {
+            groupFilter = nil
+        }
     }
 
     private func visiblePrograms(_ channel: Channel) -> [Program] {

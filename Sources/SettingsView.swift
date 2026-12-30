@@ -89,11 +89,25 @@ struct SettingsView: View {
             Text("\(store.catalog.channels.count) 个频道 · \(store.catalog.movies.count) 部电影 · \(store.catalog.series.count) 部剧集")
                 .font(.system(size: 19))
                 .foregroundColor(T.faint)
+            Text("\(programCount) 条节目单 · 上次更新 \(updatedLabel)")
+                .font(.system(size: 19))
+                .foregroundColor(T.faint)
 
             Spacer()
         }
         .padding(.leading, 96)
         .padding(.top, 150)
+    }
+
+    private var programCount: Int {
+        store.catalog.programs.values.reduce(0) { $0 + $1.count }
+    }
+
+    private var updatedLabel: String {
+        let date = store.catalog.updated
+        guard date.timeIntervalSince1970 > 0 else { return "还没有更新过" }
+        let c = Calendar.current.dateComponents([.month, .day, .hour, .minute], from: date)
+        return String(format: "%d月%d日 %02d:%02d", c.month ?? 0, c.day ?? 0, c.hour ?? 0, c.minute ?? 0)
     }
 
     // MARK: Add form
