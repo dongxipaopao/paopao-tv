@@ -5,15 +5,16 @@ import AVKit
 /// AVPlayerLayer host: the video plane under the interface.
 struct VideoSurface: UIViewRepresentable {
     let player: AVPlayer
+    var gravity: AVLayerVideoGravity = .resizeAspect
 
     func makeUIView(context: Context) -> PlayerUIView {
         let v = PlayerUIView()
-        v.attach(player)
+        v.attach(player, gravity: gravity)
         return v
     }
 
     func updateUIView(_ uiView: PlayerUIView, context: Context) {
-        uiView.attach(player)
+        uiView.attach(player, gravity: gravity)
     }
 
     final class PlayerUIView: UIView {
@@ -21,9 +22,9 @@ struct VideoSurface: UIViewRepresentable {
         override class var layerClass: AnyClass { AVPlayerLayer.self }
         private var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
 
-        func attach(_ player: AVPlayer) {
+        func attach(_ player: AVPlayer, gravity: AVLayerVideoGravity) {
             playerLayer.player = player
-            playerLayer.videoGravity = .resizeAspect
+            playerLayer.videoGravity = gravity
             backgroundColor = .black
         }
     }
@@ -62,8 +63,11 @@ struct PlayerView: View {
     @State private var legibleGroup: AVMediaSelectionGroup?
     @State private var audioGroup: AVMediaSelectionGroup?
     @State private var trackMenu = false
+    @State private var playMenu = false
     @State private var startedAt = Date()
     @State private var reportedStall = false
+    @State private var speed: Float = 1
+    @State private var gravity: AVLayerVideoGravity = .resizeAspect
     @State private var hint: String?
     @State private var hintTask: Task<Void, Never>?
     @State private var lastSaved: Double = 0
@@ -74,7 +78,7 @@ struct PlayerView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if let player {
-                VideoSurface(player: player).ignoresSafeArea()
+                VideoSurface(player: player, gravity: gravity).ignoresSafeArea()
             }
 
             if let errorText {
@@ -89,6 +93,10 @@ struct PlayerView: View {
 
             if trackMenu {
                 trackPanel
+            }
+
+            if playMenu {
+                playPanel
             }
 
             if let hint {
@@ -131,6 +139,10 @@ struct PlayerView: View {
                             CapsuleButton(title: "字幕/音轨", icon: "captions.bubble") { trackMenu = true }
                                 .padding(.trailing, 12)
                         }
+                        CapsuleButton(title: speed == 1 ? "播放设置" : "播放设置 \(speedText)", icon: "slider.horizontal.3") {
+                            playMenu = true
+                        }
+                        .padding(.trailing, 12)
                         Text(clock(progress)).font(.system(size: 20, weight: .medium)).monospacedDigit()
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
@@ -217,11 +229,47 @@ struct PlayerView: View {
         .padding(.trailing, 70)
     }
 
+    private var speedText: String {
+        speed == round(speed) ? "\(Int(speed))×" : String(format: "%.2g×", speed)
+    }
+
+    private var playPanel: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("播放速度").font(.system(size: 22, weight: .bold)).foregroundColor(T.dim)
+            if target.live {
+                Text("直播不能调速度").font(.system(size: 20)).foregroundColor(T.faint)
+            } else {
+                ForEach([Float(0.5), 0.75, 1, 1.25, 1.5, 2], id: \.self) { option in
+                    CapsuleButton(title: option == round(option) ? "\(Int(option))×" : String(format: "%.2g×", option),
+                                  current: speed == option) {
+                        speed = option
+                        player?.rate = option
+                        isPlaying = true
+                    }
+                }
+            }
+
+            Text("画面比例").font(.system(size: 22, weight: .bold)).foregroundColor(T.dim).padding(.top, 10)
+            CapsuleButton(title: "适应（留黑边）", current: gravity == .resizeAspect) { gravity = .resizeAspect }
+            CapsuleButton(title: "填充（裁边）", current: gravity == .resizeAspectFill) { gravity = .resizeAspectFill }
+            CapsuleButton(title: "拉伸（铺满）", current: gravity == .resize) { gravity = .resize }
+
+            CapsuleButton(title: "关闭", icon: "xmark") { playMenu = false }
+                .padding(.top, 10)
+        }
+        .padding(34)
+        .frame(width: 560, alignment: .leading)
+        .glass(30)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+        .padding(.trailing, 70)
+    }
+
     private func start() {
         let p = PlayerFactory.make(url: target.url)
         player = p
         let resume = target.live ? nil : store.resumePosition(for: target.recordID)
         p.play()
+        if !target.live { p.rate = speed }
         if let resume {
             p.seek(to: CMTime(seconds: resume, preferredTimescale: 600),
                    toleranceBefore: .zero, toleranceAfter: .zero)
@@ -244,7 +292,13 @@ struct PlayerView: View {
             if let g = try? await item.asset.loadMediaSelectionGroup(for: .legible) { legibleGroup = g }
             if let g = try? await item.asset.loadMediaSelectionGroup(for: .audible) { audioGroup = g }
         }
-        flashControls()
+        if Demo.isOn && (Demo.startScreen == "player" || Demo.startScreen == "playersettings") {
+            showControls = true
+            hideTask?.cancel()
+            if Demo.startScreen == "playersettings" { playMenu = true }
+        } else {
+            flashControls()
+        }
     }
 
     /// Turns AVFoundation's error into something a person can act on.
@@ -291,7 +345,12 @@ struct PlayerView: View {
 
     private func togglePlay() {
         guard let player else { return }
-        if isPlaying { player.pause() } else { player.play() }
+        if isPlaying {
+            player.pause()
+        } else {
+            player.play()
+            player.rate = speed
+        }
         isPlaying.toggle()
         flashControls()
     }

@@ -150,6 +150,12 @@ struct RootView: View {
         }
         .onAppear {
             if Demo.isOn && Demo.startScreen == "multiview" { showMultiview = true }
+            // `-screen player` opens the player on a demo film, so the controls can be screenshotted.
+            if Demo.isOn && (Demo.startScreen == "player" || Demo.startScreen == "playersettings"), playing == nil,
+               let film = store.catalog.movies.first {
+                playing = PlayTarget(title: film.name, subtitle: film.group, url: film.streamURL,
+                                     poster: film.poster, live: false)
+            }
             // A reminder can already be due when the app comes back to the foreground.
             if reminderAlert == nil, let due = store.dueReminder(Date()) { reminderAlert = due }
         }
