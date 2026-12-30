@@ -218,7 +218,7 @@ struct GuideView: View {
                                      },
                                      onSelect: { program in
                                          // A programme that already ended plays from the provider's catch-up when it has one.
-                                         if let target = store.catchupTarget(channel, program) {
+                                         if let program, let target = store.catchupTarget(channel, program) {
                                              play(target)
                                              return
                                          }
@@ -276,7 +276,7 @@ struct GuideGridRow: View {
     var reminded: (Program) -> Bool
     var rewind: (Program) -> Bool
     var onFocus: (Program) -> Void
-    var onSelect: (Program) -> Void
+    var onSelect: (Program?) -> Void
 
     var body: some View {
         HStack(spacing: 0) {
@@ -306,7 +306,7 @@ struct GuideGridRow: View {
             ZStack(alignment: .topLeading) {
                 if programs.isEmpty {
                     FocusableCard(action: {
-                        onSelect()
+                        onSelect(nil)
 }) { _ in
                         GuideEmptyCell(width: trackWidth - 4)
 }
