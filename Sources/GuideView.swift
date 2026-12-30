@@ -81,6 +81,8 @@ struct GuideView: View {
             }
             // `-screen guideoff` starts two windows ahead, so the shifted ruler shows in the screenshot.
             if Demo.isOn && Demo.startScreen == "guideoff" { windowOffset = 2 }
+            // `-screen guideback` looks at this morning, where 回看 chips appear.
+            if Demo.isOn && Demo.startScreen == "guideback" { windowOffset = -2 }
         }
     }
 
@@ -163,7 +165,7 @@ struct GuideView: View {
                     .font(.system(size: 44, weight: .bold))
                 Text(onlyFavorites && rows.isEmpty
                      ? "还没有收藏的频道。把焦点移到节目上，再按上面的「收藏」按钮。"
-                     : "把焦点移到节目上，这里显示它的详情。按确认键转到这个频道。")
+                     : "把焦点移到节目上，这里显示它的详情。按确认键转到这个频道；带「回看」的节目从服务商的回看地址播放。")
                     .font(.system(size: 19))
                     .foregroundColor(T.dim)
             }
@@ -209,11 +211,17 @@ struct GuideView: View {
                                      channelColumn: channelColumn,
                                      trackWidth: trackWidth,
                                      reminded: { program in store.reminder(channel, program) != nil },
+                                     rewind: { program in store.catchupTarget(channel, program) != nil },
                                      onFocus: { program in
                                          focusProgram = program
                                          focusChannel = channel
                                      },
-                                     onSelect: {
+                                     onSelect: { program in
+                                         // A programme that already ended plays from the provider's catch-up when it has one.
+                                         if let target = store.catchupTarget(channel, program) {
+                                             play(target)
+                                             return
+                                         }
                                          play(PlayTarget(title: channel.name,
                                                          subtitle: store.nowPlaying(channel).0?.title ?? "",
                                                          url: channel.url,
@@ -266,8 +274,9 @@ struct GuideGridRow: View {
     var channelColumn: CGFloat
     var trackWidth: CGFloat
     var reminded: (Program) -> Bool
+    var rewind: (Program) -> Bool
     var onFocus: (Program) -> Void
-    var onSelect: () -> Void
+    var onSelect: (Program) -> Void
 
     var body: some View {
         HStack(spacing: 0) {
@@ -309,9 +318,10 @@ struct GuideGridRow: View {
                     let x = CGFloat(visibleStart.timeIntervalSince(windowStart) / 60) * scale
                     let w = max(40, CGFloat(program.end.timeIntervalSince(visibleStart) / 60) * scale - 4)
                     FocusableCard(action: {
-                        onSelect()
+                        onSelect(program)
 }) { _ in
-                        GuideCell(program: program, width: w, reminded: reminded(program), onFocus: { onFocus(program) })
+                        GuideCell(program: program, width: w, reminded: reminded(program),
+                                  rewind: rewind(program), onFocus: { onFocus(program) })
 }
                     .offset(x: max(0, x))
                 }
@@ -356,6 +366,8 @@ struct GuideCell: View {
     var program: Program
     var width: CGFloat
     var reminded: Bool = false
+    /// The programme already ended and the channel offers catch-up.
+    var rewind: Bool = false
     var onFocus: () -> Void
     @Environment(\.isFocused) private var envFocused
     @Environment(\.cardFocused) private var cardFocused
@@ -372,6 +384,12 @@ struct GuideCell: View {
                 Text(program.title)
                     .font(.system(size: 19, weight: .semibold))
                     .lineLimit(1)
+                if rewind {
+                    Text("回看")
+                        .font(.system(size: 14, weight: .bold))
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(Capsule().fill(focused ? T.focusFG.opacity(0.25) : Color.white.opacity(0.18)))
+                }
             }
             Text("\(hm(program.start)) – \(hm(program.end))")
                 .font(.system(size: 16))
