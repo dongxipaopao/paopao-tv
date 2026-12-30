@@ -209,6 +209,7 @@ struct LiveView: View {
                         Text("回看")
                             .font(.system(size: 19, weight: .bold))
                             .foregroundColor(T.dim)
+                            .fixedSize()
                         ForEach(Array(past)) { program in
                             if let target = store.catchupTarget(selected, program) {
                                 CapsuleButton(title: "\(hm(program.start)) \(program.title)") { play(target) }
@@ -226,12 +227,14 @@ struct LiveView: View {
     private var upcomingRow: some View {
         Group {
             if let selected {
-                let next = store.programs(for: selected).filter { $0.start > Date() }.prefix(6)
+                let next = store.programs(for: selected).filter { $0.start > Date() }.prefix(5)
                 if !next.isEmpty {
                     HStack(spacing: 12) {
                         Text("接下来")
                             .font(.system(size: 19, weight: .bold))
                             .foregroundColor(T.dim)
+                            // Capsule labels are fixed-size now, so this label would be squeezed to nothing.
+                            .fixedSize()
                         // Reminders used to be set from the guide; the live page is the place now.
                         ForEach(Array(next)) { program in
                             let set = store.reminder(selected, program) != nil
