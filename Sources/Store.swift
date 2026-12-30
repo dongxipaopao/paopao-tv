@@ -294,20 +294,20 @@ final class Store: ObservableObject {
     func remember(_ record: PlayRecord) {
         var record = record
         // Opening a title again must not wipe where it was left.
-        if let old = recent.first(where: { $0.url == record.url }) {
+        if let old = recent.first(where: { $0.id == record.id }) {
             record.progress = old.progress
             record.position = old.position
             record.length = old.length
         }
-        recent.removeAll { $0.url == record.url }
+        recent.removeAll { $0.id == record.id }
         recent.insert(record, at: 0)
         if recent.count > 24 { recent = Array(recent.prefix(24)) }
         save()
     }
 
     /// Remembers where the player stopped, so 继续观看 can show a progress bar.
-    func saveProgress(url: String, position: Double, length: Double) {
-        guard length > 1, let index = recent.firstIndex(where: { $0.url == url }) else { return }
+    func saveProgress(id: String, position: Double, length: Double) {
+        guard length > 1, let index = recent.firstIndex(where: { $0.id == id }) else { return }
         recent[index].progress = min(1, max(0, position / length))
         recent[index].position = position
         recent[index].length = length
@@ -315,8 +315,8 @@ final class Store: ObservableObject {
     }
 
     /// Where to carry on from: only worth offering when the title was left part-way in.
-    func resumePosition(for url: String) -> Double? {
-        guard let record = recent.first(where: { $0.url == url }) else { return nil }
+    func resumePosition(for id: String) -> Double? {
+        guard let record = recent.first(where: { $0.id == id }) else { return nil }
         guard record.position > 20 else { return nil }
         if record.length > 60, record.position > record.length - 45 { return nil }
         return record.position

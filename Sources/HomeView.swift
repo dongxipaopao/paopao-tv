@@ -22,6 +22,7 @@ struct HomeView: View {
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 0) {
+                if watchingOnly { Color.clear.frame(height: 56) }
                 if let featured, !watchingOnly {
                     Hero(item: featured) { open(featured) }
                 }
@@ -291,19 +292,22 @@ struct WideCard: View {
                             .padding(14)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                     }
-                    if let progress, progress > 0.01 {
-                        GeometryReader { geo in
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(Color.white.opacity(0.3))
-                                Capsule().fill(Color.white)
-                                    .frame(width: geo.size.width * min(1, progress))
-                            }
+                }
+            }
+            // Drawn as an overlay on the artwork: inside the card the GeometryReader was
+            // squeezed away and the bar never showed.
+            .overlay(alignment: .bottomLeading) {
+                if let progress, progress > 0.01 {
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color.white.opacity(0.3))
+                            Capsule().fill(Color.white)
+                                .frame(width: geo.size.width * min(1, progress))
                         }
-                        .frame(height: 5)
-                        .padding(.horizontal, 14)
-                        .padding(.bottom, 12)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     }
+                    .frame(width: 420 - 28, height: 5)
+                    .padding(.leading, 14)
+                    .padding(.bottom, 12)
                 }
             }
             Text(title).font(.system(size: 23, weight: .semibold)).lineLimit(1).frame(width: 420, alignment: .leading)

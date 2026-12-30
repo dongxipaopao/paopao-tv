@@ -156,7 +156,7 @@ struct PlayerView: View {
         }
         .onAppear(perform: start)
         .onDisappear {
-            store.saveProgress(url: target.url, position: progress, length: duration)
+            store.saveProgress(id: target.recordID, position: progress, length: duration)
             player?.pause()
             player = nil
         }
@@ -165,7 +165,7 @@ struct PlayerView: View {
             checkHealth()
         }
         .onExitCommand {
-            store.saveProgress(url: target.url, position: progress, length: duration)
+            store.saveProgress(id: target.recordID, position: progress, length: duration)
             close()
         }
         .onPlayPauseCommand { togglePlay() }
@@ -220,7 +220,7 @@ struct PlayerView: View {
     private func start() {
         let p = PlayerFactory.make(url: target.url)
         player = p
-        let resume = target.live ? nil : store.resumePosition(for: target.url)
+        let resume = target.live ? nil : store.resumePosition(for: target.recordID)
         p.play()
         if let resume {
             p.seek(to: CMTime(seconds: resume, preferredTimescale: 600),
@@ -341,7 +341,7 @@ struct PlayerView: View {
         // Save every 10 seconds as well, so leaving with the Home button keeps the place.
         if abs(progress - lastSaved) >= 10 {
             lastSaved = progress
-            store.saveProgress(url: target.url, position: progress, length: duration)
+            store.saveProgress(id: target.recordID, position: progress, length: duration)
         }
     }
 

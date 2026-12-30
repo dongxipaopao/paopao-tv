@@ -122,7 +122,8 @@ struct Reminder: Identifiable, Codable, Equatable {
 }
 
 struct PlayRecord: Codable, Hashable, Identifiable {
-    var id: String { url }
+    /// Providers often hand out one stream URL for several titles, so the title is part of the key.
+    var id: String { "\(url)|\(title)" }
     var title: String
     var subtitle: String
     var url: String

@@ -53,6 +53,8 @@ struct PlayTarget: Identifiable, Equatable {
     var poster: String?
     var channelID: String = ""
     var live: Bool = false
+    /// Matches `PlayRecord.id`, so the player finds the right 继续观看 entry.
+    var recordID: String { "\(url)|\(title)" }
     static func == (a: PlayTarget, b: PlayTarget) -> Bool { a.id == b.id }
 }
 
@@ -60,6 +62,7 @@ struct RootView: View {
     @EnvironmentObject private var store: Store
     @State private var tab: Tab = {
         if Demo.startScreen == "posters" { return .movies }
+        if Demo.startScreen == "guidenoepg" { return .guide }
         return Tab(rawValue: Demo.startScreen) ?? .home
     }()
     @State private var detail: MediaItem?

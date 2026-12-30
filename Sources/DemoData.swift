@@ -72,7 +72,8 @@ enum Demo {
         let titles = ["早间新闻", "午间报道", "体育世界", "纪录片：蓝色星球", "电影：星际穿越",
                       "晚间新闻", "脱口秀", "深夜影院"]
         let now = Date()
-        for channel in channels {
+        // The last three stand in for playlist channels the EPG does not cover.
+        for channel in channels where channel.number <= 15 {
             var list: [Program] = []
             var cursor = now.addingTimeInterval(-3 * 3600)
             for (i, title) in titles.enumerated() {

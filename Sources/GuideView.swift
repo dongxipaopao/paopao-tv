@@ -14,6 +14,9 @@ struct GuideView: View {
     @State private var focusChannel: Channel?
     @State private var onlyFavorites = false
     @State private var dayOffset = 0
+    /// Playlists usually carry more channels than the EPG covers; off by default so the
+    /// guide is not a wall of empty rows.
+    @State private var includeNoEPG = false
 
     private var windowStart: Date {
         let now = Date()
@@ -28,8 +31,18 @@ struct GuideView: View {
     }
 
     private var rows: [Channel] {
-        let all = store.catalog.channels.filter { !store.programs(for: $0).isEmpty }
+        var all = store.catalog.channels
+        if !includeNoEPG {
+            let withEPG = all.filter { !store.programs(for: $0).isEmpty }
+            // A playlist whose EPG matched nothing would leave the guide blank; show every channel then.
+            if !withEPG.isEmpty { all = withEPG }
+        }
         return onlyFavorites ? all.filter { store.isChannelFavorite($0.id) } : all
+    }
+
+    /// Channels the playlist lists but the EPG does not cover.
+    private var noEPGCount: Int {
+        store.catalog.channels.filter { store.programs(for: $0).isEmpty }.count
     }
 
     var body: some View {
@@ -41,6 +54,10 @@ struct GuideView: View {
         .padding(.top, 136)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(T.backdrop.ignoresSafeArea())
+        // `-screen guidenoepg` starts with the empty rows showing, so a screenshot proves them.
+        .onAppear {
+            if Demo.isOn && Demo.startScreen == "guidenoepg" { includeNoEPG = true }
+        }
     }
 
     // MARK: Header
@@ -51,6 +68,11 @@ struct GuideView: View {
                 CapsuleButton(title: onlyFavorites ? "只看收藏的频道" : "收藏频道",
                               icon: onlyFavorites ? "star.fill" : "star",
                               current: onlyFavorites) { onlyFavorites.toggle() }
+                if noEPGCount > 0 {
+                    CapsuleButton(title: includeNoEPG ? "含 \(noEPGCount) 个无节目单频道" : "只看有节目单的频道",
+                                  icon: includeNoEPG ? "list.bullet.rectangle" : "line.3.horizontal.decrease",
+                                  current: includeNoEPG) { includeNoEPG.toggle() }
+                }
                 if let channel = focusChannel {
                     let saved = store.isChannelFavorite(channel.id)
                     CapsuleButton(title: saved ? "已收藏 \(channel.name)" : "收藏 \(channel.name)",
@@ -225,6 +247,13 @@ struct GuideGridRow: View {
             .frame(width: channelColumn, height: 62)
 
             ZStack(alignment: .topLeading) {
+                if programs.isEmpty {
+                    FocusableCard(action: {
+                        onSelect()
+}) { _ in
+                        GuideEmptyCell(width: trackWidth - 4)
+}
+                }
                 ForEach(programs) { program in
                     // A programme that began before the window starts at 0 and is clipped,
                     // otherwise it draws at full width on top of the one after it.
@@ -242,6 +271,36 @@ struct GuideGridRow: View {
             .frame(width: trackWidth, height: 62, alignment: .topLeading)
         }
         .frame(height: 62)
+    }
+}
+
+/// A channel the EPG knows nothing about: one muted block that still plays it.
+struct GuideEmptyCell: View {
+    var width: CGFloat
+    @Environment(\.isFocused) private var envFocused
+    @Environment(\.cardFocused) private var cardFocused
+    private var focused: Bool { envFocused || cardFocused }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "questionmark.circle")
+                .font(.system(size: 17))
+            Text("没有节目单信息 · 按确认键直接看这个频道")
+                .font(.system(size: 18, weight: .medium))
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 14)
+        .frame(width: width, height: 58, alignment: .leading)
+        .foregroundColor(focused ? T.focusFG : Color.white.opacity(0.55))
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(focused ? T.focusBG : Color.white.opacity(0.04))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(Color.white.opacity(focused ? 0 : 0.06), style: StrokeStyle(lineWidth: 1, dash: [6, 5]))
+        )
+        .animation(.easeOut(duration: 0.12), value: focused)
     }
 }
 
