@@ -17,6 +17,8 @@ struct GuideView: View {
     /// Playlists usually carry more channels than the EPG covers; off by default so the
     /// guide is not a wall of empty rows.
     @State private var includeNoEPG = false
+    /// Screenshot hook only (`-screen guidenoepg`): show just the channels the EPG misses.
+    @State private var noEPGOnly = false
 
     private var windowStart: Date {
         let now = Date()
@@ -32,7 +34,10 @@ struct GuideView: View {
 
     private var rows: [Channel] {
         var all = store.catalog.channels
-        if !includeNoEPG {
+        if noEPGOnly {
+            let missing = all.filter { store.programs(for: $0).isEmpty }
+            if !missing.isEmpty { all = missing }
+        } else if !includeNoEPG {
             let withEPG = all.filter { !store.programs(for: $0).isEmpty }
             // A playlist whose EPG matched nothing would leave the guide blank; show every channel then.
             if !withEPG.isEmpty { all = withEPG }
@@ -56,7 +61,10 @@ struct GuideView: View {
         .background(T.backdrop.ignoresSafeArea())
         // `-screen guidenoepg` starts with the empty rows showing, so a screenshot proves them.
         .onAppear {
-            if Demo.isOn && Demo.startScreen == "guidenoepg" { includeNoEPG = true }
+            if Demo.isOn && Demo.startScreen == "guidenoepg" {
+                includeNoEPG = true
+                noEPGOnly = true
+            }
         }
     }
 
