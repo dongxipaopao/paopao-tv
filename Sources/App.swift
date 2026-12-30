@@ -62,7 +62,7 @@ struct RootView: View {
     @EnvironmentObject private var store: Store
     @State private var tab: Tab = {
         if Demo.startScreen == "posters" { return .movies }
-        if Demo.startScreen == "guidenoepg" { return .guide }
+        if Demo.startScreen == "guidenoepg" || Demo.startScreen == "guideoff" { return .guide }
         return Tab(rawValue: Demo.startScreen) ?? .home
     }()
     @State private var detail: MediaItem?
