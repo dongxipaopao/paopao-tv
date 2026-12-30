@@ -6,79 +6,26 @@ device=95CD96EE-68B0-4971-88A0-414F38900AD2
 + xcrun simctl boot 95CD96EE-68B0-4971-88A0-414F38900AD2
 + xcrun simctl bootstatus 95CD96EE-68B0-4971-88A0-414F38900AD2 -b
 Monitoring boot status for Apple TV 4K (3rd generation) (95CD96EE-68B0-4971-88A0-414F38900AD2).
-[2026-12-30 00:26:38 +0000] Status=2, isTerminal=NO, Elapsed=00:23.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
-		Migration Elapsed:00:19 seconds
-
-[2026-12-30 00:26:39 +0000] Status=2, isTerminal=NO, Elapsed=00:25.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic)
-		Migration Elapsed:00:20 seconds
-
-[2026-12-30 00:26:40 +0000] Status=2, isTerminal=NO, Elapsed=00:25.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:21 seconds
-
-[2026-12-30 00:26:41 +0000] Status=2, isTerminal=NO, Elapsed=00:26.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:22 seconds
-
-[2026-12-30 00:26:42 +0000] Status=2, isTerminal=NO, Elapsed=00:27.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:23 seconds
-
-[2026-12-30 00:26:43 +0000] Status=2, isTerminal=NO, Elapsed=00:29.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:24 seconds
-
-[2026-12-30 00:26:44 +0000] Status=2, isTerminal=NO, Elapsed=00:29.
+[2026-12-30 00:35:34 +0000] Status=2, isTerminal=NO, Elapsed=00:31.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
 		Migration Elapsed:00:25 seconds
 
-[2026-12-30 00:26:45 +0000] Status=2, isTerminal=NO, Elapsed=00:30.
+[2026-12-30 00:35:36 +0000] Status=2, isTerminal=NO, Elapsed=00:32.
 	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Reason:Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)
 		Migration Elapsed:00:26 seconds
 
-[2026-12-30 00:26:46 +0000] Status=2, isTerminal=NO, Elapsed=00:31.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:27 seconds
-
-[2026-12-30 00:26:47 +0000] Status=2, isTerminal=NO, Elapsed=00:32.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:28 seconds
-
-[2026-12-30 00:26:48 +0000] Status=2, isTerminal=NO, Elapsed=00:33.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:29 seconds
-
-[2026-12-30 00:26:49 +0000] Status=2, isTerminal=NO, Elapsed=00:34.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:30 seconds
-
-[2026-12-30 00:26:50 +0000] Status=4, isTerminal=NO, Elapsed=00:36.
+[2026-12-30 00:35:37 +0000] Status=4, isTerminal=NO, Elapsed=00:33.
 	Waiting on System App
 
-[2026-12-30 00:26:51 +0000] Status=4, isTerminal=NO, Elapsed=00:37.
+[2026-12-30 00:35:38 +0000] Status=4, isTerminal=NO, Elapsed=00:34.
 	Waiting on System App
 
-[2026-12-30 00:26:53 +0000] Status=4, isTerminal=NO, Elapsed=00:38.
+[2026-12-30 00:35:40 +0000] Status=4, isTerminal=NO, Elapsed=00:37.
 	Waiting on System App
 
-[2026-12-30 00:26:53 +0000] Status=4, isTerminal=NO, Elapsed=00:39.
-	Waiting on System App
-
-[2026-12-30 00:26:57 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:42.
+[2026-12-30 00:35:45 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:41.
 	Finished
 
 ++ find dd-sim/Build/Products -name PaopaoTV.app -maxdepth 3
@@ -105,7 +52,7 @@ Signature=adhoc
 + xcrun simctl listapps 95CD96EE-68B0-4971-88A0-414F38900AD2
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/homescreen.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/homescreen.png
 + for s in home live guide movies
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
@@ -113,107 +60,107 @@ Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/homescreen.png
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen home
 + cat shots/launch-home.log
-com.dongxipaopao.paopaotv: 4981
+com.dongxipaopao.paopaotv: 4806
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/home.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/home.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/home-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/home-b.png
 + for s in home live guide movies
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen live
 + cat shots/launch-live.log
-com.dongxipaopao.paopaotv: 5755
+com.dongxipaopao.paopaotv: 5610
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/live.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/live.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/live-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/live-b.png
 + for s in home live guide movies
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen guide
 + cat shots/launch-guide.log
-com.dongxipaopao.paopaotv: 6255
+com.dongxipaopao.paopaotv: 6060
 + sleep 8
-+ xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
++ xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guide.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guide.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guide-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guide-b.png
 + for s in home live guide movies
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen movies
 + cat shots/launch-movies.log
-com.dongxipaopao.paopaotv: 7117
+com.dongxipaopao.paopaotv: 6812
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/movies.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/movies.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/movies-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: E8217023-4A57-4C5D-928A-8C39544CAA5E (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: CD66B5BE-62E6-4D4B-9BB9-5D16EF7E4D8D (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/movies-b.png
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -selftest YES
 ++ seq 1 36
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F/Documents/selftest.txt
 + sleep 5
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F/Documents/selftest.txt
 + sleep 5
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F/Documents/selftest.txt
 + sleep 5
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F/Documents/selftest.txt
 + break
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD ']'
-+ '[' -f /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD/Documents/selftest.txt ']'
-+ cp /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FD159C67-4988-409B-A2F8-7F24BD7165BD/Documents/selftest.txt shots/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F ']'
++ '[' -f /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F/Documents/selftest.txt ']'
++ cp /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/8F030BAE-1BF4-4A85-AB5E-6420979E246F/Documents/selftest.txt shots/selftest.txt
 + cat shots/selftest.txt
-Paopao TV selftest 2026-12-30 00:28:35 +0000
+Paopao TV selftest 2026-12-30 00:37:35 +0000
 M3U bytes: 253719, 0x0a=2245, 0x0d=2245
 M3U raw: 2245 lines, 1072 #EXTINF, 1072 url lines, first: #EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
 M3U https://iptv-org.github.io/iptv/categories/news.m3u: 253719 bytes -> 1072 channels, 0 movies, 0 series
@@ -222,7 +169,7 @@ XMLTV url from playlist header: https://epg.kanya.io/us/guide.xml.gz
 XMLTV: 62872 programmes parsed
 XMLTV match: 38 of 1022 playlist channels have programmes
 XMLTV sample: 0#99951283 | Dinesh D'Souza | 2026-12-29 00:00:00 +0000
-XMLTV programmes covering now: 1852
+XMLTV programmes covering now: 1796
 Jellyfin https://demo.jellyfin.org/stable: Stable Demo v12.4.0
 Jellyfin: authentication FAILED (demo user / empty password)
 Stremio https://v3-cinemeta.strem.io/manifest.json: addon Cinemeta v3.0.14, 8 catalogs
@@ -230,79 +177,79 @@ Stremio: 149 movies, 350 series
 Stremio sample: The Further Mis-Adventures of Cliff Booth (-) | Ray Gunn (-) | Dune (-)
 selftest done
 + ls -la shots
-total 137952
-drwxr-xr-x  30 runner  staff      960 Dec 30 00:28 .
-drwxr-xr-x  17 runner  staff      544 Dec 30 00:25 ..
--rw-r--r--   1 runner  staff  1221897 Dec 30 00:24 applog.txt
--rw-r--r--   1 runner  staff     2312 Dec 30 00:24 assets.log
--rw-r--r--   1 runner  staff      125 Dec 30 00:24 buildsettings.txt
--rw-r--r--   1 runner  staff     3559 Dec 30 00:25 device-build.log
--rw-r--r--@  1 runner  staff  6786776 Dec 30 00:28 guide-b.png
--rw-r--r--@  1 runner  staff  6786776 Dec 30 00:28 guide.png
--rw-r--r--@  1 runner  staff  8002006 Dec 30 00:27 home-b.png
--rw-r--r--@  1 runner  staff  8002006 Dec 30 00:27 home.png
--rw-r--r--@  1 runner  staff  4809081 Dec 30 00:27 homescreen.png
--rw-r--r--   1 runner  staff     4876 Dec 30 00:27 installed.txt
--rw-r--r--   1 runner  staff       32 Dec 30 00:28 launch-guide.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:27 launch-home.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:27 launch-live.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:28 launch-movies.log
--rw-r--r--@  1 runner  staff  9444514 Dec 30 00:27 live-b.png
--rw-r--r--@  1 runner  staff  8689178 Dec 30 00:27 live.png
--rw-r--r--@  1 runner  staff  8392298 Dec 30 00:28 movies-b.png
--rw-r--r--@  1 runner  staff  8392298 Dec 30 00:28 movies.png
--rw-r--r--   1 runner  staff       67 Dec 30 00:28 proc-guide.txt
--rw-r--r--   1 runner  staff       67 Dec 30 00:27 proc-home.txt
--rw-r--r--   1 runner  staff       67 Dec 30 00:27 proc-live.txt
--rw-r--r--   1 runner  staff       67 Dec 30 00:28 proc-movies.txt
--rw-r--r--   1 runner  staff    14810 Dec 30 00:28 screenshots.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:28 selftest-launch.log
--rw-r--r--   1 runner  staff     1097 Dec 30 00:28 selftest.txt
--rw-r--r--   1 runner  staff       58 Dec 30 00:26 sim-app-path.txt
--rw-r--r--   1 runner  staff     3589 Dec 30 00:25 sim-build.log
--rw-r--r--   1 runner  staff      163 Dec 30 00:24 xcodegen.log
+total 134600
+drwxr-xr-x  30 runner  staff      960 Dec 30 00:37 .
+drwxr-xr-x  17 runner  staff      544 Dec 30 00:34 ..
+-rw-r--r--   1 runner  staff  1181937 Dec 30 00:33 applog.txt
+-rw-r--r--   1 runner  staff     2312 Dec 30 00:33 assets.log
+-rw-r--r--   1 runner  staff      125 Dec 30 00:33 buildsettings.txt
+-rw-r--r--   1 runner  staff     3559 Dec 30 00:33 device-build.log
+-rw-r--r--@  1 runner  staff  6758621 Dec 30 00:37 guide-b.png
+-rw-r--r--@  1 runner  staff  6758621 Dec 30 00:37 guide.png
+-rw-r--r--@  1 runner  staff  8003009 Dec 30 00:36 home-b.png
+-rw-r--r--@  1 runner  staff  8003009 Dec 30 00:36 home.png
+-rw-r--r--@  1 runner  staff  4811832 Dec 30 00:36 homescreen.png
+-rw-r--r--   1 runner  staff     4876 Dec 30 00:36 installed.txt
+-rw-r--r--   1 runner  staff       32 Dec 30 00:36 launch-guide.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:36 launch-home.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:36 launch-live.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:37 launch-movies.log
+-rw-r--r--@  1 runner  staff  8180880 Dec 30 00:36 live-b.png
+-rw-r--r--@  1 runner  staff  8324446 Dec 30 00:36 live.png
+-rw-r--r--@  1 runner  staff  8391537 Dec 30 00:37 movies-b.png
+-rw-r--r--@  1 runner  staff  8391537 Dec 30 00:37 movies.png
+-rw-r--r--   1 runner  staff       67 Dec 30 00:37 proc-guide.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 00:36 proc-home.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 00:36 proc-live.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 00:37 proc-movies.txt
+-rw-r--r--   1 runner  staff    12388 Dec 30 00:37 screenshots.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:37 selftest-launch.log
+-rw-r--r--   1 runner  staff     1097 Dec 30 00:37 selftest.txt
+-rw-r--r--   1 runner  staff       58 Dec 30 00:34 sim-app-path.txt
+-rw-r--r--   1 runner  staff     3589 Dec 30 00:34 sim-build.log
+-rw-r--r--   1 runner  staff      163 Dec 30 00:33 xcodegen.log
 + md5 shots/guide-b.png shots/guide.png shots/home-b.png shots/home.png shots/homescreen.png shots/live-b.png shots/live.png shots/movies-b.png shots/movies.png
-MD5 (shots/guide-b.png) = ba42b6737cc6a30394de2884a7d4cbc2
-MD5 (shots/guide.png) = ba42b6737cc6a30394de2884a7d4cbc2
-MD5 (shots/home-b.png) = 57550951f265e0cbcd80acf29ee06f78
-MD5 (shots/home.png) = 57550951f265e0cbcd80acf29ee06f78
-MD5 (shots/homescreen.png) = 96541fe689af6180869e5645fb50f28d
-MD5 (shots/live-b.png) = 70e36fa1b2792c86f1301ac94af0a5bf
-MD5 (shots/live.png) = ecbbe1ebf8d92a057cd1a1ef9710aa3d
-MD5 (shots/movies-b.png) = 0507206b7203166ac4c0cb375b2481b9
-MD5 (shots/movies.png) = 0507206b7203166ac4c0cb375b2481b9
+MD5 (shots/guide-b.png) = 3c07e7639efb3b86a0697768b22b6776
+MD5 (shots/guide.png) = 3c07e7639efb3b86a0697768b22b6776
+MD5 (shots/home-b.png) = 71f2c23493aaf1de42f600655208db2e
+MD5 (shots/home.png) = 71f2c23493aaf1de42f600655208db2e
+MD5 (shots/homescreen.png) = 439a5084b6a9a94bfb90edc143f03d56
+MD5 (shots/live-b.png) = dbf8be6b583e3f41ca8fa6a174c39919
+MD5 (shots/live.png) = 48a94af371d014f64a5a1db0f92bf6dc
+MD5 (shots/movies-b.png) = 6fb501e25563f03831057e9adc4644bc
+MD5 (shots/movies.png) = 6fb501e25563f03831057e9adc4644bc
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 log show --last 180s --predicate 'process == "PaopaoTV" OR eventMessage CONTAINS "PaopaoTV"'
 + wc -l shots/applog.txt
-    5035 shots/applog.txt
+    5097 shots/applog.txt
 + ls -la shots
-total 139672
-drwxr-xr-x  30 runner  staff      960 Dec 30 00:28 .
-drwxr-xr-x  17 runner  staff      544 Dec 30 00:25 ..
--rw-r--r--   1 runner  staff  1181937 Dec 30 00:28 applog.txt
--rw-r--r--   1 runner  staff     2312 Dec 30 00:24 assets.log
--rw-r--r--   1 runner  staff      125 Dec 30 00:24 buildsettings.txt
--rw-r--r--   1 runner  staff     3559 Dec 30 00:25 device-build.log
--rw-r--r--@  1 runner  staff  6786776 Dec 30 00:28 guide-b.png
--rw-r--r--@  1 runner  staff  6786776 Dec 30 00:28 guide.png
--rw-r--r--@  1 runner  staff  8002006 Dec 30 00:27 home-b.png
--rw-r--r--@  1 runner  staff  8002006 Dec 30 00:27 home.png
--rw-r--r--@  1 runner  staff  4809081 Dec 30 00:27 homescreen.png
--rw-r--r--   1 runner  staff     4876 Dec 30 00:27 installed.txt
--rw-r--r--   1 runner  staff       32 Dec 30 00:28 launch-guide.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:27 launch-home.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:27 launch-live.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:28 launch-movies.log
--rw-r--r--@  1 runner  staff  9444514 Dec 30 00:27 live-b.png
--rw-r--r--@  1 runner  staff  8689178 Dec 30 00:27 live.png
--rw-r--r--@  1 runner  staff  8392298 Dec 30 00:28 movies-b.png
--rw-r--r--@  1 runner  staff  8392298 Dec 30 00:28 movies.png
--rw-r--r--   1 runner  staff       67 Dec 30 00:28 proc-guide.txt
--rw-r--r--   1 runner  staff       67 Dec 30 00:27 proc-home.txt
--rw-r--r--   1 runner  staff       67 Dec 30 00:27 proc-live.txt
--rw-r--r--   1 runner  staff       67 Dec 30 00:28 proc-movies.txt
--rw-r--r--   1 runner  staff    17651 Dec 30 00:28 screenshots.log
--rw-r--r--   1 runner  staff       32 Dec 30 00:28 selftest-launch.log
--rw-r--r--   1 runner  staff     1097 Dec 30 00:28 selftest.txt
--rw-r--r--   1 runner  staff       58 Dec 30 00:26 sim-app-path.txt
--rw-r--r--   1 runner  staff     3589 Dec 30 00:25 sim-build.log
--rw-r--r--   1 runner  staff      163 Dec 30 00:24 xcodegen.log
+total 136392
+drwxr-xr-x  30 runner  staff      960 Dec 30 00:37 .
+drwxr-xr-x  17 runner  staff      544 Dec 30 00:34 ..
+-rw-r--r--   1 runner  staff  1202225 Dec 30 00:38 applog.txt
+-rw-r--r--   1 runner  staff     2312 Dec 30 00:33 assets.log
+-rw-r--r--   1 runner  staff      125 Dec 30 00:33 buildsettings.txt
+-rw-r--r--   1 runner  staff     3559 Dec 30 00:33 device-build.log
+-rw-r--r--@  1 runner  staff  6758621 Dec 30 00:37 guide-b.png
+-rw-r--r--@  1 runner  staff  6758621 Dec 30 00:37 guide.png
+-rw-r--r--@  1 runner  staff  8003009 Dec 30 00:36 home-b.png
+-rw-r--r--@  1 runner  staff  8003009 Dec 30 00:36 home.png
+-rw-r--r--@  1 runner  staff  4811832 Dec 30 00:36 homescreen.png
+-rw-r--r--   1 runner  staff     4876 Dec 30 00:36 installed.txt
+-rw-r--r--   1 runner  staff       32 Dec 30 00:36 launch-guide.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:36 launch-home.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:36 launch-live.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:37 launch-movies.log
+-rw-r--r--@  1 runner  staff  8180880 Dec 30 00:36 live-b.png
+-rw-r--r--@  1 runner  staff  8324446 Dec 30 00:36 live.png
+-rw-r--r--@  1 runner  staff  8391537 Dec 30 00:37 movies-b.png
+-rw-r--r--@  1 runner  staff  8391537 Dec 30 00:37 movies.png
+-rw-r--r--   1 runner  staff       67 Dec 30 00:37 proc-guide.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 00:36 proc-home.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 00:36 proc-live.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 00:37 proc-movies.txt
+-rw-r--r--   1 runner  staff    15229 Dec 30 00:38 screenshots.log
+-rw-r--r--   1 runner  staff       32 Dec 30 00:37 selftest-launch.log
+-rw-r--r--   1 runner  staff     1097 Dec 30 00:37 selftest.txt
+-rw-r--r--   1 runner  staff       58 Dec 30 00:34 sim-app-path.txt
+-rw-r--r--   1 runner  staff     3589 Dec 30 00:34 sim-build.log
+-rw-r--r--   1 runner  staff      163 Dec 30 00:33 xcodegen.log
