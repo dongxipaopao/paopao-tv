@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  VERSION: '0.1.18'
+  VERSION: '0.1.19'
 jobs:
   build:
     runs-on: macos-26
@@ -99,7 +99,7 @@ jobs:
           mkdir -p shots
           xcrun simctl listapps "$DEV" > shots/installed.txt 2>&1 || true
           xcrun simctl io "$DEV" screenshot shots/homescreen.png || true
-          for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings; do
+          for s in home watching player playersettings playerchannel live guide guidenoepg guideoff guideback movies multiview mylist searchdemo reminder posters settings; do
             xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
             sleep 1
             xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -demo YES -screen "$s" > "shots/launch-$s.log" 2>&1 || true
