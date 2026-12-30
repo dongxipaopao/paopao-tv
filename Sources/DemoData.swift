@@ -75,8 +75,11 @@ enum Demo {
         // The last three stand in for playlist channels the EPG does not cover.
         for channel in channels where channel.number <= 15 {
             var list: [Program] = []
-            var cursor = now.addingTimeInterval(-3 * 3600)
-            for (i, title) in titles.enumerated() {
+            // A whole day of listings, so 上一段/下一段 has something to show either way.
+            var cursor = now.addingTimeInterval(-6 * 3600)
+            var i = 0
+            while cursor < now.addingTimeInterval(20 * 3600) {
+                let title = titles[i % titles.count]
                 let length = Double(45 + (i % 3) * 15) * 60
                 list.append(Program(channelID: channel.id,
                                     title: title,
@@ -84,6 +87,7 @@ enum Demo {
                                     start: cursor,
                                     end: cursor.addingTimeInterval(length)))
                 cursor = cursor.addingTimeInterval(length)
+                i += 1
             }
             programs[channel.id] = list
         }

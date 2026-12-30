@@ -14,6 +14,8 @@ struct GuideView: View {
     @State private var focusChannel: Channel?
     @State private var onlyFavorites = false
     @State private var dayOffset = 0
+    /// How many 270-minute windows forward the grid is scrolled.
+    @State private var windowOffset = 0
     /// Playlists usually carry more channels than the EPG covers; off by default so the
     /// guide is not a wall of empty rows.
     @State private var includeNoEPG = false
@@ -25,7 +27,16 @@ struct GuideView: View {
         let comps = Calendar.current.dateComponents([.minute], from: now)
         let minutes = Double(comps.minute ?? 0)
         let floored = now.addingTimeInterval(-minutes * 60).addingTimeInterval(-30 * 60)
-        return floored.addingTimeInterval(Double(dayOffset) * 24 * 3600)
+        let shift = Double(windowOffset) * windowMinutes * 60
+        return floored.addingTimeInterval(Double(dayOffset) * 24 * 3600 + shift)
+    }
+
+    private var atNow: Bool { dayOffset == 0 && windowOffset == 0 }
+
+    /// Only draw the red line when "now" actually falls inside the window on screen.
+    private var showsNowLine: Bool {
+        atNow || (windowStart.timeIntervalSinceNow < 0
+                  && windowStart.addingTimeInterval(windowMinutes * 60).timeIntervalSinceNow > 0)
     }
     private var scale: CGFloat { trackWidth / CGFloat(windowMinutes) }
     private var nowX: CGFloat {
@@ -65,6 +76,8 @@ struct GuideView: View {
                 includeNoEPG = true
                 noEPGOnly = true
             }
+            // `-screen guideoff` starts two windows ahead, so the shifted ruler shows in the screenshot.
+            if Demo.isOn && Demo.startScreen == "guideoff" { windowOffset = 2 }
         }
     }
 
@@ -95,7 +108,15 @@ struct GuideView: View {
                 }
                 CapsuleButton(title: dayLabel(windowStart.addingTimeInterval(30 * 60)),
                               icon: "calendar",
-                              current: dayOffset != 0) { dayOffset = (dayOffset + 1) % 2 }
+                              current: !atNow) { dayOffset = (dayOffset + 1) % 2 }
+                CapsuleButton(title: "上一段", icon: "chevron.left") { windowOffset -= 1 }
+                CapsuleButton(title: "下一段", icon: "chevron.right") { windowOffset += 1 }
+                if !atNow {
+                    CapsuleButton(title: "回到现在", icon: "clock.arrow.circlepath") {
+                        dayOffset = 0
+                        windowOffset = 0
+                    }
+                }
             }
             .padding(.bottom, 6)
 
@@ -198,7 +219,7 @@ struct GuideView: View {
                 .padding(.trailing, 96)
 
                 // Now line over the whole grid.
-                if dayOffset == 0 {
+                if showsNowLine {
                     Rectangle()
                         .fill(T.live)
                         .frame(width: 2)
