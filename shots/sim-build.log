@@ -1,20 +1,5 @@
-/* com.apple.actool.document.warnings */
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image wide "Top Shelf Image Wide" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (1099, 43) has an alpha value of 22.
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image "Top Shelf Image" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (909, 43) has an alpha value of 22.
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image wide "Top Shelf Image Wide" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (1099, 43) has an alpha value of 22.
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image "Top Shelf Image" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (909, 43) has an alpha value of 22.
-/* com.apple.actool.compilation-results */
-/Users/runner/work/paopao-tv/paopao-tv/dd-sim/Build/Intermediates.noindex/PaopaoTV.build/Debug-appletvsimulator/PaopaoTV.build/DerivedSources/GeneratedAssetSymbols-Index.plist
-/Users/runner/work/paopao-tv/paopao-tv/dd-sim/Build/Intermediates.noindex/PaopaoTV.build/Debug-appletvsimulator/PaopaoTV.build/DerivedSources/GeneratedAssetSymbols.h
-/Users/runner/work/paopao-tv/paopao-tv/dd-sim/Build/Intermediates.noindex/PaopaoTV.build/Debug-appletvsimulator/PaopaoTV.build/DerivedSources/GeneratedAssetSymbols.swift
-
 /* com.apple.actool.document.errors */
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets/App Icon.imagestack: error: The image stack "App Icon" must have at least 2 layers with applicable content. Although it has 2 layers, none have applicable content.
-/* com.apple.actool.document.warnings */
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image wide "Top Shelf Image Wide" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (1099, 43) has an alpha value of 22.
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image "Top Shelf Image" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (909, 43) has an alpha value of 22.
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image wide "Top Shelf Image Wide" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (1099, 43) has an alpha value of 22.
-/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets: warning: The top shelf image "Top Shelf Image" in "App Icon & Top Shelf Image" must be a fully opaque bitmap: The pixel at position (909, 43) has an alpha value of 22.
+/Users/runner/work/paopao-tv/paopao-tv/Assets.xcassets:./App Icon & Top Shelf Image.brandassets/App Icon.imagestack: error: The image stack "App Icon" must have at least 2 layers with applicable content. Although it has 4 layers, none have applicable content.
 /* com.apple.actool.compilation-results */
 /Users/runner/work/paopao-tv/paopao-tv/dd-sim/Build/Intermediates.noindex/PaopaoTV.build/Debug-appletvsimulator/PaopaoTV.build/assetcatalog_generated_info.plist_thinned
 /Users/runner/work/paopao-tv/paopao-tv/dd-sim/Build/Intermediates.noindex/PaopaoTV.build/Debug-appletvsimulator/PaopaoTV.build/assetcatalog_output/thinned/Assets.car

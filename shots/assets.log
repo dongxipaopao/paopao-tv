@@ -1,7 +1,9 @@
 asset catalogue written
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Back@2x.png
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Contents.json
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front.png
+Assets.xcassets/App Icon & Top Shelf Image.brandassets/App Icon.imagestack/Front@2x.png
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Contents.json
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image Wide.imageset/Contents.json
 Assets.xcassets/App Icon & Top Shelf Image.brandassets/Top Shelf Image Wide.imageset/TopShelfWide.png
@@ -36,7 +38,7 @@ Assets.xcassets/Contents.json
       "filename": "App Icon.imagestack",
       "idiom": "tv",
       "role": "primary-app-icon",
-      "size": "4000x2400"
+      "size": "400x240"
     },
     {
       "filename": "Top Shelf Image.imageset",
@@ -65,9 +67,19 @@ Assets.xcassets/Contents.json
       "scale": "1x"
     },
     {
+      "filename": "Back@2x.png",
+      "idiom": "tv",
+      "scale": "2x"
+    },
+    {
       "filename": "Front.png",
       "idiom": "tv",
       "scale": "1x"
+    },
+    {
+      "filename": "Front@2x.png",
+      "idiom": "tv",
+      "scale": "2x"
     }
   ],
   "info": {
