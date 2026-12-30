@@ -6,52 +6,7 @@ device=95CD96EE-68B0-4971-88A0-414F38900AD2
 + xcrun simctl boot 95CD96EE-68B0-4971-88A0-414F38900AD2
 + xcrun simctl bootstatus 95CD96EE-68B0-4971-88A0-414F38900AD2 -b
 Monitoring boot status for Apple TV 4K (3rd generation) (95CD96EE-68B0-4971-88A0-414F38900AD2).
-[2026-12-30 07:18:12 +0000] Status=2, isTerminal=NO, Elapsed=00:26.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:22 seconds
-
-[2026-12-30 07:18:13 +0000] Status=2, isTerminal=NO, Elapsed=00:27.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:23 seconds
-
-[2026-12-30 07:18:14 +0000] Status=2, isTerminal=NO, Elapsed=00:29.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:24 seconds
-
-[2026-12-30 07:18:15 +0000] Status=2, isTerminal=NO, Elapsed=00:29.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:25 seconds
-
-[2026-12-30 07:18:16 +0000] Status=2, isTerminal=NO, Elapsed=00:30.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:26 seconds
-
-[2026-12-30 07:18:17 +0000] Status=2, isTerminal=NO, Elapsed=00:31.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:27 seconds
-
-[2026-12-30 07:18:18 +0000] Status=2, isTerminal=NO, Elapsed=00:32.
-	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
-		Migration Elapsed:00:28 seconds
-
-[2026-12-30 07:18:19 +0000] Status=4, isTerminal=NO, Elapsed=00:33.
-	Waiting on System App
-
-[2026-12-30 07:18:21 +0000] Status=4, isTerminal=NO, Elapsed=00:35.
-	Waiting on System App
-
-[2026-12-30 07:18:22 +0000] Status=4, isTerminal=NO, Elapsed=00:36.
-	Waiting on System App
-
-[2026-12-30 07:18:24 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:39.
-	Finished
+Device already booted, nothing to do.
 
 ++ find dd-sim/Build/Products -name PaopaoTV.app -maxdepth 3
 ++ head -1
@@ -77,313 +32,337 @@ Signature=adhoc
 + xcrun simctl listapps 95CD96EE-68B0-4971-88A0-414F38900AD2
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/homescreen.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/homescreen.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + true
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen home
 + cat shots/launch-home.log
-com.dongxipaopao.paopaotv: 4636
+com.dongxipaopao.paopaotv: 5341
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/home.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/home.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/home-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/home-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen watching
 + cat shots/launch-watching.log
-com.dongxipaopao.paopaotv: 5423
+com.dongxipaopao.paopaotv: 5827
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/watching.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/watching.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/watching-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/watching-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen player
 + cat shots/launch-player.log
-com.dongxipaopao.paopaotv: 5842
+com.dongxipaopao.paopaotv: 6690
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/player.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/player.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/player-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/player-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen playersettings
 + cat shots/launch-playersettings.log
-com.dongxipaopao.paopaotv: 6287
+com.dongxipaopao.paopaotv: 7182
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/playersettings.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/playersettings.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/playersettings-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/playersettings-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen playerchannel
 + cat shots/launch-playerchannel.log
-com.dongxipaopao.paopaotv: 7096
+com.dongxipaopao.paopaotv: 8091
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/playerchannel.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/playerchannel.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/playerchannel-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/playerchannel-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen live
 + cat shots/launch-live.log
-com.dongxipaopao.paopaotv: 7752
+com.dongxipaopao.paopaotv: 8586
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/live.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/live.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/live-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/live-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen guide
 + cat shots/launch-guide.log
-com.dongxipaopao.paopaotv: 8238
+com.dongxipaopao.paopaotv: 9323
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guide.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guide.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guide-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guide-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen guidenoepg
 + cat shots/launch-guidenoepg.log
-com.dongxipaopao.paopaotv: 8920
+com.dongxipaopao.paopaotv: 9987
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guidenoepg.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guidenoepg.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guidenoepg-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guidenoepg-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen guideoff
 + cat shots/launch-guideoff.log
-com.dongxipaopao.paopaotv: 9917
+com.dongxipaopao.paopaotv: 10903
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guideoff.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guideoff.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/guideoff-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/guideoff-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen movies
 + cat shots/launch-movies.log
-com.dongxipaopao.paopaotv: 10529
+com.dongxipaopao.paopaotv: 11546
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/movies.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/movies.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/movies-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/movies-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen multiview
 + cat shots/launch-multiview.log
-com.dongxipaopao.paopaotv: 11308
+com.dongxipaopao.paopaotv: 12355
 + sleep 8
-+ xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
++ xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/multiview.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/multiview.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/multiview-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/multiview-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen mylist
 + cat shots/launch-mylist.log
-com.dongxipaopao.paopaotv: 11973
+com.dongxipaopao.paopaotv: 13051
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/mylist.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/mylist.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/mylist-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/mylist-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
++ xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
++ sleep 1
++ xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen searchdemo
++ cat shots/launch-searchdemo.log
+com.dongxipaopao.paopaotv: 13787
++ sleep 8
++ xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
++ grep -i paopao
++ xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/searchdemo.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
+Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/searchdemo.png
++ sleep 4
++ xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/searchdemo-b.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
+Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/searchdemo-b.png
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen reminder
 + cat shots/launch-reminder.log
-com.dongxipaopao.paopaotv: 12730
+com.dongxipaopao.paopaotv: 14592
 + sleep 8
-+ grep -i paopao
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
++ grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/reminder.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/reminder.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/reminder-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/reminder-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen posters
 + cat shots/launch-posters.log
-com.dongxipaopao.paopaotv: 13339
+com.dongxipaopao.paopaotv: 15125
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/posters.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/posters.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/posters-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/posters-b.png
-+ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist reminder posters settings
++ for s in home watching player playersettings playerchannel live guide guidenoepg guideoff movies multiview mylist searchdemo reminder posters settings
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + sleep 1
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -demo YES -screen settings
 + cat shots/launch-settings.log
-com.dongxipaopao.paopaotv: 14122
+com.dongxipaopao.paopaotv: 15656
 + sleep 8
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 launchctl list
 + grep -i paopao
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/settings.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/settings.png
 + sleep 4
 + xcrun simctl io 95CD96EE-68B0-4971-88A0-414F38900AD2 screenshot shots/settings-b.png
 Detected file type from extension: PNG
-Note: No display specified. Defaulting to display: 38CC6069-E224-40B9-B445-085C68DF4310 (screenID: 2, name: TVOut)
+Note: No display specified. Defaulting to display: 4B8CF59B-AEF6-44A5-ACE2-D2563874A9AC (screenID: 2, name: TVOut)
 Wrote screenshot to: /Users/runner/work/paopao-tv/paopao-tv/shots/settings-b.png
 + xcrun simctl terminate 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv
 + xcrun simctl launch 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv -selftest YES
 ++ seq 1 36
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872 ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331 ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331/Documents/selftest.txt
 + sleep 5
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872 ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331 ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331/Documents/selftest.txt
 + sleep 5
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872 ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331 ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331/Documents/selftest.txt
 + sleep 5
 + for i in '$(seq 1 36)'
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872 ']'
-+ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872/Documents/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331 ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331/Documents/selftest.txt
++ sleep 5
++ for i in '$(seq 1 36)'
+++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331 ']'
++ grep -q 'selftest done' /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331/Documents/selftest.txt
 + break
 ++ xcrun simctl get_app_container 95CD96EE-68B0-4971-88A0-414F38900AD2 com.dongxipaopao.paopaotv data
-+ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872
-+ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872 ']'
-+ '[' -f /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872/Documents/selftest.txt ']'
-+ cp /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/942361CB-8474-4A33-8726-8758C9342872/Documents/selftest.txt shots/selftest.txt
++ CONTAINER=/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331
++ '[' -n /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331 ']'
++ '[' -f /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331/Documents/selftest.txt ']'
++ cp /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/628A79BC-623E-4724-88FD-BAA67BE0C331/Documents/selftest.txt shots/selftest.txt
 + cat shots/selftest.txt
-Paopao TV selftest 2026-12-30 07:23:38 +0000
+Paopao TV selftest 2026-12-30 07:47:49 +0000
 M3U bytes: 253719, 0x0a=2245, 0x0d=2245
 M3U raw: 2245 lines, 1072 #EXTINF, 1072 url lines, first: #EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
 M3U https://iptv-org.github.io/iptv/categories/news.m3u: 253719 bytes -> 1072 channels, 0 movies, 0 series
@@ -392,9 +371,9 @@ XMLTV url from playlist header: https://epg.kanya.io/us/guide.xml.gz
 XMLTV: 63027 programmes parsed
 XMLTV match: 38 of 1022 playlist channels have programmes
 XMLTV sample: 0#99951283 | The Larry Elder Show | 2026-12-29 23:00:00 +0000
-XMLTV programmes covering now: 1212
+XMLTV programmes covering now: 1208
 Jellyfin https://demo.jellyfin.org/stable: Stable Demo v12.4.0
-Jellyfin: authenticated, token 664ef16f…
+Jellyfin: authenticated, token 9c95e634…
 Jellyfin: 0 live channels, 11 movies, 1 series
 Stremio https://v3-cinemeta.strem.io/manifest.json: addon Cinemeta v3.0.14, 8 catalogs
 Stremio: 148 movies, 350 series
@@ -406,189 +385,199 @@ Catchup url: https://example.invalid/ts?start=1800000000&end=1800003600
 Catchup append url: http://example.invalid/live/demo.m3u8?utc=1800000000&lutc=1800010000
 selftest done
 + ls -la shots
-total 382056
-drwxr-xr-x  74 runner  staff     2368 Dec 30 07:23 .
-drwxr-xr-x  17 runner  staff      544 Dec 30 07:17 ..
--rw-r--r--   1 runner  staff  3601686 Dec 30 07:15 applog.txt
--rw-r--r--   1 runner  staff     5299 Dec 30 07:15 assets.log
--rw-r--r--   1 runner  staff      125 Dec 30 07:16 buildsettings.txt
--rw-r--r--   1 runner  staff        0 Dec 30 07:16 device-build.log
--rw-r--r--@  1 runner  staff  6703478 Dec 30 07:21 guide-b.png
--rw-r--r--@  1 runner  staff  6703478 Dec 30 07:20 guide.png
--rw-r--r--@  1 runner  staff  6054517 Dec 30 07:21 guidenoepg-b.png
--rw-r--r--@  1 runner  staff  6054517 Dec 30 07:21 guidenoepg.png
--rw-r--r--@  1 runner  staff  6720715 Dec 30 07:21 guideoff-b.png
--rw-r--r--@  1 runner  staff  6720715 Dec 30 07:21 guideoff.png
--rw-r--r--@  1 runner  staff  8266652 Dec 30 07:19 home-b.png
--rw-r--r--@  1 runner  staff  8266652 Dec 30 07:18 home.png
--rw-r--r--@  1 runner  staff  4827817 Dec 30 07:18 homescreen.png
--rw-r--r--   1 runner  staff     4876 Dec 30 07:18 installed.txt
--rw-r--r--   1 runner  staff       32 Dec 30 07:20 launch-guide.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:21 launch-guidenoepg.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:21 launch-guideoff.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:18 launch-home.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:20 launch-live.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:21 launch-movies.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:21 launch-multiview.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:22 launch-mylist.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:19 launch-player.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:20 launch-playerchannel.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:19 launch-playersettings.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:23 launch-posters.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:22 launch-reminder.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:23 launch-settings.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:19 launch-watching.log
--rw-r--r--@  1 runner  staff  6102477 Dec 30 07:20 live-b.png
--rw-r--r--@  1 runner  staff  4006185 Dec 30 07:20 live.png
--rw-r--r--@  1 runner  staff  8390263 Dec 30 07:21 movies-b.png
--rw-r--r--@  1 runner  staff  8390263 Dec 30 07:21 movies.png
--rw-r--r--@  1 runner  staff  4673361 Dec 30 07:22 multiview-b.png
--rw-r--r--@  1 runner  staff  5837185 Dec 30 07:22 multiview.png
--rw-r--r--@  1 runner  staff  6869834 Dec 30 07:22 mylist-b.png
--rw-r--r--@  1 runner  staff  6869834 Dec 30 07:22 mylist.png
--rw-r--r--@  1 runner  staff  4100182 Dec 30 07:19 player-b.png
--rw-r--r--@  1 runner  staff  4100182 Dec 30 07:19 player.png
--rw-r--r--@  1 runner  staff  1239417 Dec 30 07:20 playerchannel-b.png
--rw-r--r--@  1 runner  staff   952986 Dec 30 07:20 playerchannel.png
--rw-r--r--@  1 runner  staff  4617676 Dec 30 07:19 playersettings-b.png
--rw-r--r--@  1 runner  staff  4617676 Dec 30 07:19 playersettings.png
--rw-r--r--@  1 runner  staff  8739315 Dec 30 07:23 posters-b.png
--rw-r--r--@  1 runner  staff  8739315 Dec 30 07:23 posters.png
--rw-r--r--   1 runner  staff       67 Dec 30 07:20 proc-guide.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:21 proc-guidenoepg.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:21 proc-guideoff.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:18 proc-home.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:20 proc-live.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:21 proc-movies.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:22 proc-multiview.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:22 proc-mylist.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:19 proc-player.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:20 proc-playerchannel.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:19 proc-playersettings.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:23 proc-posters.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:22 proc-reminder.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:23 proc-settings.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:19 proc-watching.txt
--rw-r--r--@  1 runner  staff  7995013 Dec 30 07:23 reminder-b.png
--rw-r--r--@  1 runner  staff  7995013 Dec 30 07:22 reminder.png
--rw-r--r--   1 runner  staff    27172 Dec 30 07:23 screenshots.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:23 selftest-launch.log
--rw-r--r--   1 runner  staff     1397 Dec 30 07:23 selftest.txt
--rw-r--r--@  1 runner  staff  6048995 Dec 30 07:23 settings-b.png
--rw-r--r--@  1 runner  staff  6048995 Dec 30 07:23 settings.png
--rw-r--r--   1 runner  staff       58 Dec 30 07:17 sim-app-path.txt
--rw-r--r--   1 runner  staff        0 Dec 30 07:17 sim-build.log
--rw-r--r--@  1 runner  staff  7550379 Dec 30 07:19 watching-b.png
--rw-r--r--@  1 runner  staff  7550379 Dec 30 07:19 watching.png
--rw-r--r--   1 runner  staff      163 Dec 30 07:15 xcodegen.log
-+ md5 shots/guide-b.png shots/guide.png shots/guidenoepg-b.png shots/guidenoepg.png shots/guideoff-b.png shots/guideoff.png shots/home-b.png shots/home.png shots/homescreen.png shots/live-b.png shots/live.png shots/movies-b.png shots/movies.png shots/multiview-b.png shots/multiview.png shots/mylist-b.png shots/mylist.png shots/player-b.png shots/player.png shots/playerchannel-b.png shots/playerchannel.png shots/playersettings-b.png shots/playersettings.png shots/posters-b.png shots/posters.png shots/reminder-b.png shots/reminder.png shots/settings-b.png shots/settings.png shots/watching-b.png shots/watching.png
-MD5 (shots/guide-b.png) = 873932e85c2010a0b81c1a5caf0fe0bd
-MD5 (shots/guide.png) = 873932e85c2010a0b81c1a5caf0fe0bd
-MD5 (shots/guidenoepg-b.png) = 73d607a0db826b907c5d2631a07559e6
-MD5 (shots/guidenoepg.png) = 73d607a0db826b907c5d2631a07559e6
-MD5 (shots/guideoff-b.png) = 2d7937c4a2408953ae2339d5c0af2b25
-MD5 (shots/guideoff.png) = 2d7937c4a2408953ae2339d5c0af2b25
-MD5 (shots/home-b.png) = 15e9afcbbe0bcf89d6586c41b886a53a
-MD5 (shots/home.png) = 15e9afcbbe0bcf89d6586c41b886a53a
-MD5 (shots/homescreen.png) = 412494516e82588a33a5c9ba20bc57cd
-MD5 (shots/live-b.png) = cc8f4a84837ad9287af6fd225728a359
-MD5 (shots/live.png) = fe3236d6e168073e13d3b814a6438b70
-MD5 (shots/movies-b.png) = e9a7908fc4a43c5c2d6e6ace43af7a18
-MD5 (shots/movies.png) = e9a7908fc4a43c5c2d6e6ace43af7a18
-MD5 (shots/multiview-b.png) = 83f6aef184f256ec53c8cb145782c96f
-MD5 (shots/multiview.png) = bed4032408bb0141e5c105abd1811a7c
-MD5 (shots/mylist-b.png) = 6ddf02ba438810d0c9d7ecf5dc849258
-MD5 (shots/mylist.png) = 6ddf02ba438810d0c9d7ecf5dc849258
-MD5 (shots/player-b.png) = 4f5654ea3e29d8cbcb04b8594807ca4b
-MD5 (shots/player.png) = 4f5654ea3e29d8cbcb04b8594807ca4b
-MD5 (shots/playerchannel-b.png) = 1860455bd13208ae5d150e19e9c98e1a
-MD5 (shots/playerchannel.png) = 649ec7a3cc6ea90dc82a51ea1b53fa35
-MD5 (shots/playersettings-b.png) = cf934f2888d80c38751d5838785001b3
-MD5 (shots/playersettings.png) = cf934f2888d80c38751d5838785001b3
-MD5 (shots/posters-b.png) = 97370defca88347c394fbf637d3b0ab2
-MD5 (shots/posters.png) = 97370defca88347c394fbf637d3b0ab2
-MD5 (shots/reminder-b.png) = c472bfd40032cdca84467fa56d4eafd3
-MD5 (shots/reminder.png) = c472bfd40032cdca84467fa56d4eafd3
-MD5 (shots/settings-b.png) = 1a4cb98f9626ddf418181c4b0ab703cd
-MD5 (shots/settings.png) = 1a4cb98f9626ddf418181c4b0ab703cd
-MD5 (shots/watching-b.png) = 242491920dea2653a6c6b5f161054147
-MD5 (shots/watching.png) = 242491920dea2653a6c6b5f161054147
+total 416512
+drwxr-xr-x  78 runner  staff     2496 Dec 30 07:47 .
+drwxr-xr-x  17 runner  staff      544 Dec 30 07:40 ..
+-rw-r--r--   1 runner  staff  3434815 Dec 30 07:39 applog.txt
+-rw-r--r--   1 runner  staff     5299 Dec 30 07:39 assets.log
+-rw-r--r--   1 runner  staff      125 Dec 30 07:39 buildsettings.txt
+-rw-r--r--   1 runner  staff        0 Dec 30 07:39 device-build.log
+-rw-r--r--@  1 runner  staff  6694116 Dec 30 07:44 guide-b.png
+-rw-r--r--@  1 runner  staff  6694116 Dec 30 07:44 guide.png
+-rw-r--r--@  1 runner  staff  6053631 Dec 30 07:45 guidenoepg-b.png
+-rw-r--r--@  1 runner  staff  6053631 Dec 30 07:45 guidenoepg.png
+-rw-r--r--@  1 runner  staff  6712204 Dec 30 07:45 guideoff-b.png
+-rw-r--r--@  1 runner  staff  6712204 Dec 30 07:45 guideoff.png
+-rw-r--r--@  1 runner  staff  8266466 Dec 30 07:43 home-b.png
+-rw-r--r--@  1 runner  staff  8266466 Dec 30 07:42 home.png
+-rw-r--r--@  1 runner  staff  4865632 Dec 30 07:42 homescreen.png
+-rw-r--r--   1 runner  staff     4876 Dec 30 07:42 installed.txt
+-rw-r--r--   1 runner  staff       32 Dec 30 07:44 launch-guide.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:44 launch-guidenoepg.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:45 launch-guideoff.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:42 launch-home.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:44 launch-live.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:45 launch-movies.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:45 launch-multiview.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:46 launch-mylist.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-player.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-playerchannel.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-playersettings.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 launch-posters.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 launch-reminder.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:46 launch-searchdemo.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 launch-settings.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-watching.log
+-rw-r--r--@  1 runner  staff  7029989 Dec 30 07:44 live-b.png
+-rw-r--r--@  1 runner  staff  7036009 Dec 30 07:44 live.png
+-rw-r--r--@  1 runner  staff  8390695 Dec 30 07:45 movies-b.png
+-rw-r--r--@  1 runner  staff  8390695 Dec 30 07:45 movies.png
+-rw-r--r--@  1 runner  staff  5124999 Dec 30 07:46 multiview-b.png
+-rw-r--r--@  1 runner  staff  6091313 Dec 30 07:46 multiview.png
+-rw-r--r--@  1 runner  staff  6879221 Dec 30 07:46 mylist-b.png
+-rw-r--r--@  1 runner  staff  6879221 Dec 30 07:46 mylist.png
+-rw-r--r--@  1 runner  staff  4104880 Dec 30 07:43 player-b.png
+-rw-r--r--@  1 runner  staff  4104880 Dec 30 07:43 player.png
+-rw-r--r--@  1 runner  staff  1536832 Dec 30 07:44 playerchannel-b.png
+-rw-r--r--@  1 runner  staff  1415167 Dec 30 07:44 playerchannel.png
+-rw-r--r--@  1 runner  staff  4625981 Dec 30 07:43 playersettings-b.png
+-rw-r--r--@  1 runner  staff  4625981 Dec 30 07:43 playersettings.png
+-rw-r--r--@  1 runner  staff  8739752 Dec 30 07:47 posters-b.png
+-rw-r--r--@  1 runner  staff  8739752 Dec 30 07:47 posters.png
+-rw-r--r--   1 runner  staff       67 Dec 30 07:44 proc-guide.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:45 proc-guidenoepg.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:45 proc-guideoff.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:42 proc-home.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:44 proc-live.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:45 proc-movies.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:45 proc-multiview.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:46 proc-mylist.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:43 proc-player.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:44 proc-playerchannel.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:43 proc-playersettings.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:47 proc-posters.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:47 proc-reminder.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:46 proc-searchdemo.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:47 proc-settings.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:43 proc-watching.txt
+-rw-r--r--@  1 runner  staff  7995576 Dec 30 07:47 reminder-b.png
+-rw-r--r--@  1 runner  staff  7995576 Dec 30 07:47 reminder.png
+-rw-r--r--   1 runner  staff    27286 Dec 30 07:48 screenshots.log
+-rw-r--r--@  1 runner  staff  6163870 Dec 30 07:46 searchdemo-b.png
+-rw-r--r--@  1 runner  staff  6163870 Dec 30 07:46 searchdemo.png
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 selftest-launch.log
+-rw-r--r--   1 runner  staff     1397 Dec 30 07:48 selftest.txt
+-rw-r--r--@  1 runner  staff  6048075 Dec 30 07:47 settings-b.png
+-rw-r--r--@  1 runner  staff  6048075 Dec 30 07:47 settings.png
+-rw-r--r--   1 runner  staff       58 Dec 30 07:41 sim-app-path.txt
+-rw-r--r--   1 runner  staff        0 Dec 30 07:40 sim-build.log
+-rw-r--r--@  1 runner  staff  7551297 Dec 30 07:43 watching-b.png
+-rw-r--r--@  1 runner  staff  7551297 Dec 30 07:43 watching.png
+-rw-r--r--   1 runner  staff      163 Dec 30 07:39 xcodegen.log
++ md5 shots/guide-b.png shots/guide.png shots/guidenoepg-b.png shots/guidenoepg.png shots/guideoff-b.png shots/guideoff.png shots/home-b.png shots/home.png shots/homescreen.png shots/live-b.png shots/live.png shots/movies-b.png shots/movies.png shots/multiview-b.png shots/multiview.png shots/mylist-b.png shots/mylist.png shots/player-b.png shots/player.png shots/playerchannel-b.png shots/playerchannel.png shots/playersettings-b.png shots/playersettings.png shots/posters-b.png shots/posters.png shots/reminder-b.png shots/reminder.png shots/searchdemo-b.png shots/searchdemo.png shots/settings-b.png shots/settings.png shots/watching-b.png shots/watching.png
+MD5 (shots/guide-b.png) = 664f591f64e3587fff5736f06f7f1443
+MD5 (shots/guide.png) = 664f591f64e3587fff5736f06f7f1443
+MD5 (shots/guidenoepg-b.png) = c6a0f936ede82158d00acb42fbe25335
+MD5 (shots/guidenoepg.png) = c6a0f936ede82158d00acb42fbe25335
+MD5 (shots/guideoff-b.png) = 271534ee903aecb71f49ce48f06f2ead
+MD5 (shots/guideoff.png) = 271534ee903aecb71f49ce48f06f2ead
+MD5 (shots/home-b.png) = 7e93f244b4eaca58094b690ecaedd7c8
+MD5 (shots/home.png) = 7e93f244b4eaca58094b690ecaedd7c8
+MD5 (shots/homescreen.png) = 821abeba3d8a9d999dbd53aa12760020
+MD5 (shots/live-b.png) = 51ec38c96d24e7db478d5d199699ab5f
+MD5 (shots/live.png) = 30a9438d3f2c8d34e4c64c1a120f9361
+MD5 (shots/movies-b.png) = 906a91675ca34e587a60762443be0054
+MD5 (shots/movies.png) = 906a91675ca34e587a60762443be0054
+MD5 (shots/multiview-b.png) = 45d5f70ce751bfbf67883cad91e85373
+MD5 (shots/multiview.png) = 91aa1236ffe2e0c31f77211f0b1ae9d8
+MD5 (shots/mylist-b.png) = 465addce078774edfbc97e1e9070ed8f
+MD5 (shots/mylist.png) = 465addce078774edfbc97e1e9070ed8f
+MD5 (shots/player-b.png) = 2bfe2c2879e467fd8c0749c8a6d3b7d6
+MD5 (shots/player.png) = 2bfe2c2879e467fd8c0749c8a6d3b7d6
+MD5 (shots/playerchannel-b.png) = b5bc44efc9d0b9e01ae64e0e798dfbcc
+MD5 (shots/playerchannel.png) = ff3af7c4e3c9c1040a8b23b3208e6e8a
+MD5 (shots/playersettings-b.png) = 92e1140169f51194ad23c9e44146760e
+MD5 (shots/playersettings.png) = 92e1140169f51194ad23c9e44146760e
+MD5 (shots/posters-b.png) = 73d9ffb86fabf4d98961ba82ac970266
+MD5 (shots/posters.png) = 73d9ffb86fabf4d98961ba82ac970266
+MD5 (shots/reminder-b.png) = c5acb26e2c1566bf4b3b33a84d130d04
+MD5 (shots/reminder.png) = c5acb26e2c1566bf4b3b33a84d130d04
+MD5 (shots/searchdemo-b.png) = c29f9137f6e7b0bc10f668e38ee3c222
+MD5 (shots/searchdemo.png) = c29f9137f6e7b0bc10f668e38ee3c222
+MD5 (shots/settings-b.png) = 02e7a2f0a4b01451878f56cfb45a1acd
+MD5 (shots/settings.png) = 02e7a2f0a4b01451878f56cfb45a1acd
+MD5 (shots/watching-b.png) = fc2497b982aaf53a95622360f0daf7cc
+MD5 (shots/watching.png) = fc2497b982aaf53a95622360f0daf7cc
 + xcrun simctl spawn 95CD96EE-68B0-4971-88A0-414F38900AD2 log show --last 180s --predicate 'process == "PaopaoTV" OR eventMessage CONTAINS "PaopaoTV"'
 + wc -l shots/applog.txt
-   14714 shots/applog.txt
+   13582 shots/applog.txt
 + ls -la shots
-total 383232
-drwxr-xr-x  74 runner  staff     2368 Dec 30 07:23 .
-drwxr-xr-x  17 runner  staff      544 Dec 30 07:17 ..
--rw-r--r--   1 runner  staff  3434815 Dec 30 07:24 applog.txt
--rw-r--r--   1 runner  staff     5299 Dec 30 07:15 assets.log
--rw-r--r--   1 runner  staff      125 Dec 30 07:16 buildsettings.txt
--rw-r--r--   1 runner  staff        0 Dec 30 07:16 device-build.log
--rw-r--r--@  1 runner  staff  6703478 Dec 30 07:21 guide-b.png
--rw-r--r--@  1 runner  staff  6703478 Dec 30 07:20 guide.png
--rw-r--r--@  1 runner  staff  6054517 Dec 30 07:21 guidenoepg-b.png
--rw-r--r--@  1 runner  staff  6054517 Dec 30 07:21 guidenoepg.png
--rw-r--r--@  1 runner  staff  6720715 Dec 30 07:21 guideoff-b.png
--rw-r--r--@  1 runner  staff  6720715 Dec 30 07:21 guideoff.png
--rw-r--r--@  1 runner  staff  8266652 Dec 30 07:19 home-b.png
--rw-r--r--@  1 runner  staff  8266652 Dec 30 07:18 home.png
--rw-r--r--@  1 runner  staff  4827817 Dec 30 07:18 homescreen.png
--rw-r--r--   1 runner  staff     4876 Dec 30 07:18 installed.txt
--rw-r--r--   1 runner  staff       32 Dec 30 07:20 launch-guide.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:21 launch-guidenoepg.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:21 launch-guideoff.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:18 launch-home.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:20 launch-live.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:21 launch-movies.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:21 launch-multiview.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:22 launch-mylist.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:19 launch-player.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:20 launch-playerchannel.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:19 launch-playersettings.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:23 launch-posters.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:22 launch-reminder.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:23 launch-settings.log
--rw-r--r--   1 runner  staff       32 Dec 30 07:19 launch-watching.log
--rw-r--r--@  1 runner  staff  6102477 Dec 30 07:20 live-b.png
--rw-r--r--@  1 runner  staff  4006185 Dec 30 07:20 live.png
--rw-r--r--@  1 runner  staff  8390263 Dec 30 07:21 movies-b.png
--rw-r--r--@  1 runner  staff  8390263 Dec 30 07:21 movies.png
--rw-r--r--@  1 runner  staff  4673361 Dec 30 07:22 multiview-b.png
--rw-r--r--@  1 runner  staff  5837185 Dec 30 07:22 multiview.png
--rw-r--r--@  1 runner  staff  6869834 Dec 30 07:22 mylist-b.png
--rw-r--r--@  1 runner  staff  6869834 Dec 30 07:22 mylist.png
--rw-r--r--@  1 runner  staff  4100182 Dec 30 07:19 player-b.png
--rw-r--r--@  1 runner  staff  4100182 Dec 30 07:19 player.png
--rw-r--r--@  1 runner  staff  1239417 Dec 30 07:20 playerchannel-b.png
--rw-r--r--@  1 runner  staff   952986 Dec 30 07:20 playerchannel.png
--rw-r--r--@  1 runner  staff  4617676 Dec 30 07:19 playersettings-b.png
--rw-r--r--@  1 runner  staff  4617676 Dec 30 07:19 playersettings.png
--rw-r--r--@  1 runner  staff  8739315 Dec 30 07:23 posters-b.png
--rw-r--r--@  1 runner  staff  8739315 Dec 30 07:23 posters.png
--rw-r--r--   1 runner  staff       67 Dec 30 07:20 proc-guide.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:21 proc-guidenoepg.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:21 proc-guideoff.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:18 proc-home.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:20 proc-live.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:21 proc-movies.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:22 proc-multiview.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:22 proc-mylist.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:19 proc-player.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:20 proc-playerchannel.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:19 proc-playersettings.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:23 proc-posters.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:22 proc-reminder.txt
--rw-r--r--   1 runner  staff       68 Dec 30 07:23 proc-settings.txt
--rw-r--r--   1 runner  staff       67 Dec 30 07:19 proc-watching.txt
--rw-r--r--@  1 runner  staff  7995013 Dec 30 07:23 reminder-b.png
--rw-r--r--@  1 runner  staff  7995013 Dec 30 07:22 reminder.png
--rw-r--r--   1 runner  staff    34837 Dec 30 07:24 screenshots.log
--rw-r--r--   1 runner  staff       33 Dec 30 07:23 selftest-launch.log
--rw-r--r--   1 runner  staff     1397 Dec 30 07:23 selftest.txt
--rw-r--r--@  1 runner  staff  6048995 Dec 30 07:23 settings-b.png
--rw-r--r--@  1 runner  staff  6048995 Dec 30 07:23 settings.png
--rw-r--r--   1 runner  staff       58 Dec 30 07:17 sim-app-path.txt
--rw-r--r--   1 runner  staff        0 Dec 30 07:17 sim-build.log
--rw-r--r--@  1 runner  staff  7550379 Dec 30 07:19 watching-b.png
--rw-r--r--@  1 runner  staff  7550379 Dec 30 07:19 watching.png
--rw-r--r--   1 runner  staff      163 Dec 30 07:15 xcodegen.log
+total 418016
+drwxr-xr-x  78 runner  staff     2496 Dec 30 07:47 .
+drwxr-xr-x  17 runner  staff      544 Dec 30 07:40 ..
+-rw-r--r--   1 runner  staff  3242094 Dec 30 07:48 applog.txt
+-rw-r--r--   1 runner  staff     5299 Dec 30 07:39 assets.log
+-rw-r--r--   1 runner  staff      125 Dec 30 07:39 buildsettings.txt
+-rw-r--r--   1 runner  staff        0 Dec 30 07:39 device-build.log
+-rw-r--r--@  1 runner  staff  6694116 Dec 30 07:44 guide-b.png
+-rw-r--r--@  1 runner  staff  6694116 Dec 30 07:44 guide.png
+-rw-r--r--@  1 runner  staff  6053631 Dec 30 07:45 guidenoepg-b.png
+-rw-r--r--@  1 runner  staff  6053631 Dec 30 07:45 guidenoepg.png
+-rw-r--r--@  1 runner  staff  6712204 Dec 30 07:45 guideoff-b.png
+-rw-r--r--@  1 runner  staff  6712204 Dec 30 07:45 guideoff.png
+-rw-r--r--@  1 runner  staff  8266466 Dec 30 07:43 home-b.png
+-rw-r--r--@  1 runner  staff  8266466 Dec 30 07:42 home.png
+-rw-r--r--@  1 runner  staff  4865632 Dec 30 07:42 homescreen.png
+-rw-r--r--   1 runner  staff     4876 Dec 30 07:42 installed.txt
+-rw-r--r--   1 runner  staff       32 Dec 30 07:44 launch-guide.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:44 launch-guidenoepg.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:45 launch-guideoff.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:42 launch-home.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:44 launch-live.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:45 launch-movies.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:45 launch-multiview.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:46 launch-mylist.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-player.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-playerchannel.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-playersettings.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 launch-posters.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 launch-reminder.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:46 launch-searchdemo.log
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 launch-settings.log
+-rw-r--r--   1 runner  staff       32 Dec 30 07:43 launch-watching.log
+-rw-r--r--@  1 runner  staff  7029989 Dec 30 07:44 live-b.png
+-rw-r--r--@  1 runner  staff  7036009 Dec 30 07:44 live.png
+-rw-r--r--@  1 runner  staff  8390695 Dec 30 07:45 movies-b.png
+-rw-r--r--@  1 runner  staff  8390695 Dec 30 07:45 movies.png
+-rw-r--r--@  1 runner  staff  5124999 Dec 30 07:46 multiview-b.png
+-rw-r--r--@  1 runner  staff  6091313 Dec 30 07:46 multiview.png
+-rw-r--r--@  1 runner  staff  6879221 Dec 30 07:46 mylist-b.png
+-rw-r--r--@  1 runner  staff  6879221 Dec 30 07:46 mylist.png
+-rw-r--r--@  1 runner  staff  4104880 Dec 30 07:43 player-b.png
+-rw-r--r--@  1 runner  staff  4104880 Dec 30 07:43 player.png
+-rw-r--r--@  1 runner  staff  1536832 Dec 30 07:44 playerchannel-b.png
+-rw-r--r--@  1 runner  staff  1415167 Dec 30 07:44 playerchannel.png
+-rw-r--r--@  1 runner  staff  4625981 Dec 30 07:43 playersettings-b.png
+-rw-r--r--@  1 runner  staff  4625981 Dec 30 07:43 playersettings.png
+-rw-r--r--@  1 runner  staff  8739752 Dec 30 07:47 posters-b.png
+-rw-r--r--@  1 runner  staff  8739752 Dec 30 07:47 posters.png
+-rw-r--r--   1 runner  staff       67 Dec 30 07:44 proc-guide.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:45 proc-guidenoepg.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:45 proc-guideoff.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:42 proc-home.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:44 proc-live.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:45 proc-movies.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:45 proc-multiview.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:46 proc-mylist.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:43 proc-player.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:44 proc-playerchannel.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:43 proc-playersettings.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:47 proc-posters.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:47 proc-reminder.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:46 proc-searchdemo.txt
+-rw-r--r--   1 runner  staff       68 Dec 30 07:47 proc-settings.txt
+-rw-r--r--   1 runner  staff       67 Dec 30 07:43 proc-watching.txt
+-rw-r--r--@  1 runner  staff  7995576 Dec 30 07:47 reminder-b.png
+-rw-r--r--@  1 runner  staff  7995576 Dec 30 07:47 reminder.png
+-rw-r--r--   1 runner  staff    35399 Dec 30 07:48 screenshots.log
+-rw-r--r--@  1 runner  staff  6163870 Dec 30 07:46 searchdemo-b.png
+-rw-r--r--@  1 runner  staff  6163870 Dec 30 07:46 searchdemo.png
+-rw-r--r--   1 runner  staff       33 Dec 30 07:47 selftest-launch.log
+-rw-r--r--   1 runner  staff     1397 Dec 30 07:48 selftest.txt
+-rw-r--r--@  1 runner  staff  6048075 Dec 30 07:47 settings-b.png
+-rw-r--r--@  1 runner  staff  6048075 Dec 30 07:47 settings.png
+-rw-r--r--   1 runner  staff       58 Dec 30 07:41 sim-app-path.txt
+-rw-r--r--   1 runner  staff        0 Dec 30 07:40 sim-build.log
+-rw-r--r--@  1 runner  staff  7551297 Dec 30 07:43 watching-b.png
+-rw-r--r--@  1 runner  staff  7551297 Dec 30 07:43 watching.png
+-rw-r--r--   1 runner  staff      163 Dec 30 07:39 xcodegen.log
