@@ -173,7 +173,9 @@ struct SportsView: View {
 
 struct MatchCard: View {
     var match: Match
-    @Environment(\.isFocused) private var focused
+    @Environment(\.isFocused) private var envFocused
+    @Environment(\.cardFocused) private var cardFocused
+    private var focused: Bool { envFocused || cardFocused }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {

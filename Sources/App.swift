@@ -58,7 +58,10 @@ struct PlayTarget: Identifiable, Equatable {
 
 struct RootView: View {
     @EnvironmentObject private var store: Store
-    @State private var tab: Tab = Tab(rawValue: Demo.startScreen) ?? .home
+    @State private var tab: Tab = {
+        if Demo.startScreen == "posters" { return .movies }
+        return Tab(rawValue: Demo.startScreen) ?? .home
+    }()
     @State private var detail: MediaItem?
     @State private var playing: PlayTarget?
     @State private var showMultiview = false

@@ -241,7 +241,9 @@ struct GuideCell: View {
     var width: CGFloat
     var reminded: Bool = false
     var onFocus: () -> Void
-    @Environment(\.isFocused) private var focused
+    @Environment(\.isFocused) private var envFocused
+    @Environment(\.cardFocused) private var cardFocused
+    private var focused: Bool { envFocused || cardFocused }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {

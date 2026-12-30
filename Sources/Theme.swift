@@ -48,6 +48,17 @@ extension View {
     func glass(_ radius: CGFloat = 30) -> some View { modifier(Glass(radius: radius)) }
 }
 
+/// Focus state handed down by FocusableCard, so a card can draw its own focus
+/// without depending on the system's `isFocused` value.
+private struct CardFocusKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    var cardFocused: Bool {
+        get { self[CardFocusKey.self] }
+        set { self[CardFocusKey.self] = newValue }
+    }
+}
+
 /// A card that takes focus without tvOS drawing its pale focus platter: the content
 /// receives the focus state and draws the ring itself, the way the capsules do.
 struct FocusableCard<Content: View>: View {
@@ -57,6 +68,7 @@ struct FocusableCard<Content: View>: View {
 
     var body: some View {
         content(focused)
+            .environment(\.cardFocused, focused)
             .contentShape(Rectangle())
             .focusable()
             .focused($focused)
@@ -132,7 +144,9 @@ struct ArtCard<Label: View>: View {
     var radius: CGFloat = 18
     var fill: Color = T.cardBG
     @ViewBuilder var content: () -> Label
-    @Environment(\.isFocused) private var focused
+    @Environment(\.isFocused) private var envFocused
+    @Environment(\.cardFocused) private var cardFocused
+    private var focused: Bool { envFocused || cardFocused }
 
     var body: some View {
         content()

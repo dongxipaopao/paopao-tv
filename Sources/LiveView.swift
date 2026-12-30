@@ -267,7 +267,9 @@ struct LiveChannelCard: View {
     var channel: Channel
     var current: Bool
     var onFocus: () -> Void
-    @Environment(\.isFocused) private var focused
+    @Environment(\.isFocused) private var envFocused
+    @Environment(\.cardFocused) private var cardFocused
+    private var focused: Bool { envFocused || cardFocused }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {

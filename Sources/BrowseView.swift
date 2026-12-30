@@ -29,6 +29,26 @@ struct BrowseView: View {
     private let columns = [GridItem(.adaptive(minimum: 230, maximum: 240), spacing: 36)]
 
     var body: some View {
+        // `-screen posters` shows the grid alone so the first card takes the default
+        // focus in screenshots, which is how the card focus style gets verified.
+        if Demo.isOn && Demo.startScreen == "posters" { postersOnly } else { standard }
+    }
+
+    private var postersOnly: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            LazyVGrid(columns: columns, alignment: .leading, spacing: 44) {
+                ForEach(shown.prefix(12)) { item in
+                    FocusableCard(action: { open(item) }) { _ in PosterCard(item: item) }
+                        .prefersDefaultFocus(item.id == shown.first?.id, in: gridScope)
+                }
+            }
+            .padding(.horizontal, 96)
+            .padding(.top, 190)
+        }
+        .focusScope(gridScope)
+    }
+
+    private var standard: some View {
         VStack(alignment: .leading, spacing: 24) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
