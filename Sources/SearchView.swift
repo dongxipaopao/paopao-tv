@@ -5,11 +5,16 @@ struct SearchView: View {
     var open: (MediaItem) -> Void
     var play: (PlayTarget) -> Void
 
-    @State private var query = ""
+    // `-screen searchdemo` starts with a query typed in, so the 节目单 results can be screenshotted.
+    @State private var query = (Demo.isOn && Demo.startScreen == "searchdemo") ? "新闻" : ""
     @FocusState private var fieldFocused: Bool
 
     private var results: (channels: [Channel], movies: [MediaItem], series: [MediaItem]) {
         store.search(query)
+    }
+
+    private var programHits: [(channel: Channel, program: Program)] {
+        store.searchPrograms(query)
     }
 
     private let columns = [GridItem(.adaptive(minimum: 230, maximum: 240), spacing: 36)]
@@ -71,6 +76,48 @@ struct SearchView: View {
                             }
                         }
 
+                        if !programHits.isEmpty {
+                            Text("节目单 (\(programHits.count))")
+                                .font(.system(size: 28, weight: .bold))
+                                .padding(.leading, 96)
+                            VStack(spacing: 10) {
+                                ForEach(Array(programHits.enumerated()), id: \.offset) { _, hit in
+                                    FocusableCard(action: {
+                                        play(PlayTarget(title: hit.channel.name,
+                                                        subtitle: hit.program.title,
+                                                        url: hit.channel.url,
+                                                        poster: hit.channel.logo,
+                                                        channelID: hit.channel.id,
+                                                        live: true))
+}) { _ in
+                                        HStack(spacing: 16) {
+                                            Text(hit.program.now ? "正在播" : hm(hit.program.start))
+                                                .font(.system(size: 18, weight: .bold))
+                                                .foregroundColor(hit.program.now ? T.live : T.dim)
+                                                .frame(width: 92, alignment: .leading)
+                                            Text(hit.program.title)
+                                                .font(.system(size: 21, weight: .medium))
+                                                .lineLimit(1)
+                                            Text(hit.channel.name)
+                                                .font(.system(size: 19))
+                                                .foregroundColor(T.dim)
+                                                .lineLimit(1)
+                                            Spacer(minLength: 0)
+                                            Text("\(hm(hit.program.start)) – \(hm(hit.program.end))")
+                                                .font(.system(size: 17))
+                                                .foregroundColor(T.faint)
+                                                .monospacedDigit()
+                                        }
+                                        .padding(.horizontal, 22)
+                                        .frame(width: 1500, height: 64, alignment: .leading)
+                                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                        .fill(Color.white.opacity(0.06)))
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, 96)
+                        }
+
                         if !results.movies.isEmpty {
                             Text("电影 (\(results.movies.count))")
                                 .font(.system(size: 28, weight: .bold))
@@ -85,7 +132,8 @@ struct SearchView: View {
                             grid(results.series)
                         }
 
-                        if results.channels.isEmpty && results.movies.isEmpty && results.series.isEmpty {
+                        if results.channels.isEmpty && results.movies.isEmpty && results.series.isEmpty
+                            && programHits.isEmpty {
                             Text("没有找到「\(query)」")
                                 .font(.system(size: 24))
                                 .foregroundColor(T.dim)
@@ -125,9 +173,14 @@ struct MyListView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 30) {
                 if !store.recent.isEmpty {
-                    Text("最近播放")
-                        .font(.system(size: 32, weight: .bold))
-                        .padding(.leading, 96)
+                    HStack(spacing: 20) {
+                        Text("最近播放")
+                            .font(.system(size: 32, weight: .bold))
+                        CapsuleButton(title: "清除记录", icon: "trash") { store.clearRecent() }
+                        Spacer()
+                    }
+                    .padding(.leading, 96)
+                    .padding(.trailing, 96)
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 36) {
                             ForEach(store.recent) { record in
@@ -140,7 +193,8 @@ struct MyListView: View {
                                                     live: !record.channelID.isEmpty))
 }) { _ in
                                     WideCard(title: record.title, subtitle: record.subtitle, art: record.poster,
-                                             badge: record.channelID.isEmpty ? nil : "直播")
+                                             badge: record.channelID.isEmpty ? nil : "直播",
+                                             progress: record.progress)
 }
                             }
                         }

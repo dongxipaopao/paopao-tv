@@ -285,6 +285,32 @@ final class Store: ObservableObject {
                 catalog.series.filter { $0.name.lowercased().contains(q) })
     }
 
+    /// Programmes on now or later whose title matches, so a search also answers 现在在播什么.
+    func searchPrograms(_ query: String, limit: Int = 24) -> [(channel: Channel, program: Program)] {
+        let q = query.trimmed.lowercased()
+        guard q.count >= 1 else { return [] }
+        let now = Date()
+        let horizon = now.addingTimeInterval(12 * 3600)
+        var hits: [(channel: Channel, program: Program)] = []
+        for channel in catalog.channels {
+            let list = programs(for: channel)
+            if list.isEmpty { continue }
+            for program in list where program.end > now && program.start < horizon {
+                if program.title.lowercased().contains(q) {
+                    hits.append((channel, program))
+                    if hits.count >= limit { break }
+                }
+            }
+            if hits.count >= limit { break }
+        }
+        return hits.sorted { $0.program.start < $1.program.start }
+    }
+
+    func clearRecent() {
+        recent = []
+        save()
+    }
+
     func favoriteItems() -> [MediaItem] {
         (catalog.movies + catalog.series).filter { favorites.contains($0.id) }
     }
