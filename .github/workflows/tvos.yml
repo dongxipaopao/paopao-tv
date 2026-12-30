@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  VERSION: '0.1.23'
+  VERSION: '0.1.24'
 jobs:
   build:
     runs-on: macos-26
@@ -99,6 +99,18 @@ jobs:
           mkdir -p shots
           xcrun simctl listapps "$DEV" > shots/installed.txt 2>&1 || true
           xcrun simctl io "$DEV" screenshot shots/homescreen.png || true
+          # A fresh install has no source: the welcome screen must show, and 设置 must open from the
+          # tab bar instead of being covered by the welcome screen (Dong's 点了都没反应 bug).
+          xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
+          sleep 1
+          xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv > shots/launch-empty.log 2>&1 || true
+          sleep 8
+          xcrun simctl io "$DEV" screenshot shots/empty.png || true
+          xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
+          sleep 1
+          xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -screen settings > shots/launch-empty-settings.log 2>&1 || true
+          sleep 8
+          xcrun simctl io "$DEV" screenshot shots/empty-settings.png || true
           for s in home watching player playersettings playerchannel live movies multiview mylist searchdemo reminder posters settings; do
             xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
             sleep 1
@@ -110,8 +122,15 @@ jobs:
             sleep 4
             xcrun simctl io "$DEV" screenshot "shots/$s-b.png" || true
           done
+          # A local Stalker portal so the selftest exercises the client over real HTTP, not just at compile time.
+          python3 tools/mock_stalker.py --port 8090 > shots/mock-stalker.log 2>&1 &
+          MOCK_PID=$!
+          for i in $(seq 1 20); do
+            curl -s -o /dev/null "http://127.0.0.1:8090/c/server/load.php?type=stb&action=handshake&JsHttpRequest=1-xml" && break
+            sleep 0.5
+          done
           xcrun simctl terminate "$DEV" com.dongxipaopao.paopaotv > /dev/null 2>&1 || true
-          xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -selftest YES > shots/selftest-launch.log 2>&1 || true
+          xcrun simctl launch "$DEV" com.dongxipaopao.paopaotv -selftest YES -stalkerURL "http://127.0.0.1:8090/c/" > shots/selftest-launch.log 2>&1 || true
           for i in $(seq 1 36); do
             CONTAINER=$(xcrun simctl get_app_container "$DEV" com.dongxipaopao.paopaotv data 2>/dev/null || true)
             if [ -n "$CONTAINER" ] && grep -q "selftest done" "$CONTAINER/Documents/selftest.txt" 2>/dev/null; then break; fi
@@ -124,6 +143,8 @@ jobs:
             echo "no selftest output" > shots/selftest.txt
           fi
           cat shots/selftest.txt || true
+          kill $MOCK_PID > /dev/null 2>&1 || true
+          cat shots/mock-stalker.log || true
           ls -la shots
           md5 shots/*.png || true
           xcrun simctl spawn "$DEV" log show --last 180s --predicate 'process == "PaopaoTV" OR eventMessage CONTAINS "PaopaoTV"' > shots/applog.txt 2>&1 || true
