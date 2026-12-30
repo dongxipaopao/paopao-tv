@@ -229,39 +229,51 @@ struct PlayerView: View {
         .padding(.trailing, 70)
     }
 
-    private var speedText: String {
-        speed == round(speed) ? "\(Int(speed))×" : String(format: "%.2g×", speed)
+    private var speedText: String { Self.speedLabel(speed) }
+
+    /// 1× and 2× without a decimal, 1.25× with one.
+    static func speedLabel(_ value: Float) -> String {
+        value == round(value) ? "\(Int(value))×" : String(format: "%g×", value)
     }
 
     private var playPanel: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("播放速度").font(.system(size: 22, weight: .bold)).foregroundColor(T.dim)
+        VStack(alignment: .leading, spacing: 12) {
+            Text("播放速度").font(.system(size: 21, weight: .bold)).foregroundColor(T.dim)
             if target.live {
-                Text("直播不能调速度").font(.system(size: 20)).foregroundColor(T.faint)
+                Text("直播不能调速度").font(.system(size: 19)).foregroundColor(T.faint)
             } else {
-                ForEach([Float(0.5), 0.75, 1, 1.25, 1.5, 2], id: \.self) { option in
-                    CapsuleButton(title: option == round(option) ? "\(Int(option))×" : String(format: "%.2g×", option),
-                                  current: speed == option) {
-                        speed = option
-                        player?.rate = option
-                        isPlaying = true
+                HStack(spacing: 10) {
+                    ForEach([Float(0.5), 0.75, 1, 1.25, 1.5, 2], id: \.self) { option in
+                        CapsuleButton(title: Self.speedLabel(option), current: speed == option) {
+                            speed = option
+                            player?.rate = option
+                            isPlaying = true
+                        }
                     }
                 }
             }
 
-            Text("画面比例").font(.system(size: 22, weight: .bold)).foregroundColor(T.dim).padding(.top, 10)
-            CapsuleButton(title: "适应（留黑边）", current: gravity == .resizeAspect) { gravity = .resizeAspect }
-            CapsuleButton(title: "填充（裁边）", current: gravity == .resizeAspectFill) { gravity = .resizeAspectFill }
-            CapsuleButton(title: "拉伸（铺满）", current: gravity == .resize) { gravity = .resize }
+            Text("画面比例").font(.system(size: 21, weight: .bold)).foregroundColor(T.dim).padding(.top, 8)
+            HStack(spacing: 10) {
+                CapsuleButton(title: "适应", current: gravity == .resizeAspect) { gravity = .resizeAspect }
+                CapsuleButton(title: "填充", current: gravity == .resizeAspectFill) { gravity = .resizeAspectFill }
+                CapsuleButton(title: "拉伸", current: gravity == .resize) { gravity = .resize }
+                Text(gravity == .resizeAspect ? "留黑边" : (gravity == .resizeAspectFill ? "裁掉两边" : "铺满整个画面"))
+                    .font(.system(size: 17)).foregroundColor(T.faint)
+                    .padding(.leading, 6)
+            }
 
-            CapsuleButton(title: "关闭", icon: "xmark") { playMenu = false }
-                .padding(.top, 10)
+            HStack {
+                CapsuleButton(title: "关闭", icon: "xmark") { playMenu = false }
+                Spacer()
+            }
+            .padding(.top, 8)
         }
-        .padding(34)
-        .frame(width: 560, alignment: .leading)
+        .padding(28)
+        .frame(width: 700, alignment: .leading)
         .glass(30)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
-        .padding(.trailing, 70)
+        .padding(.trailing, 60)
     }
 
     private func start() {
