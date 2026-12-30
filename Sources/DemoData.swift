@@ -106,7 +106,9 @@ enum Demo {
     static var recent: [PlayRecord] {
         catalog().movies.prefix(4).enumerated().map { index, movie in
             PlayRecord(title: movie.name, subtitle: movie.group, url: movie.streamURL,
-                       poster: movie.poster, progress: [0.62, 0.24, 0.8, 0.45][index % 4])
+                       poster: movie.poster, progress: [0.62, 0.24, 0.8, 0.45][index % 4],
+                       position: [3350, 1296, 4320, 2430][index % 4],
+                       length: 5400)
         }
     }
 }

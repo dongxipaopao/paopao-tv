@@ -131,6 +131,10 @@ struct PlayRecord: Codable, Hashable, Identifiable {
     var updated: Date = Date()
     /// Where playback stopped, 0…1, so 继续观看 can show how much is left.
     var progress: Double = 0
+    /// The same stopping point in seconds, so the player can carry on from there.
+    var position: Double = 0
+    /// How long the title ran when it stopped, in seconds.
+    var length: Double = 0
 }
 
 /// What a refresh produced.

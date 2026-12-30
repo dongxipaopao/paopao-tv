@@ -64,6 +64,9 @@ struct PlayerView: View {
     @State private var trackMenu = false
     @State private var startedAt = Date()
     @State private var reportedStall = false
+    @State private var hint: String?
+    @State private var hintTask: Task<Void, Never>?
+    @State private var lastSaved: Double = 0
 
     private let tick = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
@@ -86,6 +89,19 @@ struct PlayerView: View {
 
             if trackMenu {
                 trackPanel
+            }
+
+            if let hint {
+                VStack {
+                    Spacer()
+                    Text(hint)
+                        .font(.system(size: 26, weight: .semibold))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 28).padding(.vertical, 13)
+                        .background(Capsule().fill(Color.black.opacity(0.72)))
+                        .padding(.bottom, 132)
+                }
+                .transition(.opacity)
             }
 
             if showControls {
@@ -140,6 +156,7 @@ struct PlayerView: View {
         }
         .onAppear(perform: start)
         .onDisappear {
+            store.saveProgress(url: target.url, position: progress, length: duration)
             player?.pause()
             player = nil
         }
@@ -152,7 +169,13 @@ struct PlayerView: View {
             close()
         }
         .onPlayPauseCommand { togglePlay() }
-        .onMoveCommand { _ in flashControls() }
+        .onMoveCommand { direction in
+            switch direction {
+            case .left: seek(by: -10)
+            case .right: seek(by: 10)
+            default: flashControls()
+            }
+        }
     }
 
     // MARK: Tracks (subtitles and audio)
@@ -197,7 +220,13 @@ struct PlayerView: View {
     private func start() {
         let p = PlayerFactory.make(url: target.url)
         player = p
+        let resume = target.live ? nil : store.resumePosition(for: target.url)
         p.play()
+        if let resume {
+            p.seek(to: CMTime(seconds: resume, preferredTimescale: 600),
+                   toleranceBefore: .zero, toleranceAfter: .zero)
+            flash("从 \(clock(resume)) 继续播放", seconds: 3.5)
+        }
         isPlaying = true
         startedAt = Date()
         reportedStall = false
@@ -278,12 +307,42 @@ struct PlayerView: View {
         }
     }
 
+    /// The remote's left/right skip through the title, like apl-tv does.
+    private func seek(by delta: Double) {
+        guard let player, duration > 1 else {
+            flash(target.live ? "直播不能拖动" : "还在加载，稍等一下", seconds: 1.4)
+            return
+        }
+        let to = min(max(0, progress + delta), max(0, duration - 1))
+        player.seek(to: CMTime(seconds: to, preferredTimescale: 600),
+                    toleranceBefore: .zero, toleranceAfter: .zero)
+        progress = to
+        flash(delta > 0 ? "快进 10 秒 · \(clock(to))" : "快退 10 秒 · \(clock(to))", seconds: 1.6)
+        flashControls()
+    }
+
+    private func flash(_ text: String, seconds: Double = 1.8) {
+        hintTask?.cancel()
+        withAnimation(.easeOut(duration: 0.15)) { hint = text }
+        hintTask = Task {
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            if !Task.isCancelled {
+                withAnimation(.easeOut(duration: 0.25)) { hint = nil }
+            }
+        }
+    }
+
     private func updateProgress() {
         guard let item = player?.currentItem else { return }
         let d = item.duration.seconds
         if d.isFinite && d > 0 { duration = d }
         let t = item.currentTime().seconds
         if t.isFinite { progress = t }
+        // Save every 10 seconds as well, so leaving with the Home button keeps the place.
+        if abs(progress - lastSaved) >= 10 {
+            lastSaved = progress
+            store.saveProgress(url: target.url, position: progress, length: duration)
+        }
     }
 
     private func clock(_ seconds: Double) -> String {

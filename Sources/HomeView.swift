@@ -12,6 +12,9 @@ struct HomeView: View {
             ?? store.catalog.movies.first
     }
 
+    /// `-screen watching` drops the hero so 继续观看 sits at the top of the frame.
+    private var watchingOnly: Bool { Demo.isOn && Demo.startScreen == "watching" }
+
     private var movies: [MediaItem] { Array(store.catalog.movies.prefix(24)) }
     private var series: [MediaItem] { Array(store.catalog.series.prefix(24)) }
     private var channels: [Channel] { Array(store.catalog.channels.prefix(20)) }
@@ -19,7 +22,7 @@ struct HomeView: View {
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 0) {
-                if let featured {
+                if let featured, !watchingOnly {
                     Hero(item: featured) { open(featured) }
                 }
 
