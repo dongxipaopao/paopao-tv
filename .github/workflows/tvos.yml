@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  VERSION: '0.1.22'
+  VERSION: '0.1.23'
 jobs:
   build:
     runs-on: macos-26
