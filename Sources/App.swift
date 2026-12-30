@@ -81,9 +81,11 @@ struct RootView: View {
                 page
             }
 
-            VStack {
-                TopBar(tab: $tab, now: now)
-                Spacer()
+            if !(Demo.isOn && Demo.startScreen == "posters") {
+                VStack {
+                    TopBar(tab: $tab, now: now)
+                    Spacer()
+                }
             }
 
             if store.phase == .loading {
