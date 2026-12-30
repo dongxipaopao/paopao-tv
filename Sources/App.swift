@@ -14,16 +14,14 @@ struct PaopaoTVApp: App {
 }
 
 enum Tab: String, CaseIterable, Identifiable {
-    case home, live, guide, movies, series, sports, search, mylist, settings
+    case home, live, movies, series, search, mylist, settings
     var id: String { rawValue }
     var title: String {
         switch self {
         case .home: return "首页"
         case .live: return "直播"
-        case .guide: return "指南"
         case .movies: return "电影"
         case .series: return "剧集"
-        case .sports: return "体育"
         case .search: return "搜索"
         case .mylist: return "我的"
         case .settings: return "设置"
@@ -33,10 +31,8 @@ enum Tab: String, CaseIterable, Identifiable {
         switch self {
         case .home: return "house.fill"
         case .live: return "dot.radiowaves.left.and.right"
-        case .guide: return "calendar"
         case .movies: return "film.fill"
         case .series: return "rectangle.stack.fill"
-        case .sports: return "sportscourt.fill"
         case .search: return "magnifyingglass"
         case .mylist: return "heart.fill"
         case .settings: return "gearshape.fill"
@@ -62,7 +58,6 @@ struct RootView: View {
     @EnvironmentObject private var store: Store
     @State private var tab: Tab = {
         if Demo.startScreen == "posters" { return .movies }
-        if ["guidenoepg", "guideoff", "guideback"].contains(Demo.startScreen) { return .guide }
         if Demo.startScreen == "searchdemo" { return .search }
         return Tab(rawValue: Demo.startScreen) ?? .home
     }()
@@ -181,14 +176,10 @@ struct RootView: View {
             HomeView(open: { detail = $0 }, play: { playing = $0 })
         case .live:
             LiveView(play: { playing = $0 }, multiview: { showMultiview = true })
-        case .guide:
-            GuideView(play: { playing = $0 })
         case .movies:
             BrowseView(kind: .movie, open: { detail = $0 })
         case .series:
             BrowseView(kind: .series, open: { detail = $0 })
-        case .sports:
-            SportsView(play: { playing = $0 })
         case .search:
             SearchView(open: { detail = $0 }, play: { playing = $0 })
         case .mylist:

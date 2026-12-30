@@ -229,19 +229,17 @@ struct LiveView: View {
                 let next = store.programs(for: selected).filter { $0.start > Date() }.prefix(6)
                 if !next.isEmpty {
                     HStack(spacing: 12) {
+                        Text("接下来")
+                            .font(.system(size: 19, weight: .bold))
+                            .foregroundColor(T.dim)
+                        // Reminders used to be set from the guide; the live page is the place now.
                         ForEach(Array(next)) { program in
-                            HStack(spacing: 10) {
-                                Text(hm(program.start))
-                                    .font(.system(size: 19, weight: .bold))
-                                    .foregroundColor(.white.opacity(0.9))
-                                Text(program.title)
-                                    .font(.system(size: 19))
-                                    .foregroundColor(.white.opacity(0.7))
-                                    .lineLimit(1)
+                            let set = store.reminder(selected, program) != nil
+                            CapsuleButton(title: "\(hm(program.start)) \(program.title)",
+                                          icon: set ? "bell.fill" : "bell",
+                                          current: set) {
+                                store.toggleReminder(selected, program)
                             }
-                            .padding(.horizontal, 18)
-                            .frame(height: 44)
-                            .glass(22)
                         }
                         Spacer(minLength: 0)
                     }
