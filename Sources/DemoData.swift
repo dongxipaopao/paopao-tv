@@ -91,6 +91,18 @@ enum Demo {
         return catalog
     }
 
+    static var reminders: [Reminder] {
+        let channels = catalog().channels
+        guard channels.count > 3 else { return [] }
+        let now = Date()
+        // `-screen reminder` starts one that has just begun, so the banner shows in a screenshot.
+        let first = startScreen == "reminder" ? now.addingTimeInterval(-10) : now.addingTimeInterval(40 * 60)
+        return [Reminder(channelID: channels[1].id, channelName: channels[1].name,
+                         title: "体育世界", start: first),
+                Reminder(channelID: channels[2].id, channelName: channels[2].name,
+                         title: "晚间新闻", start: now.addingTimeInterval(3 * 3600))]
+    }
+
     static var recent: [PlayRecord] {
         catalog().movies.prefix(4).map {
             PlayRecord(title: $0.name, subtitle: $0.group, url: $0.streamURL, poster: $0.poster)

@@ -106,6 +106,17 @@ struct Program: Identifiable, Codable, Hashable {
     }
 }
 
+/// A programme the user asked to be reminded about. tvOS cannot record, so a
+/// reminder that opens the channel when the programme starts is what the platform allows.
+struct Reminder: Identifiable, Codable, Equatable {
+    var id = UUID()
+    var channelID: String
+    var channelName: String
+    var title: String
+    var start: Date
+    var fired = false
+}
+
 struct PlayRecord: Codable, Hashable, Identifiable {
     var id: String { url }
     var title: String

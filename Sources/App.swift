@@ -62,6 +62,7 @@ struct RootView: View {
     @State private var detail: MediaItem?
     @State private var playing: PlayTarget?
     @State private var showMultiview = false
+    @State private var reminderAlert: Reminder?
     @State private var selectedChannel: Channel?
     @State private var now = Date()
 
@@ -101,13 +102,44 @@ struct RootView: View {
                            })
             }
 
+            if let alert = reminderAlert {
+                VStack {
+                    Spacer()
+                    HStack {
+                        ReminderBanner(reminder: alert,
+                                       watch: {
+                                           if let channel = store.channel(alert.channelID) {
+                                               playing = PlayTarget(title: channel.name,
+                                                                    subtitle: alert.title,
+                                                                    url: channel.url,
+                                                                    poster: channel.logo,
+                                                                    channelID: channel.id,
+                                                                    live: true)
+                                           }
+                                           store.markFired(alert.id)
+                                           reminderAlert = nil
+                                       },
+                                       close: {
+                                           store.markFired(alert.id)
+                                           reminderAlert = nil
+                                       })
+                        Spacer()
+                    }
+                    .padding(.leading, 96)
+                    .padding(.bottom, 60)
+                }
+            }
+
             if let target = playing {
                 PlayerView(target: target, close: {
                     playing = nil
                 })
             }
         }
-        .onReceive(clock) { now = $0 }
+        .onReceive(clock) { now in
+            self.now = now
+            if reminderAlert == nil, let due = store.dueReminder(now) { reminderAlert = due }
+        }
         .onAppear {
             if Demo.isOn && Demo.startScreen == "multiview" { showMultiview = true }
         }
@@ -202,6 +234,35 @@ struct WelcomeView: View {
                 .padding(.top, 10)
         }
         .padding(.bottom, 60)
+    }
+}
+
+/// Shown when a programme the user asked about starts.
+struct ReminderBanner: View {
+    var reminder: Reminder
+    var watch: () -> Void
+    var close: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("预约的节目开始了")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundColor(T.dim)
+            Text(reminder.title)
+                .font(.system(size: 30, weight: .bold))
+                .lineLimit(1)
+            Text("\(reminder.channelName) · \(hm(reminder.start))")
+                .font(.system(size: 19))
+                .foregroundColor(.white.opacity(0.75))
+            HStack(spacing: 12) {
+                CapsuleButton(title: "观看", icon: "play.fill", primary: true, action: watch)
+                CapsuleButton(title: "忽略", action: close)
+            }
+            .padding(.top, 4)
+        }
+        .padding(28)
+        .frame(width: 640, alignment: .leading)
+        .glass(28)
     }
 }
 

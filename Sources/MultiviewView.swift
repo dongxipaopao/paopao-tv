@@ -22,16 +22,18 @@ struct MultiviewView: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.94).ignoresSafeArea()
+            T.backdrop.ignoresSafeArea()
+            Color.black.opacity(0.55).ignoresSafeArea()
 
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 header
                 grid
                 strip
             }
             .padding(.horizontal, 96)
-            .padding(.top, 52)
-            .padding(.bottom, 30)
+            .padding(.top, 50)
+            .padding(.bottom, 22)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .onAppear { fill() }
         .onDisappear { stopAll() }
@@ -102,9 +104,10 @@ struct MultiviewView: View {
                     .buttonStyle(.plain).focusEffectDisabled()
                 }
             }
-            .padding(.vertical, 12)
+            .padding(.vertical, 10)
             .padding(.horizontal, 2)
         }
+        .frame(height: 196)
     }
 
     // MARK: Players
@@ -230,7 +233,7 @@ struct MultiTile: View {
             }
             .padding(14)
         }
-        .frame(width: 780, height: 336)
+        .frame(width: 780, height: 320)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)

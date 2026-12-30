@@ -148,6 +148,38 @@ struct MyListView: View {
                     }
                 }
 
+                if !store.reminders.isEmpty {
+                    Text("预约")
+                        .font(.system(size: 32, weight: .bold))
+                        .padding(.leading, 96)
+                    VStack(spacing: 12) {
+                        ForEach(store.reminders) { item in
+                            HStack(spacing: 18) {
+                                Image(systemName: "bell.fill")
+                                    .font(.system(size: 20, weight: .bold))
+                                    .foregroundColor(T.imdb)
+                                Text(hm(item.start))
+                                    .font(.system(size: 21, weight: .bold))
+                                    .monospacedDigit()
+                                Text(item.title)
+                                    .font(.system(size: 21))
+                                    .lineLimit(1)
+                                Text(item.channelName)
+                                    .font(.system(size: 19))
+                                    .foregroundColor(T.dim)
+                                Spacer(minLength: 0)
+                                CapsuleButton(title: "取消预约", icon: "bell.slash") {
+                                    store.removeReminder(item.id)
+                                }
+                            }
+                            .padding(.horizontal, 24)
+                            .frame(height: 76)
+                            .glass(24)
+                        }
+                    }
+                    .padding(.horizontal, 96)
+                }
+
                 Text("收藏")
                     .font(.system(size: 32, weight: .bold))
                     .padding(.leading, 96)

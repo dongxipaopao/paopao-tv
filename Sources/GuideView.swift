@@ -56,6 +56,12 @@ struct GuideView: View {
                                   icon: saved ? "star.fill" : "star",
                                   current: false) { store.toggleChannelFavorite(channel.id) }
                 }
+                if let program = focusProgram, let channel = focusChannel {
+                    let set = store.reminder(channel, program) != nil
+                    CapsuleButton(title: set ? "已预约" : "预约此节目",
+                                  icon: set ? "bell.fill" : "bell",
+                                  current: false) { store.toggleReminder(channel, program) }
+                }
                 CapsuleButton(title: dayLabel(Date()), icon: "calendar", current: false) { }
             }
             .padding(.bottom, 6)
@@ -140,6 +146,7 @@ struct GuideView: View {
                                      scale: scale,
                                      channelColumn: channelColumn,
                                      trackWidth: trackWidth,
+                                     reminded: { program in store.reminder(channel, program) != nil },
                                      onFocus: { program in
                                          focusProgram = program
                                          focusChannel = channel
@@ -183,6 +190,7 @@ struct GuideGridRow: View {
     var scale: CGFloat
     var channelColumn: CGFloat
     var trackWidth: CGFloat
+    var reminded: (Program) -> Bool
     var onFocus: (Program) -> Void
     var onSelect: () -> Void
 
@@ -217,7 +225,7 @@ struct GuideGridRow: View {
                     Button {
                         onSelect()
                     } label: {
-                        GuideCell(program: program, width: w, onFocus: { onFocus(program) })
+                        GuideCell(program: program, width: w, reminded: reminded(program), onFocus: { onFocus(program) })
                     }
                     .buttonStyle(.plain).focusEffectDisabled()
                     .offset(x: max(0, x))
@@ -232,14 +240,22 @@ struct GuideGridRow: View {
 struct GuideCell: View {
     var program: Program
     var width: CGFloat
+    var reminded: Bool = false
     var onFocus: () -> Void
     @Environment(\.isFocused) private var focused
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(program.title)
-                .font(.system(size: 19, weight: .semibold))
-                .lineLimit(1)
+            HStack(spacing: 6) {
+                if reminded {
+                    Image(systemName: "bell.fill")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(focused ? T.focusFG : T.imdb)
+                }
+                Text(program.title)
+                    .font(.system(size: 19, weight: .semibold))
+                    .lineLimit(1)
+            }
             Text("\(hm(program.start)) – \(hm(program.end))")
                 .font(.system(size: 16))
                 .foregroundColor(focused ? T.focusFG.opacity(0.6) : T.faint)

@@ -14,6 +14,7 @@ final class Store: ObservableObject {
     @Published var recent: [PlayRecord] = []
     @Published var favorites: Set<String> = []
     @Published var channelFavorites: Set<String> = []
+    @Published var reminders: [Reminder] = []
 
     private let dir: URL = {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -28,6 +29,7 @@ final class Store: ObservableObject {
         if Demo.isOn {
             catalog = Demo.catalog()
             recent = Demo.recent
+            reminders = Demo.reminders
             sources = [Demo.source]
             phase = .ready
         }
@@ -54,6 +56,9 @@ final class Store: ObservableObject {
         if let d = try? Data(contentsOf: url("channelFavorites.json")), let f = try? dec.decode([String].self, from: d) {
             channelFavorites = Set(f)
         }
+        if let d = try? Data(contentsOf: url("reminders.json")), let r = try? dec.decode([Reminder].self, from: d) {
+            reminders = r
+        }
         if !catalog.isEmpty { phase = .ready }
     }
 
@@ -64,6 +69,7 @@ final class Store: ObservableObject {
         if let d = try? enc.encode(recent) { try? d.write(to: url("recent.json")) }
         if let d = try? enc.encode(Array(favorites)) { try? d.write(to: url("favorites.json")) }
         if let d = try? enc.encode(Array(channelFavorites)) { try? d.write(to: url("channelFavorites.json")) }
+        if let d = try? enc.encode(reminders) { try? d.write(to: url("reminders.json")) }
     }
 
     // MARK: Sources
@@ -276,6 +282,41 @@ final class Store: ObservableObject {
 
     var favoriteChannels: [Channel] {
         catalog.channels.filter { channelFavorites.contains($0.id) }
+    }
+
+    // MARK: Reminders
+
+    func channel(_ id: String) -> Channel? { catalog.channels.first { $0.id == id } }
+
+    func reminder(_ channel: Channel, _ program: Program) -> Reminder? {
+        reminders.first { $0.channelID == channel.id && $0.start == program.start }
+    }
+
+    func toggleReminder(_ channel: Channel, _ program: Program) {
+        if let existing = reminder(channel, program) {
+            reminders.removeAll { $0.id == existing.id }
+        } else {
+            reminders.append(Reminder(channelID: channel.id, channelName: channel.name,
+                                      title: program.title, start: program.start))
+        }
+        reminders.sort { $0.start < $1.start }
+        save()
+    }
+
+    func removeReminder(_ id: UUID) {
+        reminders.removeAll { $0.id == id }
+        save()
+    }
+
+    /// The reminder whose programme has just started and has not been shown yet.
+    func dueReminder(_ now: Date) -> Reminder? {
+        reminders.first { !$0.fired && $0.start <= now && now.timeIntervalSince($0.start) < 90 }
+    }
+
+    func markFired(_ id: UUID) {
+        guard let index = reminders.firstIndex(where: { $0.id == id }) else { return }
+        reminders[index].fired = true
+        save()
     }
 
     func toggleFavorite(_ id: String) {
