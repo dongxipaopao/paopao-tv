@@ -236,8 +236,9 @@ struct PlayerView: View {
         }
         if ns.domain == AVFoundationErrorDomain {
             switch ns.code {
-            case AVError.unsupportedURL.rawValue: return "\(host) 的流格式播不了"
-            case AVError.fileFormatNotRecognized.rawValue: return "\(host) 返回的不是视频流（可能要先登录或换台）"
+            case AVError.fileFormatNotRecognized.rawValue: return "\(host) 返回的不是认识的视频格式"
+            case AVError.fileFailedToParse.rawValue: return "\(host) 的视频流解析失败，地址可能变了"
+            case AVError.contentIsUnavailable.rawValue: return "\(host) 说这个内容现在不可用（可能要登录或换了地址）"
             case AVError.serverIncorrectlyConfigured.rawValue: return "\(host) 的服务器配置有问题"
             case AVError.mediaServicesWereReset.rawValue: return "系统播放服务重启了，按返回键重开一次"
             default: break
