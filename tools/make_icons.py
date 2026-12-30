@@ -45,15 +45,17 @@ def main():
     stack = os.path.join(APP, "App Icon.imagestack")
     os.makedirs(stack, exist_ok=True)
     for name in ["Back", "Middle", "Front"]:
-        os.makedirs(os.path.join(stack, name + ".imagestacklayer"), exist_ok=True)
+        # Xcode writes each layer's pixels into a Content.imageset inside the layer folder;
+        # a bare PNG next to the layer's Contents.json is ignored ("no applicable content").
+        os.makedirs(os.path.join(stack, name + ".imagestacklayer", "Content.imageset"), exist_ok=True)
     os.makedirs(os.path.join(APP, "Top Shelf Image.imageset"), exist_ok=True)
     os.makedirs(os.path.join(APP, "Top Shelf Image Wide.imageset"), exist_ok=True)
 
     # tvOS icon layers live in .imagestacklayer folders, 400x240 at 1x and 800x480 at 2x.
-    for suffix, (w, h) in {"": (400, 240), "@2x": (800, 480)}.items():
-        back = os.path.join(stack, "Back.imagestacklayer", "Back%s.png" % suffix)
-        middle = os.path.join(stack, "Middle.imagestacklayer", "Middle%s.png" % suffix)
-        front = os.path.join(stack, "Front.imagestacklayer", "Front%s.png" % suffix)
+    for suffix, (w, h) in {"1x": (400, 240), "2x": (800, 480)}.items():
+        back = os.path.join(stack, "Back.imagestacklayer", "Content.imageset", "back_%s.png" % suffix)
+        middle = os.path.join(stack, "Middle.imagestacklayer", "Content.imageset", "middle_%s.png" % suffix)
+        front = os.path.join(stack, "Front.imagestacklayer", "Content.imageset", "front_%s.png" % suffix)
         gradient(w, h).save(back)
         Image.new("RGBA", (w, h), (0, 0, 0, 0)).save(middle)
         triangle(w, h).save(front)
@@ -73,7 +75,11 @@ def main():
         {"filename": "Middle.imagestacklayer"},
         {"filename": "Back.imagestacklayer"}], "info": INFO})
     for name in ["Back", "Middle", "Front"]:
-        write(os.path.join(stack, name + ".imagestacklayer", "Contents.json"), {"info": INFO})
+        layer = os.path.join(stack, name + ".imagestacklayer")
+        write(os.path.join(layer, "Contents.json"), {"info": INFO})
+        write(os.path.join(layer, "Content.imageset", "Contents.json"), {"images": [
+            {"filename": "%s_1x.png" % name.lower(), "idiom": "tv", "scale": "1x"},
+            {"filename": "%s_2x.png" % name.lower(), "idiom": "tv", "scale": "2x"}], "info": INFO})
     write(os.path.join(APP, "Top Shelf Image.imageset", "Contents.json"),
           {"images": [{"filename": "TopShelf.png", "idiom": "tv", "scale": "1x"}], "info": INFO})
     write(os.path.join(APP, "Top Shelf Image Wide.imageset", "Contents.json"),
