@@ -172,7 +172,7 @@ struct LiveView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(spacing: 22) {
                 ForEach(channels) { channel in
-                    Button {
+                    FocusableCard(action: {
                         selected = channel
                         startPreview()
                         play(PlayTarget(title: channel.name,
@@ -181,15 +181,14 @@ struct LiveView: View {
                                         poster: channel.logo,
                                         channelID: channel.id,
                                         live: true))
-                    } label: {
+}) { _ in
                         LiveChannelCard(channel: channel, current: selected?.id == channel.id, onFocus: {
                             if selected?.id != channel.id {
                                 selected = channel
                                 startPreview()
                             }
                         })
-                    }
-                    .buttonStyle(.plain).focusEffectDisabled()
+}
                 }
             }
             .padding(.horizontal, 96)

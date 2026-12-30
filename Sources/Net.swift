@@ -72,6 +72,28 @@ enum Net {
 
 // MARK: - M3U
 
+/// Builds a catch-up URL from the attributes a playlist declares.
+enum Catchup {
+    static func url(template: String?, liveURL: String, mode: String?, start: Int, end: Int, now: Int) -> String? {
+        if let template, !template.isEmpty {
+            return template
+                .replacingOccurrences(of: "{utc}", with: "\(start)")
+                .replacingOccurrences(of: "{utcend}", with: "\(end)")
+                .replacingOccurrences(of: "{lutc}", with: "\(now)")
+                .replacingOccurrences(of: "{start}", with: "\(start)")
+                .replacingOccurrences(of: "{end}", with: "\(end)")
+                .replacingOccurrences(of: "{duration}", with: "\(max(1, (end - start) / 60))")
+                .replacingOccurrences(of: "{timestamp}", with: "\(start)")
+        }
+        // catchup="append": the provider takes ?utc=&lutc= on the live URL itself.
+        if (mode ?? "").lowercased() == "append" {
+            let separator = liveURL.contains("?") ? "&" : "?"
+            return liveURL + separator + "utc=\(start)&lutc=\(now)"
+        }
+        return nil
+    }
+}
+
 enum M3U {
     /// Parses an #EXTM3U playlist. Entries that declare a movie/series type become VOD items.
     static func parse(_ text: String, sourceName: String) -> (channels: [Channel], movies: [MediaItem], series: [MediaItem]) {
@@ -130,7 +152,10 @@ enum M3U {
                                             group: pendingGroup.isEmpty ? "未分组" : pendingGroup,
                                             number: index,
                                             tvgID: pending["tvg-id"],
-                                            sourceName: sourceName))
+                                            sourceName: sourceName,
+                                            catchup: Int(pending["catchup-days"] ?? ""),
+                                            catchupSource: pending["catchup-source"].flatMap { $0.isEmpty ? nil : $0 },
+                                            catchupMode: pending["catchup"]))
                 }
                 pending = [:]
                 pendingName = ""

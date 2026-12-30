@@ -195,19 +195,31 @@ final class Store: ObservableObject {
         return catalog.programs[channel.id] ?? []
     }
 
-    /// Xtream timeshift URL for a programme that already aired, when the provider keeps an archive.
+    /// Catch-up URL for a programme that already aired: Xtream timeshift, an M3U
+    /// `catchup-source` template, or `catchup="append"` on the live URL.
     func catchupTarget(_ channel: Channel, _ program: Program) -> PlayTarget? {
         guard let days = channel.catchup, days > 0, program.start < Date() else { return nil }
-        guard let source = sources.first(where: { $0.kind == .xtream && $0.name == channel.sourceName }) else { return nil }
-        let streamID = channel.id.hasPrefix("xt-") ? String(channel.id.dropFirst(3)) : channel.id
-        let base = Xtream.base(source)
-        let minutes = max(1, Int(Date().timeIntervalSince(program.start) / 60))
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "yyyy-MM-dd:HH-mm"
-        let u = source.username.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? source.username
-        let p = source.password.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? source.password
-        let url = "\(base)/timeshift/\(u)/\(p)/\(minutes)/\(f.string(from: program.start))/\(streamID).m3u8"
+        let start = Int(program.start.timeIntervalSince1970)
+        let end = Int(program.end.timeIntervalSince1970)
+        let now = Int(Date().timeIntervalSince1970)
+        var url: String?
+
+        if let source = sources.first(where: { $0.kind == .xtream && $0.name == channel.sourceName }) {
+            let streamID = channel.id.hasPrefix("xt-") ? String(channel.id.dropFirst(3)) : channel.id
+            let base = Xtream.base(source)
+            let minutes = max(1, Int(Date().timeIntervalSince(program.start) / 60))
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_US_POSIX")
+            f.dateFormat = "yyyy-MM-dd:HH-mm"
+            let u = source.username.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? source.username
+            let p = source.password.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? source.password
+            url = "\(base)/timeshift/\(u)/\(p)/\(minutes)/\(f.string(from: program.start))/\(streamID).m3u8"
+        } else {
+            url = Catchup.url(template: channel.catchupSource, liveURL: channel.url,
+                              mode: channel.catchupMode, start: start, end: end, now: now)
+        }
+
+        guard let url else { return nil }
         return PlayTarget(title: program.title, subtitle: "\(channel.name) · 回看", url: url,
                           poster: channel.logo, channelID: channel.id, live: false)
     }

@@ -106,6 +106,7 @@ struct RootView: View {
                 VStack {
                     Spacer()
                     HStack {
+                        Spacer(minLength: 0)
                         ReminderBanner(reminder: alert,
                                        watch: {
                                            if let channel = store.channel(alert.channelID) {
@@ -123,9 +124,8 @@ struct RootView: View {
                                            store.markFired(alert.id)
                                            reminderAlert = nil
                                        })
-                        Spacer()
                     }
-                    .padding(.leading, 96)
+                    .padding(.trailing, 96)
                     .padding(.bottom, 60)
                 }
             }
@@ -263,8 +263,16 @@ struct ReminderBanner: View {
             .padding(.top, 4)
         }
         .padding(28)
-        .frame(width: 640, alignment: .leading)
-        .glass(28)
+        .frame(width: 620, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .fill(Color(red: 0.07, green: 0.08, blue: 0.11).opacity(0.97))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(0.55), radius: 26, y: 16)
     }
 }
 

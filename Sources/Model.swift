@@ -63,6 +63,10 @@ struct Channel: Identifiable, Codable, Hashable {
     var sourceName: String = ""
     /// Days of catch-up the provider offers for this channel (Xtream `tv_archive`), 0 when unknown.
     var catchup: Int? = nil
+    /// M3U `catchup-source` template, with {utc}/{utcend}/{lutc}/{duration} placeholders.
+    var catchupSource: String? = nil
+    /// M3U `catchup` mode: append, shift or default.
+    var catchupMode: String? = nil
 }
 
 enum MediaKind: String, Codable, Hashable { case movie, series }

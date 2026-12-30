@@ -33,6 +33,7 @@ enum SelfTest {
         await jellyfin()
         await stremio()
         await tracks()
+        catchup()
 
         log("selftest done")
     }
@@ -106,6 +107,29 @@ enum SelfTest {
                                   onSeries: { series = $0.count })
         log("Jellyfin: \(channels) live channels, \(movies) movies, \(series) series")
         if !sample.isEmpty { log("Jellyfin sample: \(sample)") }
+    }
+
+    // MARK: Playlist catch-up
+
+    private static func catchup() {
+        let sample = """
+        #EXTM3U
+        #EXTINF:-1 tvg-id="demo.catch" tvg-name="回看测试" group-title="测试" catchup="append" catchup-days="7" catchup-source="https://example.invalid/ts?start={utc}&end={utcend}",回看测试
+        http://example.invalid/live/demo.m3u8
+        """
+        let parsed = M3U.parse(sample, sourceName: "sample")
+        guard let channel = parsed.channels.first else {
+            log("Catchup: sample playlist did not parse")
+            return
+        }
+        let start = 1_800_000_000, end = 1_800_003_600, now = 1_800_010_000
+        let built = Catchup.url(template: channel.catchupSource, liveURL: channel.url,
+                                mode: channel.catchupMode, start: start, end: end, now: now) ?? "-"
+        log("Catchup: days=\(channel.catchup ?? 0) mode=\(channel.catchupMode ?? "-")")
+        log("Catchup url: \(built)")
+        let append = Catchup.url(template: nil, liveURL: channel.url, mode: "append",
+                                 start: start, end: end, now: now) ?? "-"
+        log("Catchup append url: \(append)")
     }
 
     // MARK: Subtitle and audio tracks

@@ -71,18 +71,17 @@ struct MultiviewView: View {
                 HStack(spacing: 20) {
                     ForEach(0..<2, id: \.self) { col in
                         let index = row * 2 + col
-                        Button {
+                        FocusableCard(action: {
                             active = index
                             target = index
                             applyAudio()
-                        } label: {
+                        }) { focused in
                             MultiTile(channel: slots[index],
                                       player: players[index],
                                       isActive: active == index,
+                                      focused: focused,
                                       onFocus: { target = index })
                         }
-                        .buttonStyle(.plain)
-                        .focusEffectDisabled()
                         .onPlayPauseCommand { fullScreen(index) }
                     }
                 }
@@ -96,12 +95,11 @@ struct MultiviewView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(spacing: 18) {
                 ForEach(candidates) { channel in
-                    Button {
-                        assign(channel)
-                    } label: {
-                        MultiChannelCard(channel: channel, current: slots[target]?.id == channel.id)
+                    FocusableCard(action: { assign(channel) }) { focused in
+                        MultiChannelCard(channel: channel,
+                                         current: slots[target]?.id == channel.id,
+                                         focused: focused)
                     }
-                    .buttonStyle(.plain).focusEffectDisabled()
                 }
             }
             .padding(.vertical, 10)
@@ -169,8 +167,8 @@ struct MultiTile: View {
     var channel: Channel?
     var player: AVPlayer?
     var isActive: Bool
+    var focused: Bool
     var onFocus: () -> Void
-    @Environment(\.isFocused) private var focused
 
     var body: some View {
         ZStack {
@@ -190,16 +188,26 @@ struct MultiTile: View {
                 .foregroundColor(.white.opacity(0.45))
             }
 
+            // Scrims keep the labels readable over bright video.
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.black.opacity(0.75), .clear], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 76)
+                Spacer(minLength: 0)
+                LinearGradient(colors: [.clear, .black.opacity(0.82)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 92)
+            }
+            .allowsHitTesting(false)
+
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
                     if let channel {
                         Text("\(channel.number)")
                             .font(.system(size: 15, weight: .bold))
                             .padding(.horizontal, 7).padding(.vertical, 2)
-                            .background(RoundedRectangle(cornerRadius: 4).fill(Color.black.opacity(0.62)))
+                            .background(RoundedRectangle(cornerRadius: 4).fill(Color.black.opacity(0.7)))
                         Text(channel.name)
-                            .font(.system(size: 19, weight: .semibold))
-                            .shadow(color: .black.opacity(0.85), radius: 4)
+                            .font(.system(size: 20, weight: .semibold))
+                            .lineLimit(1)
                     }
                     Spacer(minLength: 0)
                     if isActive {
@@ -222,16 +230,18 @@ struct MultiTile: View {
                         Text(isActive ? "确认键：声音留在这格" : "确认键：声音换到这格")
                             .font(.system(size: 16, weight: .semibold))
                             .padding(.horizontal, 12).padding(.vertical, 6)
-                            .background(Capsule().fill(Color.black.opacity(0.7)))
+                            .background(Capsule().fill(Color.black.opacity(0.78)))
                         Text("播放键全屏")
                             .font(.system(size: 16, weight: .semibold))
                             .padding(.horizontal, 12).padding(.vertical, 6)
-                            .background(Capsule().fill(Color.black.opacity(0.7)))
+                            .background(Capsule().fill(Color.black.opacity(0.78)))
                     }
                     Spacer(minLength: 0)
                 }
             }
-            .padding(14)
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 14)
         }
         .frame(width: 780, height: 320)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -253,7 +263,7 @@ struct MultiTile: View {
 struct MultiChannelCard: View {
     var channel: Channel
     var current: Bool
-    @Environment(\.isFocused) private var focused
+    var focused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

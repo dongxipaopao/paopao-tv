@@ -26,20 +26,19 @@ struct HomeView: View {
                 if !store.recent.isEmpty {
                     Row(title: "继续观看", subtitle: nil) {
                         ForEach(store.recent) { record in
-                            Button {
+                            FocusableCard(action: {
                                 play(PlayTarget(title: record.title,
                                                 subtitle: record.subtitle,
                                                 url: record.url,
                                                 poster: record.poster,
                                                 channelID: record.channelID,
                                                 live: record.channelID.isEmpty == false))
-                            } label: {
+}) { _ in
                                 WideCard(title: record.title,
                                          subtitle: record.subtitle,
                                          art: record.poster,
                                          badge: record.channelID.isEmpty ? nil : "直播")
-                            }
-                            .buttonStyle(.plain).focusEffectDisabled()
+}
                         }
                     }
                 }
@@ -47,17 +46,16 @@ struct HomeView: View {
                 if !channels.isEmpty {
                     Row(title: "直播频道", subtitle: "\(store.catalog.channels.count) 个频道") {
                         ForEach(channels) { channel in
-                            Button {
+                            FocusableCard(action: {
                                 play(PlayTarget(title: channel.name,
                                                 subtitle: store.nowPlaying(channel).0?.title ?? "",
                                                 url: channel.url,
                                                 poster: channel.logo,
                                                 channelID: channel.id,
                                                 live: true))
-                            } label: {
+}) { _ in
                                 ChannelCard(channel: channel)
-                            }
-                            .buttonStyle(.plain).focusEffectDisabled()
+}
                         }
                     }
                 }
@@ -65,8 +63,11 @@ struct HomeView: View {
                 if !movies.isEmpty {
                     Row(title: "电影", subtitle: "\(store.catalog.movies.count) 部") {
                         ForEach(movies) { item in
-                            Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain).focusEffectDisabled()
+                            FocusableCard(action: {
+ open(item) 
+}) { _ in
+ PosterCard(item: item) 
+}
                         }
                     }
                 }
@@ -74,8 +75,11 @@ struct HomeView: View {
                 if !series.isEmpty {
                     Row(title: "剧集", subtitle: "\(store.catalog.series.count) 部") {
                         ForEach(series) { item in
-                            Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain).focusEffectDisabled()
+                            FocusableCard(action: {
+ open(item) 
+}) { _ in
+ PosterCard(item: item) 
+}
                         }
                     }
                 }

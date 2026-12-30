@@ -34,13 +34,13 @@ struct DetailView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     Spacer()
-                    Button(action: close) {
+                    FocusableCard(action: close) { focused in
                         Image(systemName: "xmark")
                             .font(.system(size: 24, weight: .bold))
                             .frame(width: 60, height: 60)
-                            .glass(30)
+                            .background(Circle().fill(focused ? T.focusBG : T.glassFill))
+                            .foregroundColor(focused ? T.focusFG : .white)
                     }
-                    .buttonStyle(.plain).focusEffectDisabled()
                 }
                 .padding(.trailing, 60)
                 .padding(.top, 50)
@@ -132,12 +132,12 @@ struct DetailView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 18) {
                         ForEach(seasonEpisodes) { ep in
-                            Button {
+                            FocusableCard(action: {
                                 play(PlayTarget(title: item.name,
                                                 subtitle: "第 \(ep.season) 季 第 \(ep.number) 集  \(ep.title)",
                                                 url: ep.url,
                                                 poster: item.poster))
-                            } label: {
+}) { _ in
                                 VStack(alignment: .leading, spacing: 8) {
                                     Text("\(ep.number)")
                                         .font(.system(size: 26, weight: .bold))
@@ -149,8 +149,7 @@ struct DetailView: View {
                                         .frame(width: 132, alignment: .leading)
                                 }
                                 .padding(10)
-                            }
-                            .buttonStyle(.plain).focusEffectDisabled()
+}
                         }
                     }
                     .padding(.horizontal, 96)

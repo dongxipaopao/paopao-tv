@@ -222,12 +222,11 @@ struct GuideGridRow: View {
                 ForEach(programs) { program in
                     let x = CGFloat(program.start.timeIntervalSince(windowStart) / 60) * scale
                     let w = max(40, CGFloat(program.end.timeIntervalSince(program.start) / 60) * scale - 4)
-                    Button {
+                    FocusableCard(action: {
                         onSelect()
-                    } label: {
+}) { _ in
                         GuideCell(program: program, width: w, reminded: reminded(program), onFocus: { onFocus(program) })
-                    }
-                    .buttonStyle(.plain).focusEffectDisabled()
+}
                     .offset(x: max(0, x))
                 }
             }

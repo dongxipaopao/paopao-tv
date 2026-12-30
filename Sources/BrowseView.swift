@@ -8,6 +8,7 @@ struct BrowseView: View {
     @State private var group: String = "全部"
     @State private var sorted = false
     @State private var favouritesOnly = false
+    @Namespace private var gridScope
 
     private var items: [MediaItem] {
         kind == .movie ? store.catalog.movies : store.catalog.series
@@ -31,12 +32,12 @@ struct BrowseView: View {
         VStack(alignment: .leading, spacing: 24) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    CapsuleButton(title: "最新", icon: "sparkles", current: false) { }
-                    CapsuleButton(title: "评分最高", icon: "star.fill", current: false) {
-                        sorted = true
+                    CapsuleButton(title: "最新", icon: "sparkles", current: !sorted) { sorted = false }
+                    CapsuleButton(title: "评分最高", icon: "star.fill", current: sorted) {
+                        sorted.toggle()
                     }
-                    CapsuleButton(title: "我的收藏", icon: "heart.fill", current: false) {
-                        favouritesOnly = true
+                    CapsuleButton(title: "我的收藏", icon: "heart.fill", current: favouritesOnly) {
+                        favouritesOnly.toggle()
                     }
                     ForEach(groups, id: \.self) { name in
                         CapsuleButton(title: name, current: group == name) { group = name }
@@ -64,14 +65,19 @@ struct BrowseView: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 44) {
                         ForEach(shown) { item in
-                            Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain).focusEffectDisabled()
+                            FocusableCard(action: {
+ open(item) 
+}) { _ in
+                                PosterCard(item: item)
+                            }
+                            .prefersDefaultFocus(item.id == shown.first?.id, in: gridScope)
                         }
                     }
                     .padding(.horizontal, 96)
                     .padding(.top, 10)
                     .padding(.bottom, 90)
                 }
+                .focusScope(gridScope)
             }
         }
         .padding(.top, 150)

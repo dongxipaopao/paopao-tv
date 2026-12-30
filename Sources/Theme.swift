@@ -48,6 +48,22 @@ extension View {
     func glass(_ radius: CGFloat = 30) -> some View { modifier(Glass(radius: radius)) }
 }
 
+/// A card that takes focus without tvOS drawing its pale focus platter: the content
+/// receives the focus state and draws the ring itself, the way the capsules do.
+struct FocusableCard<Content: View>: View {
+    var action: () -> Void
+    var content: (Bool) -> Content
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        content(focused)
+            .contentShape(Rectangle())
+            .focusable()
+            .focused($focused)
+            .onTapGesture { action() }
+    }
+}
+
 /// A capsule tab / button that turns white and grows when focused, like .chip.is-focused.
 struct CapsuleButton: View {
     let title: String

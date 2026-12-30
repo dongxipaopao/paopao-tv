@@ -123,8 +123,11 @@ struct SportsView: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 560, maximum: 620), spacing: 26)],
                               alignment: .leading, spacing: 26) {
                         ForEach(matches) { match in
-                            Button { playMatch(match) } label: { MatchCard(match: match) }
-                                .buttonStyle(.plain).focusEffectDisabled()
+                            FocusableCard(action: {
+ playMatch(match) 
+}) { _ in
+ MatchCard(match: match) 
+}
                         }
                     }
                     .padding(.horizontal, 96)

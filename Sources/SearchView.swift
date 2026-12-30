@@ -54,17 +54,16 @@ struct SearchView: View {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 LazyHStack(spacing: 30) {
                                     ForEach(results.channels.prefix(20)) { channel in
-                                        Button {
+                                        FocusableCard(action: {
                                             play(PlayTarget(title: channel.name,
                                                             subtitle: store.nowPlaying(channel).0?.title ?? "",
                                                             url: channel.url,
                                                             poster: channel.logo,
                                                             channelID: channel.id,
                                                             live: true))
-                                        } label: {
+}) { _ in
                                             ChannelCard(channel: channel)
-                                        }
-                                        .buttonStyle(.plain).focusEffectDisabled()
+}
                                     }
                                 }
                                 .padding(.horizontal, 96)
@@ -104,8 +103,11 @@ struct SearchView: View {
     private func grid(_ items: [MediaItem]) -> some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 40) {
             ForEach(items.prefix(24)) { item in
-                Button { open(item) } label: { PosterCard(item: item) }
-                    .buttonStyle(.plain).focusEffectDisabled()
+                FocusableCard(action: {
+ open(item) 
+}) { _ in
+ PosterCard(item: item) 
+}
             }
         }
         .padding(.horizontal, 96)
@@ -129,18 +131,17 @@ struct MyListView: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 36) {
                             ForEach(store.recent) { record in
-                                Button {
+                                FocusableCard(action: {
                                     play(PlayTarget(title: record.title,
                                                     subtitle: record.subtitle,
                                                     url: record.url,
                                                     poster: record.poster,
                                                     channelID: record.channelID,
                                                     live: !record.channelID.isEmpty))
-                                } label: {
+}) { _ in
                                     WideCard(title: record.title, subtitle: record.subtitle, art: record.poster,
                                              badge: record.channelID.isEmpty ? nil : "直播")
-                                }
-                                .buttonStyle(.plain).focusEffectDisabled()
+}
                             }
                         }
                         .padding(.horizontal, 96)
@@ -193,8 +194,11 @@ struct MyListView: View {
                 } else {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 40) {
                         ForEach(items) { item in
-                            Button { open(item) } label: { PosterCard(item: item) }
-                                .buttonStyle(.plain).focusEffectDisabled()
+                            FocusableCard(action: {
+ open(item) 
+}) { _ in
+ PosterCard(item: item) 
+}
                         }
                     }
                     .padding(.horizontal, 96)
