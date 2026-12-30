@@ -7,13 +7,18 @@ import AVFoundation
 struct LiveView: View {
     @EnvironmentObject private var store: Store
     var play: (PlayTarget) -> Void
+    var multiview: () -> Void
 
     @State private var group: String? = nil
     @State private var selected: Channel?
     @State private var previewPlayer: AVPlayer?
+    @State private var onlyFavorites = false
 
     private var groups: [String] { store.channelGroups }
-    private var channels: [Channel] { store.channels(in: group) }
+    private var channels: [Channel] {
+        let all = store.channels(in: group)
+        return onlyFavorites ? all.filter { store.isChannelFavorite($0.id) } : all
+    }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -35,6 +40,10 @@ struct LiveView: View {
             startPreview()
         }
         .onChange(of: group) { _, _ in
+            selected = channels.first
+            startPreview()
+        }
+        .onChange(of: onlyFavorites) { _, _ in
             selected = channels.first
             startPreview()
         }
@@ -90,6 +99,13 @@ struct LiveView: View {
                     Text(selected.name)
                         .font(.system(size: 19, weight: .semibold))
                         .foregroundColor(.white.opacity(0.85))
+
+                    Spacer(minLength: 20)
+
+                    CapsuleButton(title: store.isChannelFavorite(selected.id) ? "已收藏" : "收藏",
+                                  icon: store.isChannelFavorite(selected.id) ? "star.fill" : "star",
+                                  current: false) { store.toggleChannelFavorite(selected.id) }
+                    CapsuleButton(title: "多画面", icon: "square.grid.2x2", current: false) { multiview() }
                 }
 
                 let info = store.nowPlaying(selected)
@@ -136,6 +152,9 @@ struct LiveView: View {
             HStack(spacing: 12) {
                 CapsuleButton(title: "全部频道", icon: "line.3.horizontal", current: group == nil) {
                     group = nil
+                }
+                CapsuleButton(title: "收藏频道", icon: "star", current: onlyFavorites) {
+                    onlyFavorites.toggle()
                 }
                 ForEach(groups, id: \.self) { name in
                     CapsuleButton(title: name, current: group == name) { group = name }

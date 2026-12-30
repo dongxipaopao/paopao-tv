@@ -61,6 +61,7 @@ struct RootView: View {
     @State private var tab: Tab = Tab(rawValue: Demo.startScreen) ?? .home
     @State private var detail: MediaItem?
     @State private var playing: PlayTarget?
+    @State private var showMultiview = false
     @State private var selectedChannel: Channel?
     @State private var now = Date()
 
@@ -85,6 +86,12 @@ struct RootView: View {
                 LoadingOverlay(text: store.progress)
             }
 
+            if showMultiview {
+                MultiviewView(close: { showMultiview = false },
+                             play: { playing = $0 },
+                             isPlayerOpen: playing != nil)
+            }
+
             if let item = detail {
                 DetailView(item: item,
                            close: { detail = nil },
@@ -101,6 +108,9 @@ struct RootView: View {
             }
         }
         .onReceive(clock) { now = $0 }
+        .onAppear {
+            if Demo.isOn && Demo.startScreen == "multiview" { showMultiview = true }
+        }
         .task {
             if SelfTest.isOn {
                 await SelfTest.run()
@@ -115,7 +125,7 @@ struct RootView: View {
         case .home:
             HomeView(open: { detail = $0 }, play: { playing = $0 })
         case .live:
-            LiveView(play: { playing = $0 })
+            LiveView(play: { playing = $0 }, multiview: { showMultiview = true })
         case .guide:
             GuideView(play: { playing = $0 })
         case .movies:

@@ -12,6 +12,7 @@ struct GuideView: View {
 
     @State private var focusProgram: Program?
     @State private var focusChannel: Channel?
+    @State private var onlyFavorites = false
 
     private var windowStart: Date {
         let now = Date()
@@ -26,7 +27,8 @@ struct GuideView: View {
     }
 
     private var rows: [Channel] {
-        store.catalog.channels.filter { !store.programs(for: $0).isEmpty }
+        let all = store.catalog.channels.filter { !store.programs(for: $0).isEmpty }
+        return onlyFavorites ? all.filter { store.isChannelFavorite($0.id) } : all
     }
 
     var body: some View {
@@ -45,7 +47,15 @@ struct GuideView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                CapsuleButton(title: "收藏频道", icon: "star", current: false) { }
+                CapsuleButton(title: onlyFavorites ? "只看收藏的频道" : "收藏频道",
+                              icon: onlyFavorites ? "star.fill" : "star",
+                              current: onlyFavorites) { onlyFavorites.toggle() }
+                if let channel = focusChannel {
+                    let saved = store.isChannelFavorite(channel.id)
+                    CapsuleButton(title: saved ? "已收藏 \(channel.name)" : "收藏 \(channel.name)",
+                                  icon: saved ? "star.fill" : "star",
+                                  current: false) { store.toggleChannelFavorite(channel.id) }
+                }
                 CapsuleButton(title: dayLabel(Date()), icon: "calendar", current: false) { }
             }
             .padding(.bottom, 6)
@@ -83,7 +93,9 @@ struct GuideView: View {
             } else {
                 Text("电视指南")
                     .font(.system(size: 44, weight: .bold))
-                Text("把焦点移到节目上，这里显示它的详情。按确认键转到这个频道。")
+                Text(onlyFavorites && rows.isEmpty
+                     ? "还没有收藏的频道。把焦点移到节目上，再按上面的「收藏」按钮。"
+                     : "把焦点移到节目上，这里显示它的详情。按确认键转到这个频道。")
                     .font(.system(size: 19))
                     .foregroundColor(T.dim)
             }

@@ -46,31 +46,44 @@ enum Servers {
         return b
     }
 
+    /// MediaBrowser auth header. Jellyfin 10.9+ answers 400 to `X-Emby-Authorization` and 401 to
+    /// `X-Emby-Token`, so signing in and every library call carry this header instead.
+    static func mediaHeader(token: String? = nil) -> String {
+        var h = "MediaBrowser Client=\"PaopaoTV\", Device=\"Apple TV\", DeviceId=\"paopao-tv\", Version=\"1.0.0\""
+        if let token, !token.isEmpty { h += ", Token=\"\(token)\"" }
+        return h
+    }
+
+    static func mediaHeaders(_ token: String) -> [String: String] {
+        ["Authorization": mediaHeader(token: token),
+         "X-Emby-Token": token,
+         "X-MediaBrowser-Token": token]
+    }
+
     // MARK: - Jellyfin / Emby
 
     /// Signs in and returns the access token (or the API key when the password field holds one).
+    /// Jellyfin's public demo user has an empty password, so a username alone is enough to try.
     static func mediaServerToken(_ source: Source) async -> String? {
         // A key pasted into the address (?api_key=… / ?apiKey=…) is used directly.
         if let key = apiKeyInURL(source.url) { return key }
-        if source.password.isEmpty { return nil }
         if source.kind == .jellyfin || source.kind == .emby {
             let b = base(source.url)
-            // An API key is used as-is; otherwise authenticate as a user.
-            if source.username.isEmpty { return source.password }
+            // A key pasted into the password field is used as-is; otherwise sign in as a user.
+            if source.username.isEmpty { return source.password.isEmpty ? nil : source.password }
             let body: [String: Any] = ["Username": source.username, "Pw": source.password]
             guard let data = try? JSONSerialization.data(withJSONObject: body) else { return nil }
-            let authHeader = "MediaBrowser Client=\"PaopaoTV\", Device=\"Apple TV\", DeviceId=\"paopao-tv\", Version=\"1.0.0\""
             if let d = try? await request("\(b)/Users/AuthenticateByName", method: "POST",
                                           headers: ["Content-Type": "application/json",
-                                                    "X-Emby-Authorization": authHeader],
+                                                    "Authorization": mediaHeader()],
                                           body: data),
                let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
                let token = obj["AccessToken"] as? String {
                 return token
             }
-            return source.password
+            return source.password.isEmpty ? nil : source.password
         }
-        return source.password
+        return source.password.isEmpty ? nil : source.password
     }
 
     static func loadJellyfin(_ source: Source, token: String,
@@ -78,7 +91,7 @@ enum Servers {
                              onMovies: @escaping ([MediaItem]) -> Void,
                              onSeries: @escaping ([MediaItem]) -> Void) async {
         let b = base(source.url)
-        let headers = ["X-Emby-Token": token, "X-MediaBrowser-Token": token]
+        let headers = mediaHeaders(token)
 
         // Live TV tuners, when the server has any.
         if let d = try? await request("\(b)/LiveTv/Channels", headers: headers),
@@ -136,7 +149,7 @@ enum Servers {
 
     static func jellyfinEpisodes(_ source: Source, token: String, seriesID: String) async -> [Episode] {
         let b = base(source.url)
-        let headers = ["X-Emby-Token": token, "X-MediaBrowser-Token": token]
+        let headers = mediaHeaders(token)
         guard let d = try? await request("\(b)/Shows/\(seriesID)/Episodes?Fields=Overview", headers: headers),
               let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
               let items = obj["Items"] as? [[String: Any]] else { return [] }

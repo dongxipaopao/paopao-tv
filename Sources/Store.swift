@@ -13,6 +13,7 @@ final class Store: ObservableObject {
     @Published var progress: String = ""
     @Published var recent: [PlayRecord] = []
     @Published var favorites: Set<String> = []
+    @Published var channelFavorites: Set<String> = []
 
     private let dir: URL = {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -27,6 +28,7 @@ final class Store: ObservableObject {
         if Demo.isOn {
             catalog = Demo.catalog()
             recent = Demo.recent
+            sources = [Demo.source]
             phase = .ready
         }
     }
@@ -49,6 +51,9 @@ final class Store: ObservableObject {
         if let d = try? Data(contentsOf: url("favorites.json")), let f = try? dec.decode([String].self, from: d) {
             favorites = Set(f)
         }
+        if let d = try? Data(contentsOf: url("channelFavorites.json")), let f = try? dec.decode([String].self, from: d) {
+            channelFavorites = Set(f)
+        }
         if !catalog.isEmpty { phase = .ready }
     }
 
@@ -58,6 +63,7 @@ final class Store: ObservableObject {
         if let d = try? enc.encode(catalog) { try? d.write(to: url("catalog.json")) }
         if let d = try? enc.encode(recent) { try? d.write(to: url("recent.json")) }
         if let d = try? enc.encode(Array(favorites)) { try? d.write(to: url("favorites.json")) }
+        if let d = try? enc.encode(Array(channelFavorites)) { try? d.write(to: url("channelFavorites.json")) }
     }
 
     // MARK: Sources
@@ -187,7 +193,7 @@ final class Store: ObservableObject {
     func catchupTarget(_ channel: Channel, _ program: Program) -> PlayTarget? {
         guard let days = channel.catchup, days > 0, program.start < Date() else { return nil }
         guard let source = sources.first(where: { $0.kind == .xtream && $0.name == channel.sourceName }) else { return nil }
-        guard let streamID = channel.id.hasPrefix("xt-") ? String(channel.id.dropFirst(3)) : nil else { return nil }
+        let streamID = channel.id.hasPrefix("xt-") ? String(channel.id.dropFirst(3)) : channel.id
         let base = Xtream.base(source)
         let minutes = max(1, Int(Date().timeIntervalSince(program.start) / 60))
         let f = DateFormatter()
@@ -260,6 +266,17 @@ final class Store: ObservableObject {
     }
 
     func isFavorite(_ id: String) -> Bool { favorites.contains(id) }
+
+    func isChannelFavorite(_ id: String) -> Bool { channelFavorites.contains(id) }
+
+    func toggleChannelFavorite(_ id: String) {
+        if channelFavorites.contains(id) { channelFavorites.remove(id) } else { channelFavorites.insert(id) }
+        save()
+    }
+
+    var favoriteChannels: [Channel] {
+        catalog.channels.filter { channelFavorites.contains($0.id) }
+    }
 
     func toggleFavorite(_ id: String) {
         if favorites.contains(id) { favorites.remove(id) } else { favorites.insert(id) }

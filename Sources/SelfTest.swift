@@ -1,4 +1,5 @@
 import Foundation
+import AVFoundation
 
 /// Source self-test. Launched with `-selftest YES`, the app exercises the real loaders against
 /// public servers and writes the result to Documents/selftest.txt, which CI copies out of the
@@ -31,6 +32,7 @@ enum SelfTest {
         await m3u()
         await jellyfin()
         await stremio()
+        await tracks()
 
         log("selftest done")
     }
@@ -86,16 +88,9 @@ enum SelfTest {
         }
         log("Jellyfin \(base): \(Net.str(info["ServerName"])) v\(Net.str(info["Version"]))")
 
-        let body: [String: Any] = ["Username": "demo", "Pw": ""]
-        guard let payload = try? JSONSerialization.data(withJSONObject: body) else { return }
-        let header = "MediaBrowser Client=\"PaopaoTV\", Device=\"Apple TV\", DeviceId=\"paopao-tv\", Version=\"1.0.0\""
-        guard let d = try? await Servers.request("\(base)/Users/AuthenticateByName", method: "POST",
-                                                headers: ["Content-Type": "application/json",
-                                                          "X-Emby-Authorization": header],
-                                                body: payload),
-              let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
-              let token = obj["AccessToken"] as? String else {
-            log("Jellyfin: authentication FAILED (demo user / empty password)")
+        // Goes through the same sign-in the app uses, so a pass here proves the real path.
+        guard let token = await Servers.mediaServerToken(source) else {
+            log("Jellyfin: authentication FAILED (demo user, empty password)")
             return
         }
         log("Jellyfin: authenticated, token \(token.prefix(8))…")
@@ -111,6 +106,26 @@ enum SelfTest {
                                   onSeries: { series = $0.count })
         log("Jellyfin: \(channels) live channels, \(movies) movies, \(series) series")
         if !sample.isEmpty { log("Jellyfin sample: \(sample)") }
+    }
+
+    // MARK: Subtitle and audio tracks
+
+    private static func tracks() async {
+        // Apple's public HLS sample carries closed captions, so it proves the player's
+        // subtitle picker has something to list.
+        let url = "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
+        guard let asset = URL(string: url).map({ AVURLAsset(url: $0) }) else { return }
+        if let legible = try? await asset.loadMediaSelectionGroup(for: .legible) {
+            let names = legible.options.map { $0.displayName }
+            log("Tracks: \(legible.options.count) subtitle options — " + names.prefix(3).joined(separator: " | "))
+        } else {
+            log("Tracks: no legible group on \(url)")
+        }
+        if let audible = try? await asset.loadMediaSelectionGroup(for: .audible) {
+            log("Tracks: \(audible.options.count) audio options")
+        } else {
+            log("Tracks: no audible group")
+        }
     }
 
     // MARK: Stremio addon (Cinemeta, the official one)

@@ -6,6 +6,11 @@ enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
     static var startScreen: String { UserDefaults.standard.string(forKey: "screen") ?? "home" }
 
+    /// Stand-in Xtream source so the demo catalogue can show the catch-up row.
+    static var source: Source {
+        Source(name: "示例列表", kind: .xtream, url: "https://demo.invalid", username: "demo", password: "demo")
+    }
+
     private static func art(_ seed: String, _ w: Int = 460, _ h: Int = 690) -> String {
         "https://picsum.photos/seed/\(seed)/\(w)/\(h)"
     }
@@ -20,12 +25,15 @@ enum Demo {
         for (i, name) in names.enumerated() {
             channels.append(Channel(id: "demo-\(i)",
                                     name: name,
-                                    url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+                                    url: i == 0
+                                        ? "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
+                                        : "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
                                     logo: art("logo\(i)", 300, 170),
                                     group: groups[i % groups.count],
                                     number: i + 1,
                                     tvgID: "demo.\(i)",
-                                    sourceName: "示例列表"))
+                                    sourceName: "示例列表",
+                                    catchup: 7))
         }
         catalog.channels = channels
 
