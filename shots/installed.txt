@@ -7,7 +7,7 @@
         CFBundleIdentifier = "com.apple.NowPlayingCap";
         CFBundleName = NowPlayingCap;
         CFBundleVersion = 1;
-        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/847F4AC0-BC4A-4F94-8872-7C675CF68F0A/";
+        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/1B7A343F-758C-4601-98B2-1F6A30E2D898/";
         GroupContainers =         {
         };
         Path = "/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/Applications/NowPlayingCap.app";
@@ -22,7 +22,7 @@
         CFBundleIdentifier = "com.apple.PreviewShell";
         CFBundleName = "Xcode Previews";
         CFBundleVersion = "23.50.7";
-        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/1DE6FE14-C2CD-4770-882A-875A88A9E489/";
+        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/FF48C7DB-D675-4B30-9921-630094F4C8F5/";
         GroupContainers =         {
         };
         Path = "/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/Applications/PreviewShell.app";
@@ -37,7 +37,7 @@
         CFBundleIdentifier = "com.apple.Sing";
         CFBundleName = Sing;
         CFBundleVersion = 1;
-        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/4F82D4FC-C6C1-493E-88BB-23A6A08CA83D/";
+        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/1B899D19-7C63-42ED-86D5-44841D4F94F8/";
         GroupContainers =         {
         };
         Path = "/Library/Developer/CoreSimulator/Volumes/tvOS_23L470/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS 26.5.simruntime/Contents/Resources/RuntimeRoot/Applications/Sing.app";
@@ -60,17 +60,17 @@
     };
     "com.dongxipaopao.paopaotv" =     {
         ApplicationType = User;
-        Bundle = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/17FDAF1A-07EF-4E8B-9C16-5B402872EEC1/PaopaoTV.app/";
-        BundleContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/17FDAF1A-07EF-4E8B-9C16-5B402872EEC1/";
+        Bundle = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/30F78AC1-BB95-4B1E-BA70-CE5872ECEB38/PaopaoTV.app/";
+        BundleContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/30F78AC1-BB95-4B1E-BA70-CE5872ECEB38/";
         CFBundleDisplayName = "Paopao TV";
         CFBundleExecutable = PaopaoTV;
         CFBundleIdentifier = "com.dongxipaopao.paopaotv";
         CFBundleName = PaopaoTV;
         CFBundleVersion = 1;
-        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/3B1B7237-6434-4D28-A797-56775017AFA3/";
+        DataContainer = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/6DA337A0-234C-4FEB-A7F9-46EFC4DF2ACC/";
         GroupContainers =         {
         };
-        Path = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/17FDAF1A-07EF-4E8B-9C16-5B402872EEC1/PaopaoTV.app";
+        Path = "/Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Bundle/Application/30F78AC1-BB95-4B1E-BA70-CE5872ECEB38/PaopaoTV.app";
         SBAppTags =         (
         );
     };

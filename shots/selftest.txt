@@ -1,19 +1,36 @@
-Paopao TV selftest 2026-12-30 10:32:00 +0000
-M3U bytes: 253719, 0x0a=2245, 0x0d=2245
-M3U raw: 2245 lines, 1072 #EXTINF, 1072 url lines, first: #EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
-M3U https://iptv-org.github.io/iptv/categories/news.m3u: 253719 bytes -> 1072 channels, 0 movies, 0 series
+Paopao TV selftest 2026-12-30 14:14:43 +0000
+M3U bytes: 254436, 0x0a=2253, 0x0d=2253
+M3U raw: 2253 lines, 1076 #EXTINF, 1076 url lines, first: #EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
+M3U https://iptv-org.github.io/iptv/categories/news.m3u: 254436 bytes -> 1076 channels, 0 movies, 0 series
 M3U sample: 1. 3Cat Exclusiu 1 (1080p) [Geo-blocked] [News;Public] | 2. 3Cat Exclusiu 2 (1080p) [Geo-blocked] [News;Public] | 3. 3Cat Exclusiu 3 (1080p) [Geo-blocked] [News;Public]
 XMLTV url from playlist header: https://epg.kanya.io/us/guide.xml.gz
 XMLTV: 63027 programmes parsed
-XMLTV match: 38 of 1022 playlist channels have programmes
+XMLTV match: 38 of 1026 playlist channels have programmes
 XMLTV sample: 0#99951283 | The Larry Elder Show | 2026-12-29 23:00:00 +0000
-XMLTV programmes covering now: 1351
+XMLTV programmes covering now: 1303
 Jellyfin https://demo.jellyfin.org/stable: Stable Demo v12.4.0
-Jellyfin: authenticated, token 9042d035…
+Jellyfin: authenticated, token b8bfaeeb…
 Jellyfin: 0 live channels, 11 movies, 1 series
 Stremio https://v3-cinemeta.strem.io/manifest.json: addon Cinemeta v3.0.14, 8 catalogs
 Stremio: 148 movies, 350 series
 Stremio sample: The Further Mis-Adventures of Cliff Booth (-) | Ray Gunn (-) | Dune (-)
+Stalker portal input: http://127.0.0.1:8090/c/
+Stalker candidates: http://127.0.0.1:8090/c/server/load.php
+Stalker [normal] handshake ok, token 2ea8da33…, profile Mock Ministra
+Stalker [normal] genres: 3 — 体育 | 新闻 | 电影
+Stalker [normal] channels: 6 rows, paged=false
+Stalker [normal] catalogue: 6 channels, 30 VOD, note=-
+Stalker [normal] sample: 测试频道 1[体育] http://127.0.0.1:8090/live/ch1.m3u8 | 测试频道 2[电影]  | 测试频道 3[新闻] http://127.0.0.1:8090/live/ch3.m3u8
+Stalker [normal] placeholder channel 测试频道 6 -> http://127.0.0.1:8090/live/ch106.m3u8
+Stalker [normal] VOD 测试影片 1 cmd=ffmpeg http://localhost/ch/vod1_ -> http://127.0.0.1:8090/vod/mock.mp4
+Stalker [ordered-only] handshake ok, token bc8f157b…, profile Mock Ministra
+Stalker [ordered-only] genres: 3 — 体育 | 新闻 | 电影
+Stalker [ordered-only] channels: 6 rows, paged=true
+Stalker [ordered-only] catalogue: 6 channels, 30 VOD, note=-
+Stalker [ordered-only] sample: 测试频道 1[体育] http://127.0.0.1:8090/live/ch1.m3u8 | 测试频道 2[电影]  | 测试频道 3[新闻] http://127.0.0.1:8090/live/ch3.m3u8
+Stalker [ordered-only] placeholder channel 测试频道 6 -> http://127.0.0.1:8090/live/ch106.m3u8
+Stalker [ordered-only] VOD 测试影片 1 cmd=ffmpeg http://localhost/ch/vod1_ -> http://127.0.0.1:8090/vod/mock.mp4
+Stalker wrong MAC: session=refused, note=http://127.0.0.1:8090/c/server/load.php：Authorization failed.
 Tracks: 2 subtitle options — English CC | English
 Tracks: 1 audio options
 Catchup: days=7 mode=append

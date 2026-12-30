@@ -1,0 +1,97 @@
+mock stalker portal on http://127.0.0.1:8090/c/  macs=00:1A:79:AA:BB:CC, 00:1A:79:AA:BB:CD
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&JsHttpRequest=1-xml
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml
+mock-stalker call type=stb action=get_profile p=-
+mock-stalker GET /c/server/load.php?type=stb&action=get_profile&hd=1&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_genres p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_all_channels p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml
+mock-stalker call type=stb action=get_profile p=-
+mock-stalker GET /c/server/load.php?type=stb&action=get_profile&hd=1&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_genres p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_all_channels p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch1%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffrt%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch2%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch3%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch4%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch5%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2Flocalhost%2Fch%2F106%5F&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_categories p=-
+mock-stalker GET /c/server/load.php?type=vod&action=get_categories&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_ordered_list p=1
+mock-stalker GET /c/server/load.php?type=vod&action=get_ordered_list&category=*&sortby=added&p=1&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_ordered_list p=2
+mock-stalker GET /c/server/load.php?type=vod&action=get_ordered_list&category=*&sortby=added&p=2&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_ordered_list p=3
+mock-stalker GET /c/server/load.php?type=vod&action=get_ordered_list&category=*&sortby=added&p=3&JsHttpRequest=1-xml
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml
+mock-stalker call type=stb action=get_profile p=-
+mock-stalker GET /c/server/load.php?type=stb&action=get_profile&hd=1&JsHttpRequest=1-xml
+mock-stalker call type=vod action=create_link p=-
+mock-stalker GET /c/server/load.php?type=vod&action=create_link&cmd=ffmpeg%20http%3A%2F%2Flocalhost%2Fch%2Fvod1%5F&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml
+mock-stalker call type=stb action=get_profile p=-
+mock-stalker GET /c/server/load.php?type=stb&action=get_profile&hd=1&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_genres p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_all_channels p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_ordered_list p=1
+mock-stalker GET /c/server/load.php?type=itv&action=get_ordered_list&genre=*&force_ch_link_check=&fav=0&sortby=number&hd=0&p=1&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_ordered_list p=2
+mock-stalker GET /c/server/load.php?type=itv&action=get_ordered_list&genre=*&force_ch_link_check=&fav=0&sortby=number&hd=0&p=2&JsHttpRequest=1-xml
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml
+mock-stalker call type=stb action=get_profile p=-
+mock-stalker GET /c/server/load.php?type=stb&action=get_profile&hd=1&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_genres p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_all_channels p=-
+mock-stalker GET /c/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_ordered_list p=1
+mock-stalker GET /c/server/load.php?type=itv&action=get_ordered_list&genre=*&force_ch_link_check=&fav=0&sortby=number&hd=0&p=1&JsHttpRequest=1-xml
+mock-stalker call type=itv action=get_ordered_list p=2
+mock-stalker GET /c/server/load.php?type=itv&action=get_ordered_list&genre=*&force_ch_link_check=&fav=0&sortby=number&hd=0&p=2&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch1%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffrt%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch2%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch3%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch4%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2F127%2E0%2E0%2E1%3A8090%2Flive%2Fch5%2Em3u8&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=itv action=create_link p=-
+mock-stalker GET /c/server/load.php?type=itv&action=create_link&cmd=ffmpeg%20http%3A%2F%2Flocalhost%2Fch%2F106%5F&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_categories p=-
+mock-stalker GET /c/server/load.php?type=vod&action=get_categories&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_ordered_list p=1
+mock-stalker GET /c/server/load.php?type=vod&action=get_ordered_list&category=*&sortby=added&p=1&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_ordered_list p=2
+mock-stalker GET /c/server/load.php?type=vod&action=get_ordered_list&category=*&sortby=added&p=2&JsHttpRequest=1-xml
+mock-stalker call type=vod action=get_ordered_list p=3
+mock-stalker GET /c/server/load.php?type=vod&action=get_ordered_list&category=*&sortby=added&p=3&JsHttpRequest=1-xml
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml
+mock-stalker call type=stb action=get_profile p=-
+mock-stalker GET /c/server/load.php?type=stb&action=get_profile&hd=1&JsHttpRequest=1-xml
+mock-stalker call type=vod action=create_link p=-
+mock-stalker GET /c/server/load.php?type=vod&action=create_link&cmd=ffmpeg%20http%3A%2F%2Flocalhost%2Fch%2Fvod1%5F&series=&forced_storage=0&disable_ad=0&download=0&force_ch_link_check=0&JsHttpRequest=1-xml
+mock-stalker call type=stb action=handshake p=-
+mock-stalker GET /c/server/load.php?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml
