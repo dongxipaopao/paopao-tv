@@ -225,8 +225,11 @@ struct GuideGridRow: View {
 
             ZStack(alignment: .topLeading) {
                 ForEach(programs) { program in
-                    let x = CGFloat(program.start.timeIntervalSince(windowStart) / 60) * scale
-                    let w = max(40, CGFloat(program.end.timeIntervalSince(program.start) / 60) * scale - 4)
+                    // A programme that began before the window starts at 0 and is clipped,
+                    // otherwise it draws at full width on top of the one after it.
+                    let visibleStart = max(program.start, windowStart)
+                    let x = CGFloat(visibleStart.timeIntervalSince(windowStart) / 60) * scale
+                    let w = max(40, CGFloat(program.end.timeIntervalSince(visibleStart) / 60) * scale - 4)
                     FocusableCard(action: {
                         onSelect()
 }) { _ in
