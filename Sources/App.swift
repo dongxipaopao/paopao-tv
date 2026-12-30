@@ -74,7 +74,10 @@ struct RootView: View {
         ZStack {
             T.backdrop.ignoresSafeArea()
 
-            if store.catalog.isEmpty && store.sources.isEmpty {
+            // Only the 首页 tab shows the welcome screen. Every other tab, 设置 included, has to
+            // render its page even when no source is saved yet, or 添加播放列表 and the tab bar
+            // look dead on a fresh install.
+            if store.catalog.isEmpty && store.sources.isEmpty && tab == .home {
                 WelcomeView { tab = .settings }
             } else {
                 page

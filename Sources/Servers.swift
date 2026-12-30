@@ -269,80 +269,12 @@ enum Servers {
 
     // MARK: - Stalker (MAG) portal
 
+    /// The portal protocol lives in Stalker.swift; this keeps one entry point for the store.
+    /// Returns a note for the UI when the portal refused us or returned nothing to show.
     static func loadStalker(_ source: Source,
                             onChannels: @escaping ([Channel]) -> Void,
-                            onMovies: @escaping ([MediaItem]) -> Void) async {
-        let b = base(source.url)
-        let mac = source.username.trimmed.isEmpty ? "00:1A:79:00:00:00" : source.username.trimmed
-        let cookie = "mac=\(mac); stb_lang=en; timezone=Europe/London"
-        let headers = ["Cookie": cookie, "Referer": "\(b)/c/", "User-Agent": "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 2 rev: 250 Safari/533.3"]
-
-        func call(_ params: String) async -> [String: Any] {
-            let url = "\(b)/server/load.php?\(params)"
-            guard let d = try? await request(url, headers: headers),
-                  let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return [:] }
-            return obj
-        }
-
-        // Handshake, then the token is kept in the cookie jar of the portal response.
-        let handshake = await call("type=stb&action=handshake&token=&JsHttpRequest=1-xml")
-        var token = ""
-        if let js = handshake["js"] as? [String: Any] { token = Net.str(js["token"]) }
-        if token.isEmpty { token = Net.str(handshake["token"]) }
-
-        let authed = ["Cookie": cookie, "Authorization": "Bearer \(token)", "Referer": "\(b)/c/",
-                      "User-Agent": headers["User-Agent"] ?? ""]
-
-        func callAuthed(_ params: String) async -> [String: Any] {
-            let url = "\(b)/server/load.php?\(params)&JsHttpRequest=1-xml"
-            guard let d = try? await request(url, headers: authed),
-                  let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return [:] }
-            return obj
-        }
-
-        _ = await callAuthed("type=stb&action=get_profile&hd=1")
-        let genres = await callAuthed("type=itv&action=get_genres")
-        var genreNames: [String: String] = [:]
-        if let js = genres["js"] as? [[String: Any]] {
-            for g in js { genreNames[Net.str(g["id"])] = Net.str(g["title"]) }
-        }
-        let channelsResponse = await callAuthed("type=itv&action=get_all_channels")
-        if let js = channelsResponse["js"] as? [String: Any], let data = js["data"] as? [[String: Any]] {
-            onChannels(data.map { c in
-                let cmd = Net.str(c["cmd"])
-                let streamURL = cmd.replacingOccurrences(of: "ffmpeg ", with: "")
-                    .replacingOccurrences(of: "ffrt ", with: "")
-                    .replacingOccurrences(of: "auto ", with: "")
-                    .trimmed
-                return Channel(id: "st-\(Net.str(c["id"]))",
-                               name: Net.str(c["name"]),
-                               url: streamURL,
-                               logo: Net.str(c["logo"]).isEmpty ? nil : Net.str(c["logo"]),
-                               group: genreNames[Net.str(c["tv_genre_id"])] ?? "直播",
-                               number: Int(Net.str(c["number"])) ?? 0,
-                               sourceName: source.name)
-            })
-        }
-
-        let vod = await callAuthed("type=vod&action=get_ordered_list&p=1")
-        if let js = vod["js"] as? [String: Any], let data = js["data"] as? [[String: Any]] {
-            onMovies(data.compactMap { v in
-                let id = Net.str(v["id"])
-                let cmd = Net.str(v["cmd"])
-                let streamURL = cmd.replacingOccurrences(of: "ffmpeg ", with: "")
-                    .replacingOccurrences(of: "auto ", with: "").trimmed
-                guard !streamURL.isEmpty else { return nil }
-                return MediaItem(id: "stv-\(id)",
-                                 name: Net.str(v["name"]),
-                                 poster: Net.str(v["screenshot"]).isEmpty ? nil : Net.str(v["screenshot"]),
-                                 group: "点播",
-                                 kind: .movie,
-                                 streamURL: streamURL,
-                                 rating: Net.str(v["rating_imdb"]),
-                                 plot: Net.str(v["description"]),
-                                 sourceName: source.name)
-            })
-        }
+                            onMovies: @escaping ([MediaItem]) -> Void) async -> String {
+        await Stalker.load(source, onChannels: onChannels, onMovies: onMovies)
     }
 
     // MARK: - Stremio addons
@@ -401,5 +333,340 @@ enum Servers {
             if let info = s["infoHash"] as? String { _ = info; continue }
         }
         return nil
+    }
+}
+
+/// Stalker (MAG / Ministra) portal client.
+///
+/// A portal answers `server/load.php?type=…&action=…` with JSON wrapped in `{"js": …}`.
+/// The flow that real portals require, and that this file implements:
+///   1. `type=stb&action=handshake` → `{"js":{"token":"…"}}`, every later call carries it
+///      as `Authorization: Bearer` plus the `mac`/`token` cookies and a MAG user agent.
+///   2. `action=get_profile` (some portals 404 here but still serve lists, so it is not fatal).
+///   3. `type=itv&action=get_genres` for group names, then `get_all_channels`; portals that
+///      answer that with an empty list only serve `get_ordered_list`, paged.
+///   4. `type=vod&action=get_categories` / `get_ordered_list` (paged) for films.
+///   5. A channel or film `cmd` is `ffmpeg http://…`; when it points at `localhost` it is a
+///      placeholder and only `action=create_link&cmd=…` returns the playable URL.
+enum Stalker {
+
+    struct Portal {
+        let load: String
+        let referer: String
+    }
+
+    struct Session {
+        let portal: Portal
+        let token: String
+        let mac: String
+        let profileName: String
+
+        var headers: [String: String] {
+            ["Cookie": "mac=\(mac); stb_lang=en; timezone=Europe/London; token=\(token)",
+             "Authorization": "Bearer \(token)",
+             "Referer": portal.referer,
+             "User-Agent": Stalker.userAgent,
+             "X-User-Agent": "Model: MAG250; Link: WiFi"]
+        }
+    }
+
+    static let userAgent = "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) "
+        + "MAG200 stbapp ver: 2 rev: 250 Safari/533.3"
+
+    // MARK: - Addresses
+
+    /// People paste the portal in every shape: `host:port`, `host:port/c/`, `…/stalker_portal`,
+    /// or the whole `…/c/server/load.php`. Every plausible `load.php` is tried in order.
+    static func portalCandidates(_ raw: String) -> [Portal] {
+        var s = Net.normalize(raw)
+        guard !s.isEmpty else { return [] }
+        if let r = s.range(of: "/server/load.php") {
+            let load = String(s[..<r.upperBound])
+            var root = String(s[..<r.lowerBound])
+            if root.hasSuffix("/c") { root.removeLast(2) }
+            return [Portal(load: load, referer: root + "/c/")]
+        }
+        while s.hasSuffix("/") { s.removeLast() }
+        var out: [Portal] = []
+        if s.hasSuffix("/c") {
+            out.append(Portal(load: s + "/server/load.php", referer: s + "/"))
+        } else {
+            out.append(Portal(load: s + "/c/server/load.php", referer: s + "/c/"))
+            out.append(Portal(load: s + "/stalker_portal/c/server/load.php", referer: s + "/stalker_portal/c/"))
+            out.append(Portal(load: s + "/server/load.php", referer: s + "/c/"))
+        }
+        var seen = Set<String>()
+        return out.filter { seen.insert($0.load).inserted }
+    }
+
+    /// MAG MACs are upper-case with colons; people paste them without.
+    static func macAddress(_ raw: String) -> String {
+        let hex = raw.uppercased().filter { $0.isHexDigit }
+        if hex.count == 12 {
+            var parts: [String] = []
+            var i = hex.startIndex
+            while i < hex.endIndex {
+                let j = hex.index(i, offsetBy: 2)
+                parts.append(String(hex[i..<j]))
+                i = j
+            }
+            return parts.joined(separator: ":")
+        }
+        let trimmed = raw.trimmed
+        return trimmed.isEmpty ? "00:1A:79:00:00:00" : trimmed.uppercased()
+    }
+
+    // MARK: - Calls
+
+    private static func call(_ session: Session, _ params: String) async -> [String: Any] {
+        var p = params
+        if !p.contains("JsHttpRequest=") { p += "&JsHttpRequest=1-xml" }
+        let url = session.portal.load + "?" + p
+        guard let data = try? await Servers.request(url, headers: session.headers) else { return [:] }
+        return decode(data)
+    }
+
+    /// Portals answer `{"js":…}`; a few prepend junk or HTML on failure.
+    static func decode(_ data: Data) -> [String: Any] {
+        if let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] { return obj }
+        guard let text = String(data: data, encoding: .utf8),
+              let start = text.firstIndex(of: "{"),
+              let end = text.lastIndex(of: "}"), start < end,
+              let obj = try? JSONSerialization.jsonObject(with: Data(text[start...end].utf8)) as? [String: Any]
+        else { return [:] }
+        return obj
+    }
+
+    /// `{"js":[…]}` and `{"js":{"data":[…]}}` both occur.
+    static func rows(_ response: [String: Any]) -> [[String: Any]] {
+        if let list = response["js"] as? [[String: Any]] { return list }
+        if let obj = response["js"] as? [String: Any], let list = obj["data"] as? [[String: Any]] { return list }
+        if let list = response["data"] as? [[String: Any]] { return list }
+        return []
+    }
+
+    static func statusError(_ response: [String: Any]) -> String? {
+        guard let js = response["js"] as? [String: Any] else { return nil }
+        let status = Net.str(js["status"]).uppercased()
+        if status == "ERROR" || status == "DENIED" {
+            let msg = Net.str(js["msg"])
+            return msg.isEmpty ? "门户返回错误" : msg
+        }
+        return nil
+    }
+
+    // MARK: - Sign-in
+
+    /// Handshake on the first address that answers with a token. Returns the session and, when
+    /// sign-in failed, the reason a person can act on.
+    static func open(_ source: Source) async -> (Session?, String) {
+        let mac = macAddress(source.username)
+        var lastError = "门户地址无效"
+        for portal in portalCandidates(source.url) {
+            let handshake = await handshakeCall(portal, mac: mac)
+            if let err = statusError(handshake) { lastError = "\(portal.load)：\(err)"; continue }
+            var token = ""
+            if let js = handshake["js"] as? [String: Any] { token = Net.str(js["token"]) }
+            if token.isEmpty { token = Net.str(handshake["token"]) }
+            if token.isEmpty {
+                lastError = "\(portal.load)：握手没有返回 token"
+                continue
+            }
+            var session = Session(portal: portal, token: token, mac: mac, profileName: "")
+            let profile = await call(session, "type=stb&action=get_profile&hd=1")
+            if let err = statusError(profile) { lastError = "\(portal.load)：\(err)"; continue }
+            if let js = profile["js"] as? [String: Any] {
+                session = Session(portal: portal, token: token, mac: mac, profileName: Net.str(js["name"]))
+            }
+            return (session, "")
+        }
+        return (nil, lastError)
+    }
+
+    private static func handshakeCall(_ portal: Portal, mac: String) async -> [String: Any] {
+        let url = portal.load + "?type=stb&action=handshake&token=&prehash=false&JsHttpRequest=1-xml"
+        let headers = ["Cookie": "mac=\(mac); stb_lang=en; timezone=Europe/London",
+                       "Referer": portal.referer,
+                       "User-Agent": userAgent,
+                       "X-User-Agent": "Model: MAG250; Link: WiFi"]
+        guard let data = try? await Servers.request(url, headers: headers) else { return [:] }
+        return decode(data)
+    }
+
+    // MARK: - Catalogues
+
+    static func genreNames(_ session: Session) async -> [String: String] {
+        let response = await call(session, "type=itv&action=get_genres")
+        var out: [String: String] = [:]
+        for g in rows(response) { out[Net.str(g["id"])] = Net.str(g["title"]) }
+        return out
+    }
+
+    static func vodCategories(_ session: Session) async -> [String: String] {
+        let response = await call(session, "type=vod&action=get_categories")
+        var out: [String: String] = [:]
+        for c in rows(response) { out[Net.str(c["id"])] = Net.str(c["title"]) }
+        return out
+    }
+
+    /// `get_all_channels` is the fast path; portals that refuse it only answer the paged
+    /// `get_ordered_list`, which is read until `total_items` is covered.
+    static func channelRows(_ session: Session) async -> (rows: [[String: Any]], paged: Bool) {
+        let all = await call(session, "type=itv&action=get_all_channels")
+        let direct = rows(all)
+        if !direct.isEmpty { return (direct, false) }
+        var out: [[String: Any]] = []
+        var page = 1
+        while page <= 20 {
+            let response = await call(session, "type=itv&action=get_ordered_list&genre=*&force_ch_link_check=&fav=0&sortby=number&hd=0&p=\(page)")
+            let part = rows(response)
+            if part.isEmpty { break }
+            out += part
+            let js = response["js"] as? [String: Any] ?? [:]
+            let total = Int(Net.str(js["total_items"])) ?? out.count
+            if out.count >= total { break }
+            page += 1
+        }
+        return (out, true)
+    }
+
+    static func vodRows(_ session: Session, maxPages: Int = 4) async -> [[String: Any]] {
+        var out: [[String: Any]] = []
+        var page = 1
+        while page <= maxPages {
+            let response = await call(session, "type=vod&action=get_ordered_list&category=*&sortby=added&p=\(page)")
+            let part = rows(response)
+            if part.isEmpty { break }
+            out += part
+            let js = response["js"] as? [String: Any] ?? [:]
+            let total = Int(Net.str(js["total_items"])) ?? out.count
+            if out.count >= total { break }
+            page += 1
+        }
+        return out
+    }
+
+    // MARK: - cmd → URL
+
+    /// A `cmd` is `ffmpeg http://…`, `ffrt http://…`, `auto http://…`, or a bare URL.
+    static func urlFromCmd(_ cmd: String) -> String {
+        let s = cmd.trimmed
+        guard !s.isEmpty else { return "" }
+        var candidate = s
+        if let space = s.firstIndex(of: " ") {
+            let head = String(s[..<space]).lowercased()
+            if !head.contains("://") {
+                candidate = String(s[s.index(after: space)...]).trimmed
+            }
+        }
+        let lower = candidate.lowercased()
+        if lower.hasPrefix("http://") || lower.hasPrefix("https://") { return candidate }
+        return ""
+    }
+
+    /// `ffmpeg http://localhost/ch/12_` is a placeholder: the real URL only comes from create_link.
+    static func needsLink(_ url: String) -> Bool {
+        guard !url.isEmpty else { return true }
+        guard let host = URL(string: url)?.host?.lowercased() else { return true }
+        return host == "localhost" || host == "127.0.0.1" || host == "0.0.0.0" || host == "::1"
+    }
+
+    static func link(_ session: Session, cmd: String, type: String) async -> String {
+        let encoded = cmd.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+        let params = "type=\(type)&action=create_link&cmd=\(encoded)&series=&forced_storage=0"
+            + "&disable_ad=0&download=0&force_ch_link_check=0"
+        let response = await call(session, params)
+        if let text = response["js"] as? String { return urlFromCmd(text) }
+        if let js = response["js"] as? [String: Any] { return urlFromCmd(Net.str(js["cmd"])) }
+        return ""
+    }
+
+    /// Resolves a stored `cmd` into a playable URL, signing in again if the token has expired.
+    static func playURL(_ source: Source, cmd: String) async -> String {
+        let direct = urlFromCmd(cmd)
+        if !needsLink(direct) { return direct }
+        guard !cmd.trimmed.isEmpty else { return "" }
+        let (maybe, _) = await open(source)
+        guard let session = maybe else { return "" }
+        return await link(session, cmd: cmd, type: "vod")
+    }
+
+    // MARK: - Load into the app's catalogue
+
+    /// Returns a note for the UI when something a person can fix went wrong, "" when fine.
+    static func load(_ source: Source,
+                     onChannels: @escaping ([Channel]) -> Void,
+                     onMovies: @escaping ([MediaItem]) -> Void) async -> String {
+        let (maybe, error) = await open(source)
+        guard let session = maybe else { return error }
+
+        let genres = await genreNames(session)
+        let (channelList, _) = await channelRows(session)
+        var channels: [Channel] = []
+        var pending: [(index: Int, cmd: String)] = []
+        for row in channelList {
+            let name = Net.str(row["name"]).isEmpty ? Net.str(row["title"]) : Net.str(row["name"])
+            guard !name.isEmpty else { continue }
+            let cmd = Net.str(row["cmd"])
+            var url = urlFromCmd(cmd)
+            if needsLink(url) { url = "" }
+            let logo = absolute(Net.str(row["logo"]), session.portal)
+            let genreID = Net.str(row["tv_genre_id"])
+            let channel = Channel(id: "st-\(Net.str(row["id"]))",
+                                  name: name,
+                                  url: url,
+                                  logo: logo.isEmpty ? nil : logo,
+                                  group: genres[genreID] ?? "直播",
+                                  number: Int(Net.str(row["number"])) ?? 0,
+                                  tvgID: Net.str(row["xmltv_id"]).isEmpty ? nil : Net.str(row["xmltv_id"]),
+                                  sourceName: source.name)
+            channels.append(channel)
+            if url.isEmpty && !cmd.isEmpty { pending.append((channels.count - 1, cmd)) }
+        }
+        // Placeholder channels need one create_link each; a portal rarely has many, so cap it.
+        for item in pending.prefix(40) {
+            let resolved = await link(session, cmd: item.cmd, type: "itv")
+            if !resolved.isEmpty { channels[item.index].url = resolved }
+        }
+        if !channels.isEmpty { onChannels(channels) }
+
+        let categories = await vodCategories(session)
+        let vod = await vodRows(session)
+        var movies: [MediaItem] = []
+        for row in vod {
+            let name = Net.str(row["name"])
+            guard !name.isEmpty else { continue }
+            let cmd = Net.str(row["cmd"])
+            // The cmd is kept as-is; the player resolves the placeholder through create_link.
+            let playable = cmd.isEmpty ? "" : cmd
+            guard !playable.isEmpty else { continue }
+            let poster = absolute(Net.str(row["screenshot"]), session.portal)
+            movies.append(MediaItem(id: "stv-\(Net.str(row["id"]))",
+                                    name: name,
+                                    poster: poster.isEmpty ? nil : poster,
+                                    group: categories[Net.str(row["category_id"])] ?? "点播",
+                                    kind: .movie,
+                                    streamURL: playable,
+                                    rating: Net.str(row["rating_imdb"]),
+                                    year: Net.str(row["year"]),
+                                    plot: Net.str(row["description"]),
+                                    sourceName: source.name))
+        }
+        if !movies.isEmpty { onMovies(movies) }
+
+        if channels.isEmpty && movies.isEmpty {
+            return "门户连上了（\(session.profileName.isEmpty ? "已认证" : session.profileName)），但没有返回频道或点播"
+        }
+        return ""
+    }
+
+    private static func absolute(_ path: String, _ portal: Portal) -> String {
+        let p = path.trimmed
+        guard !p.isEmpty else { return "" }
+        if p.lowercased().hasPrefix("http://") || p.lowercased().hasPrefix("https://") { return p }
+        guard let base = URL(string: portal.load), let host = base.host else { return "" }
+        let scheme = base.scheme ?? "http"
+        let port = base.port.map { ":\($0)" } ?? ""
+        return p.hasPrefix("/") ? "\(scheme)://\(host)\(port)\(p)" : "\(scheme)://\(host)\(port)/\(p)"
     }
 }

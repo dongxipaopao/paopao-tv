@@ -69,16 +69,22 @@ struct FocusableCard<Content: View>: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        content(focused)
-            .environment(\.cardFocused, focused)
-            .contentShape(Rectangle())
-            .focusable()
-            .focused($focused)
-            .onTapGesture { action() }
-            .onAppear {
-                guard autoFocus else { return }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { focused = true }
-            }
+        // A real Button, not `.focusable()` + `.onTapGesture`: the Siri Remote's select press
+        // reliably runs a Button's action, while a tap gesture on a bare focusable view can be
+        // swallowed. `focusEffectDisabled` keeps tvOS from drawing its pale platter, so the card
+        // still draws its own ring from `focused`.
+        Button(action: action) {
+            content(focused)
+                .environment(\.cardFocused, focused)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .focusEffectDisabled()
+        .focused($focused)
+        .onAppear {
+            guard autoFocus else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { focused = true }
+        }
     }
 }
 
@@ -95,26 +101,31 @@ struct CapsuleButton: View {
     private var solid: Bool { focused || primary }
 
     var body: some View {
-        HStack(spacing: 10) {
-            if let icon { Image(systemName: icon).font(.system(size: 22, weight: .semibold)) }
-            Text(title).font(.system(size: 24, weight: .semibold))
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
+        // Same reason as FocusableCard: a Button runs its action on the remote's select press,
+        // a bare `.focusable()` + `.onTapGesture` view is not guaranteed to. tvOS 17's
+        // `focusEffectDisabled` lets the capsule keep drawing its own white focused look.
+        Button(action: action) {
+            HStack(spacing: 10) {
+                if let icon { Image(systemName: icon).font(.system(size: 22, weight: .semibold)) }
+                Text(title).font(.system(size: 24, weight: .semibold))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+            .padding(.horizontal, 28)
+            .frame(height: 58)
+            .foregroundColor(solid ? T.focusFG : Color.white.opacity(0.92))
+            .background(
+                Capsule().fill(solid ? T.focusBG : (current ? Color.white.opacity(0.22) : T.glassFill))
+            )
+            .overlay(Capsule().strokeBorder(Color.white.opacity(solid ? 0 : 0.12), lineWidth: 1))
+            .scaleEffect(focused ? 1.04 : 1.0)
+            .shadow(color: .black.opacity(focused ? 0.35 : 0.15), radius: focused ? 18 : 8, y: focused ? 10 : 4)
+            .animation(.easeOut(duration: 0.16), value: focused)
+            .contentShape(Capsule())
         }
-        .padding(.horizontal, 28)
-        .frame(height: 58)
-        .foregroundColor(solid ? T.focusFG : Color.white.opacity(0.92))
-        .background(
-            Capsule().fill(solid ? T.focusBG : (current ? Color.white.opacity(0.22) : T.glassFill))
-        )
-        .overlay(Capsule().strokeBorder(Color.white.opacity(solid ? 0 : 0.12), lineWidth: 1))
-        .scaleEffect(focused ? 1.04 : 1.0)
-        .shadow(color: .black.opacity(focused ? 0.35 : 0.15), radius: focused ? 18 : 8, y: focused ? 10 : 4)
-        .animation(.easeOut(duration: 0.16), value: focused)
-        .contentShape(Capsule())
-        .focusable()
+        .buttonStyle(.plain)
+        .focusEffectDisabled()
         .focused($focused)
-        .onTapGesture { action() }
     }
 }
 

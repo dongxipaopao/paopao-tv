@@ -182,9 +182,10 @@ final class Store: ObservableObject {
                                    onMovies: { part.movies += $0 },
                                    onSeries: { part.series += $0 })
         case .stalker:
-            await Servers.loadStalker(source,
-                                      onChannels: { part.channels += $0 },
-                                      onMovies: { part.movies += $0 })
+            let stalkerNote = await Servers.loadStalker(source,
+                                                        onChannels: { part.channels += $0 },
+                                                        onMovies: { part.movies += $0 })
+            if !stalkerNote.isEmpty { note = stalkerNote }
         case .stremio:
             await Servers.loadStremio(source,
                                       onMovies: { part.movies += $0 },
@@ -268,8 +269,12 @@ final class Store: ObservableObject {
         }
     }
 
-    /// A playable URL, resolving Stremio items on demand.
+    /// A playable URL, resolving Stremio items and Stalker placeholders on demand.
     func playURL(for item: MediaItem) async -> String {
+        if let source = source(named: item.sourceName), source.kind == .stalker {
+            // A Stalker row keeps its `cmd`; the portal only hands out the real URL through create_link.
+            return await Stalker.playURL(source, cmd: item.streamURL)
+        }
         if !item.streamURL.isEmpty { return item.streamURL }
         guard let source = source(named: item.sourceName), source.kind == .stremio else { return "" }
         let type = item.kind == .series ? "series" : "movie"

@@ -32,6 +32,7 @@ enum SelfTest {
         await m3u()
         await jellyfin()
         await stremio()
+        await stalker()
         await tracks()
         catchup()
 
@@ -149,6 +150,50 @@ enum SelfTest {
             log("Tracks: \(audible.options.count) audio options")
         } else {
             log("Tracks: no audible group")
+        }
+    }
+
+    // MARK: Stalker portal
+
+    /// Runs against the local stand-in portal that CI starts (`tools/mock_stalker.py`), or against
+    /// a real portal when `-stalkerURL <address>` is passed. Three passes: a normal portal, a portal
+    /// that only answers the paged get_ordered_list, and a wrong MAC that must be refused.
+    private static func stalker() async {
+        let raw = UserDefaults.standard.string(forKey: "stalkerURL") ?? "http://127.0.0.1:8090/c/"
+        log("Stalker portal input: \(raw)")
+        log("Stalker candidates: " + Stalker.portalCandidates(raw).map { $0.load }.joined(separator: " , "))
+        await stalkerPass(raw, mac: "00:1A:79:AA:BB:CC", label: "normal")
+        await stalkerPass(raw, mac: "00:1A:79:AA:BB:CD", label: "ordered-only")
+        let bad = Source(name: "Stalker 错误口令", kind: .stalker, url: raw, username: "00:1A:79:00:00:01")
+        let (badSession, badError) = await Stalker.open(bad)
+        log("Stalker wrong MAC: session=\(badSession == nil ? "refused" : "OPENED"), note=\(badError)")
+    }
+
+    private static func stalkerPass(_ raw: String, mac: String, label: String) async {
+        let source = Source(name: "Stalker \(label)", kind: .stalker, url: raw, username: mac)
+        let (maybe, error) = await Stalker.open(source)
+        guard let session = maybe else {
+            log("Stalker [\(label)]: 打开失败 \(error)")
+            return
+        }
+        log("Stalker [\(label)] handshake ok, token \(session.token.prefix(8))…, profile "
+            + "\(session.profileName.isEmpty ? "-" : session.profileName)")
+        let genres = await Stalker.genreNames(session)
+        log("Stalker [\(label)] genres: \(genres.count) — " + genres.values.sorted().prefix(4).joined(separator: " | "))
+        let (rows, paged) = await Stalker.channelRows(session)
+        log("Stalker [\(label)] channels: \(rows.count) rows, paged=\(paged)")
+
+        var channels: [Channel] = []
+        var movies: [MediaItem] = []
+        let note = await Servers.loadStalker(source, onChannels: { channels = $0 }, onMovies: { movies = $0 })
+        log("Stalker [\(label)] catalogue: \(channels.count) channels, \(movies.count) VOD, note=\(note.isEmpty ? "-" : note)")
+        log("Stalker [\(label)] sample: " + channels.prefix(3).map { "\($0.name)[\($0.group)] \($0.url)" }.joined(separator: " | "))
+        if let placeholder = channels.first(where: { $0.name.hasSuffix(" 6") }) {
+            log("Stalker [\(label)] placeholder channel \(placeholder.name) -> \(placeholder.url.isEmpty ? "EMPTY" : placeholder.url)")
+        }
+        if let film = movies.first {
+            let resolved = await Stalker.playURL(source, cmd: film.streamURL)
+            log("Stalker [\(label)] VOD \(film.name) cmd=\(film.streamURL) -> \(resolved.isEmpty ? "FAILED" : resolved)")
         }
     }
 
