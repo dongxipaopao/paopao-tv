@@ -63,6 +63,8 @@ extension EnvironmentValues {
 /// receives the focus state and draws the ring itself, the way the capsules do.
 struct FocusableCard<Content: View>: View {
     var action: () -> Void
+    /// Take focus as soon as the card appears. Used by the demo-only screenshot pages.
+    var autoFocus: Bool = false
     var content: (Bool) -> Content
     @FocusState private var focused: Bool
 
@@ -73,6 +75,10 @@ struct FocusableCard<Content: View>: View {
             .focusable()
             .focused($focused)
             .onTapGesture { action() }
+            .onAppear {
+                guard autoFocus else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { focused = true }
+            }
     }
 }
 

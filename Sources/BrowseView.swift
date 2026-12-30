@@ -38,8 +38,8 @@ struct BrowseView: View {
         ScrollView(.vertical, showsIndicators: false) {
             LazyVGrid(columns: columns, alignment: .leading, spacing: 44) {
                 ForEach(shown.prefix(12)) { item in
-                    FocusableCard(action: { open(item) }) { _ in PosterCard(item: item) }
-                        .prefersDefaultFocus(item.id == shown.first?.id, in: gridScope)
+                    FocusableCard(action: { open(item) },
+                                  autoFocus: item.id == shown.first?.id) { _ in PosterCard(item: item) }
                 }
             }
             .padding(.horizontal, 96)
