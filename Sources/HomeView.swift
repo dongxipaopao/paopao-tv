@@ -37,7 +37,8 @@ struct HomeView: View {
                                 WideCard(title: record.title,
                                          subtitle: record.subtitle,
                                          art: record.poster,
-                                         badge: record.channelID.isEmpty ? nil : "直播")
+                                         badge: record.channelID.isEmpty ? nil : "直播",
+                                         progress: record.progress)
 }
                         }
                     }
@@ -265,6 +266,8 @@ struct WideCard: View {
     var subtitle: String
     var art: String?
     var badge: String?
+    /// 0…1, drawn as a thin bar at the bottom of the artwork (继续观看).
+    var progress: Double? = nil
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             ArtCard(width: 420, height: 236) {
@@ -284,6 +287,19 @@ struct WideCard: View {
                             .background(Capsule().fill(T.live))
                             .padding(14)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    }
+                    if let progress, progress > 0.01 {
+                        GeometryReader { geo in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(Color.white.opacity(0.3))
+                                Capsule().fill(Color.white)
+                                    .frame(width: geo.size.width * min(1, progress))
+                            }
+                        }
+                        .frame(height: 5)
+                        .padding(.horizontal, 14)
+                        .padding(.bottom, 12)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     }
                 }
             }

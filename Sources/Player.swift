@@ -62,6 +62,8 @@ struct PlayerView: View {
     @State private var legibleGroup: AVMediaSelectionGroup?
     @State private var audioGroup: AVMediaSelectionGroup?
     @State private var trackMenu = false
+    @State private var startedAt = Date()
+    @State private var reportedStall = false
 
     private let tick = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
@@ -141,8 +143,14 @@ struct PlayerView: View {
             player?.pause()
             player = nil
         }
-        .onReceive(tick) { _ in updateProgress() }
-        .onExitCommand { close() }
+        .onReceive(tick) { _ in
+            updateProgress()
+            checkHealth()
+        }
+        .onExitCommand {
+            store.saveProgress(url: target.url, position: progress, length: duration)
+            close()
+        }
         .onPlayPauseCommand { togglePlay() }
         .onMoveCommand { _ in flashControls() }
     }
@@ -191,6 +199,8 @@ struct PlayerView: View {
         player = p
         p.play()
         isPlaying = true
+        startedAt = Date()
+        reportedStall = false
         store.remember(PlayRecord(title: target.title,
                                   subtitle: target.subtitle,
                                   url: target.url,
@@ -206,6 +216,47 @@ struct PlayerView: View {
             if let g = try? await item.asset.loadMediaSelectionGroup(for: .audible) { audioGroup = g }
         }
         flashControls()
+    }
+
+    /// Turns AVFoundation's error into something a person can act on.
+    private func explain(_ error: Error?) -> String {
+        let host = URL(string: target.url)?.host ?? "这个地址"
+        guard let error else { return "连不上 \(host)" }
+        let ns = error as NSError
+        if ns.domain == NSURLErrorDomain {
+            switch ns.code {
+            case NSURLErrorNotConnectedToInternet: return "网络没有连上，检查 Apple TV 的 Wi-Fi"
+            case NSURLErrorTimedOut: return "\(host) 没有响应，超时了"
+            case NSURLErrorCannotFindHost: return "找不到 \(host)，地址可能写错了"
+            case NSURLErrorCannotConnectToHost: return "连不上 \(host) 的服务器"
+            case NSURLErrorAppTransportSecurityRequiresSecureConnection: return "\(host) 用的是 http，被系统拦住了"
+            case NSURLErrorNetworkConnectionLost: return "连接被服务器断开了"
+            default: break
+            }
+        }
+        if ns.domain == AVFoundationErrorDomain {
+            switch ns.code {
+            case AVError.unsupportedURL.rawValue: return "\(host) 的流格式播不了"
+            case AVError.fileFormatNotRecognized.rawValue: return "\(host) 返回的不是视频流（可能要先登录或换台）"
+            case AVError.serverIncorrectlyConfigured.rawValue: return "\(host) 的服务器配置有问题"
+            case AVError.mediaServicesWereReset.rawValue: return "系统播放服务重启了，按返回键重开一次"
+            default: break
+            }
+        }
+        return error.localizedDescription
+    }
+
+    private func checkHealth() {
+        guard errorText == nil, let item = player?.currentItem else { return }
+        if item.status == .failed {
+            errorText = explain(item.error)
+            return
+        }
+        // Nothing to show after 15 seconds usually means a geo-block or a missing header.
+        if !reportedStall, item.status != .readyToPlay, Date().timeIntervalSince(startedAt) > 15 {
+            reportedStall = true
+            errorText = "15 秒还没有画面：\(URL(string: target.url)?.host ?? "这个地址") 可能限制了地区，或者需要特定的请求头"
+        }
     }
 
     private func togglePlay() {

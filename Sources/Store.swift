@@ -298,6 +298,13 @@ final class Store: ObservableObject {
         save()
     }
 
+    /// Remembers where the player stopped, so 继续观看 can show a progress bar.
+    func saveProgress(url: String, position: Double, length: Double) {
+        guard length > 1, let index = recent.firstIndex(where: { $0.url == url }) else { return }
+        recent[index].progress = min(1, max(0, position / length))
+        save()
+    }
+
     func isFavorite(_ id: String) -> Bool { favorites.contains(id) }
 
     func isChannelFavorite(_ id: String) -> Bool { channelFavorites.contains(id) }

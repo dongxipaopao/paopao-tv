@@ -129,6 +129,8 @@ struct PlayRecord: Codable, Hashable, Identifiable {
     var poster: String?
     var channelID: String = ""
     var updated: Date = Date()
+    /// Where playback stopped, 0…1, so 继续观看 can show how much is left.
+    var progress: Double = 0
 }
 
 /// What a refresh produced.

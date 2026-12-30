@@ -7,8 +7,8 @@ struct GuideView: View {
     var play: (PlayTarget) -> Void
 
     private let windowMinutes: Double = 270
-    private let trackWidth: CGFloat = 1490
-    private let channelColumn: CGFloat = 220
+    private let trackWidth: CGFloat = 1440
+    private let channelColumn: CGFloat = 282
 
     @State private var focusProgram: Program?
     @State private var focusChannel: Channel?
@@ -216,8 +216,9 @@ struct GuideGridRow: View {
                 .frame(width: 46, height: 30)
                 .clipShape(RoundedRectangle(cornerRadius: 6))
                 Text(channel.name)
-                    .font(.system(size: 19, weight: .medium))
+                    .font(.system(size: 18, weight: .medium))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 12)
