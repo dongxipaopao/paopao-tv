@@ -142,6 +142,8 @@ struct RootView: View {
         }
         .onAppear {
             if Demo.isOn && Demo.startScreen == "multiview" { showMultiview = true }
+            // A reminder can already be due when the app comes back to the foreground.
+            if reminderAlert == nil, let due = store.dueReminder(Date()) { reminderAlert = due }
         }
         .task {
             if SelfTest.isOn {
