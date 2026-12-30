@@ -48,20 +48,26 @@ def main():
                 "Top Shelf Image.imageset", "Top Shelf Image Wide.imageset"]:
         os.makedirs(os.path.join(APP, sub), exist_ok=True)
 
-    gradient(4000, 2400).convert("RGB").save(os.path.join(APP, "App Icon.imagestack", "Back.png"))
-    triangle(4000, 2400).save(os.path.join(APP, "App Icon.imagestack", "Front.png"))
-    composite(1920, 720).save(os.path.join(APP, "Top Shelf Image.imageset", "TopShelf.png"))
-    composite(2320, 720).save(os.path.join(APP, "Top Shelf Image Wide.imageset", "TopShelfWide.png"))
+    # tvOS icon layers are 400x240 at 1x (800x480 at 2x). A 4000x2400 canvas makes
+    # actool drop the whole stack ("none have applicable content").
+    for suffix, (w, h) in {"": (400, 240), "@2x": (800, 480)}.items():
+        gradient(w, h).save(os.path.join(APP, "App Icon.imagestack", "Back%s.png" % suffix))
+        triangle(w, h).save(os.path.join(APP, "App Icon.imagestack", "Front%s.png" % suffix))
+    # Top Shelf images must be fully opaque bitmaps.
+    composite(1920, 720).convert("RGB").save(os.path.join(APP, "Top Shelf Image.imageset", "TopShelf.png"))
+    composite(2320, 720).convert("RGB").save(os.path.join(APP, "Top Shelf Image Wide.imageset", "TopShelfWide.png"))
 
     write(os.path.join(ROOT, "Contents.json"), {"info": INFO})
     write(os.path.join(APP, "Contents.json"), {"assets": [
-        {"filename": "App Icon.imagestack", "idiom": "tv", "role": "primary-app-icon", "size": "4000x2400"},
+        {"filename": "App Icon.imagestack", "idiom": "tv", "role": "primary-app-icon", "size": "400x240"},
         {"filename": "Top Shelf Image.imageset", "idiom": "tv", "role": "top-shelf-image", "size": "1920x720"},
         {"filename": "Top Shelf Image Wide.imageset", "idiom": "tv", "role": "top-shelf-image-wide", "size": "2320x720"}],
         "info": INFO})
     write(os.path.join(APP, "App Icon.imagestack", "Contents.json"),
           {"layers": [{"filename": "Back.png", "idiom": "tv", "scale": "1x"},
-                      {"filename": "Front.png", "idiom": "tv", "scale": "1x"}], "info": INFO})
+                      {"filename": "Back@2x.png", "idiom": "tv", "scale": "2x"},
+                      {"filename": "Front.png", "idiom": "tv", "scale": "1x"},
+                      {"filename": "Front@2x.png", "idiom": "tv", "scale": "2x"}], "info": INFO})
     write(os.path.join(APP, "Top Shelf Image.imageset", "Contents.json"),
           {"images": [{"filename": "TopShelf.png", "idiom": "tv", "scale": "1x"}], "info": INFO})
     write(os.path.join(APP, "Top Shelf Image Wide.imageset", "Contents.json"),
