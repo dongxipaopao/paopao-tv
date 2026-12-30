@@ -156,6 +156,12 @@ struct RootView: View {
                 playing = PlayTarget(title: film.name, subtitle: film.group, url: film.streamURL,
                                      poster: film.poster, live: false)
             }
+            // `-screen playerchannel` opens a live channel with the 频道 list showing.
+            if Demo.isOn && Demo.startScreen == "playerchannel", playing == nil,
+               let channel = store.catalog.channels.first {
+                playing = PlayTarget(title: channel.name, subtitle: channel.group, url: channel.url,
+                                     poster: channel.logo, channelID: channel.id, live: true)
+            }
             // A reminder can already be due when the app comes back to the foreground.
             if reminderAlert == nil, let due = store.dueReminder(Date()) { reminderAlert = due }
         }

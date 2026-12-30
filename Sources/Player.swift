@@ -50,8 +50,14 @@ enum PlayerFactory {
 
 struct PlayerView: View {
     @EnvironmentObject private var store: Store
-    var target: PlayTarget
+    /// The channel or film playing right now; 换台 replaces it without leaving the player.
+    @State private var current: PlayTarget
     var close: () -> Void
+
+    init(target: PlayTarget, close: @escaping () -> Void) {
+        _current = State(initialValue: target)
+        self.close = close
+    }
 
     @State private var player: AVPlayer?
     @State private var showControls = true
@@ -64,6 +70,7 @@ struct PlayerView: View {
     @State private var audioGroup: AVMediaSelectionGroup?
     @State private var trackMenu = false
     @State private var playMenu = false
+    @State private var channelMenu = false
     @State private var startedAt = Date()
     @State private var reportedStall = false
     @State private var speed: Float = 1
@@ -99,6 +106,10 @@ struct PlayerView: View {
                 playPanel
             }
 
+            if channelMenu {
+                channelPanel
+            }
+
             if let hint {
                 VStack {
                     Spacer()
@@ -116,13 +127,13 @@ struct PlayerView: View {
                 VStack {
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(target.title).font(.system(size: 34, weight: .bold))
-                            if !target.subtitle.isEmpty {
-                                Text(target.subtitle).font(.system(size: 22)).foregroundColor(T.dim)
+                            Text(current.title).font(.system(size: 34, weight: .bold))
+                            if !current.subtitle.isEmpty {
+                                Text(current.subtitle).font(.system(size: 22)).foregroundColor(T.dim)
                             }
                         }
                         Spacer()
-                        if target.live {
+                        if current.live {
                             Text("直播")
                                 .font(.system(size: 18, weight: .bold))
                                 .padding(.horizontal, 12).padding(.vertical, 5)
@@ -139,6 +150,10 @@ struct PlayerView: View {
                             CapsuleButton(title: "字幕/音轨", icon: "captions.bubble") { trackMenu = true }
                                 .padding(.trailing, 12)
                         }
+                        if current.live {
+                            CapsuleButton(title: "频道", icon: "list.number") { channelMenu = true }
+                                .padding(.trailing, 12)
+                        }
                         CapsuleButton(title: speed == 1 ? "播放设置" : "播放设置 \(speedText)", icon: "slider.horizontal.3") {
                             playMenu = true
                         }
@@ -152,7 +167,7 @@ struct PlayerView: View {
                             }
                         }
                         .frame(height: 6)
-                        Text(target.live ? "直播" : clock(duration))
+                        Text(current.live ? "直播" : clock(duration))
                             .font(.system(size: 20, weight: .medium)).monospacedDigit()
                     }
                     .foregroundColor(.white)
@@ -168,7 +183,7 @@ struct PlayerView: View {
         }
         .onAppear(perform: start)
         .onDisappear {
-            store.saveProgress(id: target.recordID, position: progress, length: duration)
+            store.saveProgress(id: current.recordID, position: progress, length: duration)
             player?.pause()
             player = nil
         }
@@ -177,7 +192,7 @@ struct PlayerView: View {
             checkHealth()
         }
         .onExitCommand {
-            store.saveProgress(id: target.recordID, position: progress, length: duration)
+            store.saveProgress(id: current.recordID, position: progress, length: duration)
             close()
         }
         .onPlayPauseCommand { togglePlay() }
@@ -185,6 +200,8 @@ struct PlayerView: View {
             switch direction {
             case .left: seek(by: -10)
             case .right: seek(by: 10)
+            case .up: zap(1)
+            case .down: zap(-1)
             default: flashControls()
             }
         }
@@ -239,7 +256,7 @@ struct PlayerView: View {
     private var playPanel: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("播放速度").font(.system(size: 21, weight: .bold)).foregroundColor(T.dim)
-            if target.live {
+            if current.live {
                 Text("直播不能调速度").font(.system(size: 19)).foregroundColor(T.faint)
             } else {
                 HStack(spacing: 10) {
@@ -276,12 +293,91 @@ struct PlayerView: View {
         .padding(.trailing, 60)
     }
 
+    private var channelPanel: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("频道").font(.system(size: 22, weight: .bold)).foregroundColor(T.dim)
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 6) {
+                    ForEach(store.catalog.channels) { channel in
+                        FocusableCard(action: {
+                            switchTo(channel)
+}) { _ in
+                            HStack(spacing: 12) {
+                                Text("\(channel.number)")
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundColor(.white.opacity(0.6))
+                                    .frame(width: 34, alignment: .leading)
+                                Text(channel.name)
+                                    .font(.system(size: 19, weight: channel.id == current.channelID ? .bold : .regular))
+                                    .lineLimit(1)
+                                Spacer(minLength: 0)
+                                if channel.id == current.channelID {
+                                    Text("正在播")
+                                        .font(.system(size: 15, weight: .bold))
+                                        .foregroundColor(T.live)
+                                }
+                            }
+                            .padding(.horizontal, 14)
+                            .frame(width: 470, height: 52, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                            .fill(Color.white.opacity(0.08)))
+                        }
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            .frame(width: 470, height: 480)
+
+            CapsuleButton(title: "关闭", icon: "xmark") { channelMenu = false }
+        }
+        .padding(26)
+        .glass(30)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+        .padding(.trailing, 60)
+    }
+
+    /// 换台: same player, another channel, no trip back to the guide.
+    private func switchTo(_ channel: Channel) {
+        channelMenu = false
+        guard channel.id != current.channelID else { return }
+        if !current.live {
+            store.saveProgress(id: current.recordID, position: progress, length: duration)
+        }
+        player?.pause()
+        player = nil
+        progress = 0
+        duration = 0
+        lastSaved = 0
+        errorText = nil
+        reportedStall = false
+        legibleGroup = nil
+        audioGroup = nil
+        current = PlayTarget(title: channel.name,
+                             subtitle: store.nowPlaying(channel).0?.title ?? "",
+                             url: channel.url,
+                             poster: channel.logo,
+                             channelID: channel.id,
+                             live: true)
+        flash("\(channel.number)  \(channel.name)", seconds: 2.5)
+        start()
+    }
+
+    /// The remote's up/down walks the channel list while a live channel plays.
+    private func zap(_ delta: Int) {
+        guard current.live, !channelMenu else { flashControls(); return }
+        let list = store.catalog.channels
+        guard !list.isEmpty else { return }
+        let index = list.firstIndex { $0.id == current.channelID } ?? 0
+        let next = (index + delta + list.count) % list.count
+        switchTo(list[next])
+    }
+
     private func start() {
-        let p = PlayerFactory.make(url: target.url)
+        let p = PlayerFactory.make(url: current.url)
         player = p
-        let resume = target.live ? nil : store.resumePosition(for: target.recordID)
+        let resume = current.live ? nil : store.resumePosition(for: current.recordID)
         p.play()
-        if !target.live { p.rate = speed }
+        if !current.live { p.rate = speed }
         if let resume {
             p.seek(to: CMTime(seconds: resume, preferredTimescale: 600),
                    toleranceBefore: .zero, toleranceAfter: .zero)
@@ -290,11 +386,11 @@ struct PlayerView: View {
         isPlaying = true
         startedAt = Date()
         reportedStall = false
-        store.remember(PlayRecord(title: target.title,
-                                  subtitle: target.subtitle,
-                                  url: target.url,
-                                  poster: target.poster,
-                                  channelID: target.channelID))
+        store.remember(PlayRecord(title: current.title,
+                                  subtitle: current.subtitle,
+                                  url: current.url,
+                                  poster: current.poster,
+                                  channelID: current.channelID))
         NotificationCenter.default.addObserver(forName: .AVPlayerItemFailedToPlayToEndTime, object: p.currentItem, queue: .main) { note in
             let err = (note.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error)?.localizedDescription
             errorText = err ?? "这个频道暂时打不开"
@@ -304,10 +400,12 @@ struct PlayerView: View {
             if let g = try? await item.asset.loadMediaSelectionGroup(for: .legible) { legibleGroup = g }
             if let g = try? await item.asset.loadMediaSelectionGroup(for: .audible) { audioGroup = g }
         }
-        if Demo.isOn && (Demo.startScreen == "player" || Demo.startScreen == "playersettings") {
+        if Demo.isOn && (Demo.startScreen == "player" || Demo.startScreen == "playersettings"
+                         || Demo.startScreen == "playerchannel") {
             showControls = true
             hideTask?.cancel()
             if Demo.startScreen == "playersettings" { playMenu = true }
+            if Demo.startScreen == "playerchannel" { channelMenu = true }
         } else {
             flashControls()
         }
@@ -315,7 +413,7 @@ struct PlayerView: View {
 
     /// Turns AVFoundation's error into something a person can act on.
     private func explain(_ error: Error?) -> String {
-        let host = URL(string: target.url)?.host ?? "这个地址"
+        let host = URL(string: current.url)?.host ?? "这个地址"
         guard let error else { return "连不上 \(host)" }
         let ns = error as NSError
         if ns.domain == NSURLErrorDomain {
@@ -351,7 +449,7 @@ struct PlayerView: View {
         // Nothing to show after 15 seconds usually means a geo-block or a missing header.
         if !reportedStall, item.status != .readyToPlay, Date().timeIntervalSince(startedAt) > 15 {
             reportedStall = true
-            errorText = "15 秒还没有画面：\(URL(string: target.url)?.host ?? "这个地址") 可能限制了地区，或者需要特定的请求头"
+            errorText = "15 秒还没有画面：\(URL(string: current.url)?.host ?? "这个地址") 可能限制了地区，或者需要特定的请求头"
         }
     }
 
@@ -381,7 +479,7 @@ struct PlayerView: View {
     /// The remote's left/right skip through the title, like apl-tv does.
     private func seek(by delta: Double) {
         guard let player, duration > 1 else {
-            flash(target.live ? "直播不能拖动" : "还在加载，稍等一下", seconds: 1.4)
+            flash(current.live ? "直播不能拖动" : "还在加载，稍等一下", seconds: 1.4)
             return
         }
         let to = min(max(0, progress + delta), max(0, duration - 1))
@@ -412,7 +510,7 @@ struct PlayerView: View {
         // Save every 10 seconds as well, so leaving with the Home button keeps the place.
         if abs(progress - lastSaved) >= 10 {
             lastSaved = progress
-            store.saveProgress(id: target.recordID, position: progress, length: duration)
+            store.saveProgress(id: current.recordID, position: progress, length: duration)
         }
     }
 
