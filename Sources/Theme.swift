@@ -98,6 +98,8 @@ struct CapsuleButton: View {
         HStack(spacing: 10) {
             if let icon { Image(systemName: icon).font(.system(size: 22, weight: .semibold)) }
             Text(title).font(.system(size: 24, weight: .semibold))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
         }
         .padding(.horizontal, 28)
         .frame(height: 58)
