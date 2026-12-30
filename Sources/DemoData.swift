@@ -76,7 +76,7 @@ enum Demo {
         for channel in channels where channel.number <= 15 {
             var list: [Program] = []
             // A whole day of listings, so 上一段/下一段 has something to show either way.
-            var cursor = now.addingTimeInterval(-6 * 3600)
+            var cursor = now.addingTimeInterval(-14 * 3600)
             var i = 0
             while cursor < now.addingTimeInterval(20 * 3600) {
                 let title = titles[i % titles.count]
