@@ -31,6 +31,15 @@ enum Servers {
         return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
     }
 
+    static func apiKeyInURL(_ raw: String) -> String? {
+        guard let comps = URLComponents(string: Net.normalize(raw)),
+              let items = comps.queryItems else { return nil }
+        for item in items where ["api_key", "apikey", "apiKey", "X-Emby-Token"].contains(item.name) {
+            if let v = item.value, !v.isEmpty { return v }
+        }
+        return nil
+    }
+
     static func base(_ raw: String) -> String {
         var b = Net.normalize(raw)
         while b.hasSuffix("/") { b.removeLast() }
@@ -41,6 +50,8 @@ enum Servers {
 
     /// Signs in and returns the access token (or the API key when the password field holds one).
     static func mediaServerToken(_ source: Source) async -> String? {
+        // A key pasted into the address (?api_key=… / ?apiKey=…) is used directly.
+        if let key = apiKeyInURL(source.url) { return key }
         if source.password.isEmpty { return nil }
         if source.kind == .jellyfin || source.kind == .emby {
             let b = base(source.url)

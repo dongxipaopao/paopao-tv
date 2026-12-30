@@ -61,6 +61,8 @@ struct Channel: Identifiable, Codable, Hashable {
     var number: Int = 0
     var tvgID: String?
     var sourceName: String = ""
+    /// Days of catch-up the provider offers for this channel (Xtream `tv_archive`), 0 when unknown.
+    var catchup: Int? = nil
 }
 
 enum MediaKind: String, Codable, Hashable { case movie, series }

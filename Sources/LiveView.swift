@@ -24,6 +24,7 @@ struct LiveView: View {
                 Spacer(minLength: 20)
                 categoryRow
                 channelRow
+                catchupRow
                 upcomingRow
             }
             .padding(.top, 148)
@@ -178,6 +179,31 @@ struct LiveView: View {
     }
 
     // MARK: Upcoming programmes
+
+    // MARK: Catch-up (Xtream archive)
+
+    private var catchupRow: some View {
+        Group {
+            if let selected, (selected.catchup ?? 0) > 0 {
+                let past = store.programs(for: selected).filter { $0.end < Date() }.suffix(5)
+                if !past.isEmpty {
+                    HStack(spacing: 12) {
+                        Text("回看")
+                            .font(.system(size: 19, weight: .bold))
+                            .foregroundColor(T.dim)
+                        ForEach(Array(past)) { program in
+                            if let target = store.catchupTarget(selected, program) {
+                                CapsuleButton(title: "\(hm(program.start)) \(program.title)") { play(target) }
+                            }
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 96)
+                    .padding(.top, 6)
+                }
+            }
+        }
+    }
 
     private var upcomingRow: some View {
         Group {

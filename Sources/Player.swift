@@ -59,6 +59,9 @@ struct PlayerView: View {
     @State private var isPlaying = true
     @State private var hideTask: Task<Void, Never>?
     @State private var errorText: String?
+    @State private var legibleGroup: AVMediaSelectionGroup?
+    @State private var audioGroup: AVMediaSelectionGroup?
+    @State private var trackMenu = false
 
     private let tick = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
@@ -77,6 +80,10 @@ struct PlayerView: View {
                 }
                 .padding(40)
                 .glass(30)
+            }
+
+            if trackMenu {
+                trackPanel
             }
 
             if showControls {
@@ -102,6 +109,10 @@ struct PlayerView: View {
                     Spacer()
 
                     HStack(spacing: 20) {
+                        if legibleGroup != nil || audioGroup != nil {
+                            CapsuleButton(title: "字幕/音轨", icon: "captions.bubble") { trackMenu = true }
+                                .padding(.trailing, 12)
+                        }
                         Text(clock(progress)).font(.system(size: 20, weight: .medium)).monospacedDigit()
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
@@ -136,6 +147,45 @@ struct PlayerView: View {
         .onMoveCommand { _ in flashControls() }
     }
 
+    // MARK: Tracks (subtitles and audio)
+
+    private var trackPanel: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("字幕").font(.system(size: 22, weight: .bold)).foregroundColor(T.dim)
+            if let group = legibleGroup, let item = player?.currentItem {
+                CapsuleButton(title: "关闭字幕", current: item.currentMediaSelection.selectedMediaOption(in: group) == nil) {
+                    item.select(nil, in: group)
+                }
+                ForEach(group.options, id: \.self) { option in
+                    CapsuleButton(title: option.displayName,
+                                  current: item.currentMediaSelection.selectedMediaOption(in: group) == option) {
+                        item.select(option, in: group)
+                    }
+                }
+            } else {
+                Text("这个频道没有字幕").font(.system(size: 20)).foregroundColor(T.faint)
+            }
+
+            if let group = audioGroup, let item = player?.currentItem {
+                Text("音轨").font(.system(size: 22, weight: .bold)).foregroundColor(T.dim).padding(.top, 10)
+                ForEach(group.options, id: \.self) { option in
+                    CapsuleButton(title: option.displayName,
+                                  current: item.currentMediaSelection.selectedMediaOption(in: group) == option) {
+                        item.select(option, in: group)
+                    }
+                }
+            }
+
+            CapsuleButton(title: "关闭", icon: "xmark") { trackMenu = false }
+                .padding(.top, 10)
+        }
+        .padding(34)
+        .frame(width: 620, alignment: .leading)
+        .glass(30)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+        .padding(.trailing, 70)
+    }
+
     private func start() {
         let p = PlayerFactory.make(url: target.url)
         player = p
@@ -149,6 +199,11 @@ struct PlayerView: View {
         NotificationCenter.default.addObserver(forName: .AVPlayerItemFailedToPlayToEndTime, object: p.currentItem, queue: .main) { note in
             let err = (note.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error)?.localizedDescription
             errorText = err ?? "这个频道暂时打不开"
+        }
+        Task { [weak p] in
+            guard let item = p?.currentItem else { return }
+            if let g = try? await item.asset.loadMediaSelectionGroup(for: .legible) { legibleGroup = g }
+            if let g = try? await item.asset.loadMediaSelectionGroup(for: .audible) { audioGroup = g }
         }
         flashControls()
     }

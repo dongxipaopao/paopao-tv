@@ -199,7 +199,8 @@ enum Xtream {
                                         group: group.isEmpty ? "未分组" : group,
                                         number: Int(Net.str(s["num"])) ?? i,
                                         tvgID: Net.str(s["epg_channel_id"]),
-                                        sourceName: source.name))
+                                        sourceName: source.name,
+                                        catchup: Int(Net.str(s["tv_archive"])) == 1 ? max(1, Int(Net.str(s["tv_archive_duration"])) ?? 1) : nil))
                 }
                 onChannels(list)
             }

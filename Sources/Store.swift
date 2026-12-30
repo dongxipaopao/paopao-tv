@@ -126,7 +126,7 @@ final class Store: ObservableObject {
                 }
             case .jellyfin, .emby:
                 guard let token = await Servers.mediaServerToken(source) else {
-                    progress = "\(source.name) 需要密码或 API 密钥"
+                    progress = "\(source.name) 登录失败：需要密码或 API 密钥（演示服务器常会拒绝公开账号）"
                     continue
                 }
                 await Servers.loadJellyfin(source, token: token,
@@ -181,6 +181,23 @@ final class Store: ObservableObject {
             if let list = catalog.programs[Net.epgKey(id)], !list.isEmpty { return list }
         }
         return catalog.programs[channel.id] ?? []
+    }
+
+    /// Xtream timeshift URL for a programme that already aired, when the provider keeps an archive.
+    func catchupTarget(_ channel: Channel, _ program: Program) -> PlayTarget? {
+        guard let days = channel.catchup, days > 0, program.start < Date() else { return nil }
+        guard let source = sources.first(where: { $0.kind == .xtream && $0.name == channel.sourceName }) else { return nil }
+        guard let streamID = channel.id.hasPrefix("xt-") ? String(channel.id.dropFirst(3)) : nil else { return nil }
+        let base = Xtream.base(source)
+        let minutes = max(1, Int(Date().timeIntervalSince(program.start) / 60))
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd:HH-mm"
+        let u = source.username.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? source.username
+        let p = source.password.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? source.password
+        let url = "\(base)/timeshift/\(u)/\(p)/\(minutes)/\(f.string(from: program.start))/\(streamID).m3u8"
+        return PlayTarget(title: program.title, subtitle: "\(channel.name) · 回看", url: url,
+                          poster: channel.logo, channelID: channel.id, live: false)
     }
 
     func nowPlaying(_ channel: Channel) -> (Program?, Program?) {
