@@ -94,6 +94,7 @@ final class Store: ObservableObject {
         if Demo.isOn {
             catalog = Demo.catalog()
             recent = Demo.recent
+            reminders = Demo.reminders
             phase = .ready
             return
         }
@@ -103,66 +104,12 @@ final class Store: ObservableObject {
 
         for source in sources {
             progress = "正在读取 \(source.name)"
-            switch source.kind {
-            case .m3u:
-                do {
-                    let data = try await Net.get(source.url, timeout: 40)
-                    let text = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
-                    let parsed = M3U.parse(text, sourceName: source.name)
-                    next.channels += parsed.channels
-                    next.movies += parsed.movies
-                    next.series += parsed.series
-                    if let epg = Net.tvgURL(from: text) {
-                        progress = "正在读取 \(source.name) 的节目表"
-                        let guide = await Net.guide(epg)
-                        if !guide.isEmpty {
-                            var byChannel: [String: [Program]] = [:]
-                            for p in guide { byChannel[Net.epgKey(p.channelID), default: []].append(p) }
-                            next.programs.merge(byChannel) { a, b in a + b }
-                        }
-                    }
-                } catch {
-                    progress = "\(source.name) 读取失败：\(error.localizedDescription)"
-                }
-            case .xtream:
-                await Xtream.load(source,
-                                  onChannels: { next.channels += $0 },
-                                  onMovies: { next.movies += $0 },
-                                  onSeries: { next.series += $0 })
-                let guide = await Xtream.guide(source)
-                if !guide.isEmpty {
-                    progress = "正在读取 \(source.name) 的节目表"
-                    var byChannel: [String: [Program]] = [:]
-                    for p in guide { byChannel[p.channelID, default: []].append(p) }
-                    next.programs.merge(byChannel) { a, b in a + b }
-                }
-            case .jellyfin, .emby:
-                guard let token = await Servers.mediaServerToken(source) else {
-                    progress = "\(source.name) 登录失败：需要密码或 API 密钥（演示服务器常会拒绝公开账号）"
-                    continue
-                }
-                await Servers.loadJellyfin(source, token: token,
-                                           onChannels: { next.channels += $0 },
-                                           onMovies: { next.movies += $0 },
-                                           onSeries: { next.series += $0 })
-            case .plex:
-                guard let token = await Servers.mediaServerToken(source) else {
-                    progress = "\(source.name) 需要 X-Plex-Token"
-                    continue
-                }
-                await Servers.loadPlex(source, token: token,
-                                       onChannels: { next.channels += $0 },
-                                       onMovies: { next.movies += $0 },
-                                       onSeries: { next.series += $0 })
-            case .stalker:
-                await Servers.loadStalker(source,
-                                          onChannels: { next.channels += $0 },
-                                          onMovies: { next.movies += $0 })
-            case .stremio:
-                await Servers.loadStremio(source,
-                                          onMovies: { next.movies += $0 },
-                                          onSeries: { next.series += $0 })
-            }
+            let (part, note) = await loadSource(source)
+            next.channels += part.channels
+            next.movies += part.movies
+            next.series += part.series
+            next.programs.merge(part.programs) { a, b in a + b }
+            if let note { progress = "\(source.name)：\(note)" }
         }
 
         next.updated = Date()
@@ -176,6 +123,74 @@ final class Store: ObservableObject {
         progress = ""
         phase = .ready
         save()
+    }
+
+    /// Loads a single source. Also used by the settings screen to test one source on its own.
+    /// The note explains what happened, in Chinese, when something went wrong.
+    func loadSource(_ source: Source) async -> (catalog: Catalog, note: String?) {
+        var part = Catalog()
+        var note: String?
+
+        switch source.kind {
+        case .m3u:
+            do {
+                let data = try await Net.get(source.url, timeout: 40)
+                let text = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
+                let parsed = M3U.parse(text, sourceName: source.name)
+                part.channels += parsed.channels
+                part.movies += parsed.movies
+                part.series += parsed.series
+                if let epg = Net.tvgURL(from: text) {
+                    let guide = await Net.guide(epg)
+                    if !guide.isEmpty {
+                        var byChannel: [String: [Program]] = [:]
+                        for p in guide { byChannel[Net.epgKey(p.channelID), default: []].append(p) }
+                        part.programs.merge(byChannel) { a, b in a + b }
+                    }
+                }
+            } catch {
+                note = "读取失败：\(error.localizedDescription)"
+            }
+        case .xtream:
+            await Xtream.load(source,
+                              onChannels: { part.channels += $0 },
+                              onMovies: { part.movies += $0 },
+                              onSeries: { part.series += $0 })
+            let guide = await Xtream.guide(source)
+            if !guide.isEmpty {
+                var byChannel: [String: [Program]] = [:]
+                for p in guide { byChannel[p.channelID, default: []].append(p) }
+                part.programs.merge(byChannel) { a, b in a + b }
+            }
+            if part.channels.isEmpty && part.movies.isEmpty {
+                note = "没有取到频道，检查账号、密码和地址"
+            }
+        case .jellyfin, .emby:
+            guard let token = await Servers.mediaServerToken(source) else {
+                return (part, "登录失败：需要密码或 API 密钥（公开演示服务器常会拒绝）")
+            }
+            await Servers.loadJellyfin(source, token: token,
+                                       onChannels: { part.channels += $0 },
+                                       onMovies: { part.movies += $0 },
+                                       onSeries: { part.series += $0 })
+        case .plex:
+            guard let token = await Servers.mediaServerToken(source) else {
+                return (part, "需要 X-Plex-Token")
+            }
+            await Servers.loadPlex(source, token: token,
+                                   onChannels: { part.channels += $0 },
+                                   onMovies: { part.movies += $0 },
+                                   onSeries: { part.series += $0 })
+        case .stalker:
+            await Servers.loadStalker(source,
+                                      onChannels: { part.channels += $0 },
+                                      onMovies: { part.movies += $0 })
+        case .stremio:
+            await Servers.loadStremio(source,
+                                      onMovies: { part.movies += $0 },
+                                      onSeries: { part.series += $0 })
+        }
+        return (part, note)
     }
 
     // MARK: Lookups

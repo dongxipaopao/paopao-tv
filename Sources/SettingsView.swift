@@ -10,6 +10,8 @@ struct SettingsView: View {
     @State private var password = ""
     @State private var adding = false
     @State private var message = ""
+    @State private var testing: UUID?
+    @State private var results: [UUID: String] = [:]
 
     var body: some View {
         HStack(alignment: .top, spacing: 60) {
@@ -32,26 +34,44 @@ struct SettingsView: View {
             }
 
             ForEach(store.sources) { source in
-                HStack(spacing: 18) {
-                    VStack(alignment: .leading, spacing: 5) {
-                        HStack(spacing: 10) {
-                            Text(source.name).font(.system(size: 24, weight: .semibold))
-                            Text(source.kind.label)
-                                .font(.system(size: 16, weight: .medium))
-                                .padding(.horizontal, 9).padding(.vertical, 3)
-                                .background(Capsule().fill(Color.white.opacity(0.14)))
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 18) {
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack(spacing: 10) {
+                                Text(source.name).font(.system(size: 24, weight: .semibold))
+                                Text(source.kind.label)
+                                    .font(.system(size: 16, weight: .medium))
+                                    .padding(.horizontal, 9).padding(.vertical, 3)
+                                    .background(Capsule().fill(Color.white.opacity(0.14)))
+                            }
+                            Text(source.kind == .m3u || source.kind == .stremio ? source.url : "\(source.url)")
+                                .font(.system(size: 18))
+                                .foregroundColor(T.faint)
+                                .lineLimit(1)
                         }
-                        Text(source.kind == .m3u || source.kind == .stremio ? source.url : "\(source.url)")
-                            .font(.system(size: 18))
-                            .foregroundColor(T.faint)
-                            .lineLimit(1)
+                        Spacer(minLength: 20)
+                        CapsuleButton(title: testing == source.id ? "正在测试" : "测试",
+                                      icon: "antenna.radiowaves.left.and.right") {
+                            testing = source.id
+                            results[source.id] = "正在连接…"
+                            Task {
+                                let (part, note) = await store.loadSource(source)
+                                results[source.id] = note ?? "\(part.channels.count) 个频道 · \(part.movies.count) 部电影 · \(part.series.count) 部剧集 · \(part.programs.values.reduce(0) { $0 + $1.count }) 条节目"
+                                testing = nil
+                            }
+                        }
+                        CapsuleButton(title: "删除", icon: "trash") { store.remove(source) }
                     }
-                    Spacer(minLength: 20)
-                    CapsuleButton(title: "删除", icon: "trash") { store.remove(source) }
+                    if let result = results[source.id] {
+                        Text(result)
+                            .font(.system(size: 18))
+                            .foregroundColor(result.hasPrefix("正在") ? T.dim : (result.contains("失败") || result.contains("需要") || result.contains("没有") ? T.live : Color.green.opacity(0.9)))
+                            .lineLimit(2)
+                    }
                 }
                 .padding(.horizontal, 22)
                 .padding(.vertical, 16)
-                .frame(width: 700)
+                .frame(width: 760, alignment: .leading)
                 .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.white.opacity(0.06)))
             }
 

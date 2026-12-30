@@ -13,13 +13,14 @@ struct GuideView: View {
     @State private var focusProgram: Program?
     @State private var focusChannel: Channel?
     @State private var onlyFavorites = false
+    @State private var dayOffset = 0
 
     private var windowStart: Date {
         let now = Date()
         let comps = Calendar.current.dateComponents([.minute], from: now)
         let minutes = Double(comps.minute ?? 0)
         let floored = now.addingTimeInterval(-minutes * 60).addingTimeInterval(-30 * 60)
-        return floored
+        return floored.addingTimeInterval(Double(dayOffset) * 24 * 3600)
     }
     private var scale: CGFloat { trackWidth / CGFloat(windowMinutes) }
     private var nowX: CGFloat {
@@ -62,7 +63,9 @@ struct GuideView: View {
                                   icon: set ? "bell.fill" : "bell",
                                   current: false) { store.toggleReminder(channel, program) }
                 }
-                CapsuleButton(title: dayLabel(Date()), icon: "calendar", current: false) { }
+                CapsuleButton(title: dayLabel(windowStart.addingTimeInterval(30 * 60)),
+                              icon: "calendar",
+                              current: dayOffset != 0) { dayOffset = (dayOffset + 1) % 2 }
             }
             .padding(.bottom, 6)
 
@@ -165,12 +168,14 @@ struct GuideView: View {
                 .padding(.trailing, 96)
 
                 // Now line over the whole grid.
-                Rectangle()
-                    .fill(T.live)
-                    .frame(width: 2)
-                    .frame(maxHeight: .infinity)
-                    .offset(x: 96 + channelColumn + nowX)
-                    .allowsHitTesting(false)
+                if dayOffset == 0 {
+                    Rectangle()
+                        .fill(T.live)
+                        .frame(width: 2)
+                        .frame(maxHeight: .infinity)
+                        .offset(x: 96 + channelColumn + nowX)
+                        .allowsHitTesting(false)
+                }
             }
             .padding(.bottom, 80)
         }
